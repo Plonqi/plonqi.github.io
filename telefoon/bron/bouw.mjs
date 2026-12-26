@@ -1,6 +1,6 @@
 // Maakt kijker.min.js en ververst de foto's. Gebruik: node bron/bouw.mjs <map met de repository graadje>
 import { createRequire } from 'node:module';
-import { cp, mkdir, readdir } from 'node:fs/promises';
+import { cp, mkdir, readdir, readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { resolve } from 'node:path';
 
@@ -20,8 +20,20 @@ const alleenDeze = {
     b.onLoad({ filter: /.*/, namespace: 'leeg' }, () => ({ contents: 'module.exports = {}', loader: 'js' }));
   },
 };
+// In de app vult de 3D-weergave het hele scherm. Hier scrolt hij mee met de pagina, dus reken plekken vanaf het doek.
+const glasOpDePagina = {
+  name: 'glas-op-de-pagina',
+  setup(b) {
+    b.onLoad({ filter: /\/src\/glass\.js$/ }, async ({ path }) => {
+      const bron = await readFile(path, 'utf8'), kop = '  draw(w, h) {\n', plek = /([\w.]+)\.getBoundingClientRect\(\)/g;
+      if (bron.split(kop).length !== 2 || bron.match(plek)?.length !== 2) throw new Error('glass.js in de app is veranderd; kijk of dit nog klopt');
+      const vanafDoek = 'const vlak = (e) => { const a = e.getBoundingClientRect(), o = this.renderer.domElement.getBoundingClientRect(); return { left: a.left - o.left, top: a.top - o.top, width: a.width, height: a.height }; };\n';
+      return { contents: bron.replace(plek, 'vlak($1)').replace(kop, kop + vanafDoek), loader: 'js' };
+    });
+  },
+};
 await build({
-  entryPoints: [`${page}/bron/kijker.js`], outfile: `${page}/kijker.min.js`, alias: { graadje: app }, plugins: [alleenDeze],
+  entryPoints: [`${page}/bron/kijker.js`], outfile: `${page}/kijker.min.js`, alias: { graadje: app }, plugins: [alleenDeze, glasOpDePagina],
   bundle: true, minify: true, format: 'iife', target: ['chrome80', 'safari15'], loader: { '.webp': 'dataurl' }, charset: 'utf8', legalComments: 'eof', logLevel: 'error',
 });
 await mkdir(`${page}/mat`, { recursive: true });

@@ -36,24 +36,36 @@ a{color:inherit}button,select{font:600 16px/1.3 Jakarta,system-ui,sans-serif;col
 
 /* Werkblad met de draaibare telefoon */
 #werk{position:relative;overflow:hidden;background:var(--mat);color:var(--matink)}
-#werk.wit{color:#fff}#werk.wit #dim{background:light-dark(#0000004d,#05223880)}
-#blad,#dim{position:absolute;inset:0;width:100%;height:100%}#dim{background:var(--dim)}
+#werk.wit{color:#fff}
+#doek,#blad,#telefoon{position:absolute;inset:0;width:100%;height:100%}
+#werk .in{pointer-events:none}#werk .in :is(a,button,select,summary){pointer-events:auto}
+/* Vloeibaar glas, precies als in de app. kijker.min.js tekent het in de 3D-weergave (.vloeibaar);
+   tot die er is, of zonder 3D, is dit matglas de terugval. Beide komen uit de repository graadje. */
+.glas{--ink:#0b1220;--soft:#1f2b42;--rand:#0a1a3829;color:var(--ink);background:linear-gradient(160deg,#ffffffad,#ffffff7a 55%,#ffffff9e);-webkit-backdrop-filter:blur(14px) saturate(1.5);backdrop-filter:blur(14px) saturate(1.5);
+box-shadow:0 0 0 .5px #101c3821,0 1px 2px #101c3814,0 10px 28px -6px #101c3833,inset 0 0 5px #fffc,inset 0 -8px 14px -10px #fffffff2,inset 0 7px 10px -8px #ffffffe6,inset 0 0 0 1.3px #ffffffa6}
+.vloeibaar .glas{background-color:#0000;background-image:none;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:0 1px 3px rgb(var(--shade,0 38 84)/.3),0 12px 26px -8px rgb(var(--shade,0 38 84)/.5)}
+.vloeibaar #paneel .glas:not(#onder),.vloeibaar .haal .glas{box-shadow:0 2px 9px -2px rgb(var(--shade,0 38 84)/.32)}
+.vloeibaar #kant.glas{box-shadow:none}
+@media(prefers-reduced-transparency:reduce){.glas{background:#fff;-webkit-backdrop-filter:none;backdrop-filter:none}}
 #werk .in{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:minmax(56px,1fr) auto auto minmax(40px,1fr);column-gap:clamp(24px,5vw,80px);padding-block:0;--hoog:clamp(660px,calc(100svh - 64px),880px);min-height:var(--hoog)}
-#podium{position:relative;grid-area:1/1/-1/2;height:var(--hoog);margin-inline:max(-4vw,-56px);touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
-#podium:active{cursor:grabbing}
-#telefoon{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;border-radius:20px;-webkit-mask:linear-gradient(90deg,#0000,#000 9%,#000 91%,#0000),linear-gradient(#0000,#000 2%,#000 95%,#0000);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,#0000,#000 9%,#000 91%,#0000),linear-gradient(#0000,#000 2%,#000 95%,#0000);mask-composite:intersect}
+#podium{position:relative;grid-area:1/1/-1/2;height:var(--hoog);margin-inline:max(-4vw,-56px)}
+#telefoon{touch-action:pan-y;cursor:grab}#telefoon:active{cursor:grabbing}
+#doek{user-select:none;-webkit-user-select:none}
 #foto{position:absolute;left:50%;top:50%;height:88%;width:auto;max-width:none;transform:translate(-50%,-50%);filter:drop-shadow(16px 22px 16px #03254a80)}
 #namen{position:absolute;inset:0;pointer-events:none;overflow:hidden}
-#namen button{position:absolute;left:0;top:0;padding:6px 12px;border:0;border-radius:99px;background:#fffffff2;color:#03192a;font-size:14px;white-space:nowrap;pointer-events:auto;box-shadow:0 2px 8px #02203a66}
-#namen button::before{content:"";position:absolute;inset:-7px 0}
-#namen button[aria-pressed=true]{background:#03192a;color:#fff}
-#vlak{grid-area:2/2/4/3;margin:-30px -30px -14px;border-radius:32px;background:var(--vlak)}.kop{grid-area:2/2;color:var(--ink)}.kop p{margin:14px 0 22px;max-width:25em;font-size:19px;line-height:1.45}
+#namen button{position:absolute;left:0;top:0;min-height:38px;padding:6px 14px;border:0;border-radius:20px;font-size:14px;font-weight:700;white-space:nowrap;pointer-events:auto;touch-action:pan-y}
+#namen button::before{content:"";position:absolute;inset:-3px 0}
+#namen button[aria-pressed=true]{padding:9px 18px;border-radius:24px;font-size:17px;z-index:2}
+#vlak{grid-area:2/2/4/3;margin:-30px -30px -14px;border-radius:34px}#onder{display:none}.kop{grid-area:2/2;color:#0b1220;position:relative}.kop p{margin:14px 0 22px;max-width:25em;font-size:19px;line-height:1.45}
 .haal{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}.haal small{font-size:15px;line-height:1.35}
-#paneel{grid-area:3/2;margin-top:24px;padding:20px 0 0;border-top:1px solid var(--rand);color:var(--ink);display:grid;gap:14px}
+#paneel{grid-area:3/2;margin-top:24px;padding:20px 0 0;border-top:1px solid #0a1a3829;--ink:#0b1220;--soft:#1f2b42;--rand:#0a1a3829;color:var(--ink);display:grid;gap:14px;position:relative}#paneel>*{position:relative}
 #paneel .r{display:flex;flex-wrap:wrap;gap:8px}
-#paneel select{appearance:none;width:100%;min-height:48px;padding:8px 44px 8px 16px;border:1.5px solid var(--rand);border-radius:16px;background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237c93a3' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") right 14px center/20px no-repeat;font-weight:700;font-size:17px}
-.k{flex:1 1 auto;min-height:44px;padding:8px 14px;border:1.5px solid var(--rand);border-radius:99px;background:none}
-.k:hover{border-color:currentColor}.k[aria-pressed=true]{background:var(--btn);color:var(--btnink);border-color:#0000}
+#paneel select{appearance:none;width:100%;min-height:48px;padding:8px 44px 8px 16px;border:0;border-radius:24px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237c93a3' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") right 14px center/20px no-repeat;font-weight:700;font-size:17px}
+.k{flex:1 1 auto;min-height:48px;padding:8px 16px;border:0;border-radius:24px}
+#kant{flex:3 1 220px;display:grid;grid-template-columns:1fr 1fr;height:48px;border-radius:24px;padding:3px;position:relative}
+#kant button{position:relative;border:0;border-radius:21px;background:none;color:var(--soft);padding:0 8px}#kant [aria-pressed=true]{color:var(--ink)}
+#werk:not(.vloeibaar) #kant [aria-pressed=true]{background:linear-gradient(170deg,#fffffff5,#ffffff9e);box-shadow:0 3px 10px #101c3829}
+.haal .btn{color:#0b1220}.haal .btn:hover{opacity:1}
 .keus{display:flex;align-items:center;gap:4px 12px;flex-wrap:wrap}.keus>span{flex:0 0 62px;font-size:15px;color:var(--soft)}
 .keus>div{display:flex;flex-wrap:wrap}
 .stip{width:40px;height:44px;padding:0;border:0;background:none;display:grid;place-items:center}
@@ -69,7 +81,7 @@ section{padding-block:clamp(56px,8vw,110px)}
 .open{width:min(100%,520px);margin:auto}
 .trio{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.75fr) minmax(0,1fr);gap:clamp(18px,4vw,60px);align-items:end;margin-top:36px}
 .trio button{display:block;padding:0;border:0;background:none;color:inherit;font:700 18px/1.3 Jakarta,system-ui,sans-serif;cursor:pointer;transition:transform .45s cubic-bezier(.3,1.7,.5,1)}
-.trio button:hover{transform:translateY(-12px) scale(1.04)}.trio b{display:block;margin-top:16px}
+.trio button:hover{transform:translateY(-12px) scale(1.04)}.trio b{display:table;position:relative;margin:-26px auto 0;padding:10px 20px;border-radius:24px;white-space:nowrap}
 .rl{display:block;position:relative}.rl img{width:100%}.rl canvas{position:absolute;inset:0}.speelt img{visibility:hidden}
 .meerin>b{display:block;font-size:clamp(90px,14vw,180px);line-height:.95;font-weight:800;letter-spacing:-.06em;font-variant-numeric:tabular-nums}
 .lint{overflow:hidden;margin:0 0 28px;font-weight:800;font-size:22px;white-space:pre}.lint>div{width:max-content;animation:lint 22s linear infinite}@keyframes lint{to{transform:translateX(-50%)}}
@@ -87,8 +99,8 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px 40
 @media(max-width:639px){
 #werk .in{display:block;height:auto;padding-block:20px 20px}
 .kop h1{font-size:clamp(32px,9.4vw,40px)}.kop{color:inherit;height:128px;display:grid;grid-template-columns:minmax(0,1fr) auto;align-content:start;align-items:center;gap:10px}.kop p{grid-row:2;grid-column:1/-1;margin:0;font-size:17px;max-width:235px}.haal small,.ruim{display:none}
-#podium{height:clamp(420px,62svh,560px);margin-inline:-16px}#vlak{display:none}#paneel{margin-top:22px;padding:16px;border:0;border-radius:26px;background:var(--vlak)}.k{padding-inline:8px;font-size:15px}
-.trio{grid-template-columns:1fr 1fr}.trio .w{grid-column:1/-1;grid-row:1}}
+#podium{height:clamp(420px,62svh,560px);margin-inline:-16px}#vlak{display:none}#paneel{margin-top:22px;padding:16px;border:0}#onder{display:block;position:absolute!important;inset:0;border-radius:30px}.k{padding-inline:8px;font-size:15px}
+.trio b{padding:9px 13px;font-size:15px}.trio{grid-template-columns:1fr 1fr}.trio .w{grid-column:1/-1;grid-row:1}}
 @media(max-width:340px){.kop h1{font-size:25px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
@@ -99,16 +111,16 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px 40
 <body>
 <header class="menu" data-kleur="graadje"><div><a class="thuis" href="/" aria-label="Plonqi"><span>P</span><span>l</span><span class="o">o</span><span>n</span><span>q</span><span>i</span></a><nav aria-label="Menu"><a href="/spaarvarken/">Knorrie</a><a href="/telefoon/" aria-current="page">Graadje</a><a href="/installeren.html" data-en="Install">Installeren</a><a href="/privacy.html">Privacy</a></nav></div></header>
 <main>
-<div id="werk">
-  <canvas id="blad" aria-hidden="true"></canvas><div id="dim"></div>
+<div id="werk" data-rustig>
+  <div id="doek"><canvas id="blad" aria-hidden="true"></canvas><canvas id="telefoon" tabindex="0" hidden aria-label="Telefoon in 3D. Draai hem door te slepen of met de pijltjestoetsen." data-en-aria-label="Phone in 3D. Drag or use the arrow keys to turn it."></canvas><div id="namen"></div></div>
   <div class="in">
-    <div id="vlak"></div>
+    <div id="vlak" class="glas"></div>
     <div class="kop"><h1>Graadje</h1><p><span data-en="Take your phone apart without a screwdriver.">Haal je telefoon uit elkaar zonder schroevendraaier.</span> <span class="ruim" data-en="Try it right here.">Probeer het hier.</span></p>
-      <div class="haal"><a class="btn geen-ios" href="https://raw.githubusercontent.com/Plonqi/graadje/main/uitgave/Graadje.apk" data-en="Download the app">Download de app</a><small><span data-en="For Android 8 and newer">Voor Android 8 en nieuwer</span><span id="versie"></span></small></div></div>
-    <div id="podium" class="reis-telefoon"><img id="foto" src="telefoon.webp" width="598" height="1266" alt="Een opengemaakte Galaxy S26 Ultra" data-en-alt="An opened Galaxy S26 Ultra"><canvas id="telefoon" tabindex="0" hidden aria-label="Telefoon in 3D. Draai hem door te slepen of met de pijltjestoetsen." data-en-aria-label="Phone in 3D. Drag or use the arrow keys to turn it."></canvas><div id="namen"></div></div>
-    <div id="paneel">
-      <select id="model" aria-label="Kies een telefoon" data-en-aria-label="Choose a phone"></select>
-      <div class="r"><button class="k" id="buiten" aria-pressed="false" data-en="Outside">Buitenkant</button><button class="k" id="binnen" aria-pressed="true" data-en="Inside">Binnenin</button><button class="k" id="om" data-en="Turn over">Draai om</button><button class="k" id="klap" hidden></button></div>
+      <div class="haal"><a class="btn glas geen-ios" href="https://raw.githubusercontent.com/Plonqi/graadje/main/uitgave/Graadje.apk" data-en="Download the app">Download de app</a><small><span data-en="For Android 8 and newer">Voor Android 8 en nieuwer</span><span id="versie"></span></small></div></div>
+    <div id="podium" class="reis-telefoon"><img id="foto" src="telefoon.webp" width="598" height="1266" alt="Een opengemaakte Galaxy S26 Ultra" data-en-alt="An opened Galaxy S26 Ultra"></div>
+    <div id="paneel"><div id="onder" class="glas"></div>
+      <select id="model" class="glas" aria-label="Kies een telefoon" data-en-aria-label="Choose a phone"></select>
+      <div class="r"><div id="kant" class="glas"><button id="buiten" aria-pressed="false" data-en="Outside">Buitenkant</button><button id="binnen" aria-pressed="true" data-en="Inside">Binnenin</button></div><button class="k glas" id="om" data-en="Turn over">Draai om</button><button class="k glas" id="klap" hidden></button></div>
       <div class="keus"><span data-en="Colour">Kleur</span><div id="kleuren"></div></div>
       <div class="keus"><span data-en="Surface">Werkblad</span><div id="bladen"></div></div>
       <p id="zeg" aria-live="polite"></p>
@@ -120,9 +132,9 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px 40
 <section id="toestellen" class="mat"><div class="in">
   <h2 data-en="Pick one and take it apart">Kies er een en haal hem uit elkaar</h2>
   <div class="trio" id="rek">
-    <button data-i="s26-ultra" aria-label="Galaxy S26 Ultra"><span class="rl"><img src="../reeks/s26-ultra/25.webp" alt="" loading="lazy"><canvas data-reeks="../reeks/s26-ultra" data-aantal="26" width="440" height="847"></canvas></span><b>Galaxy S26 Ultra</b></button>
-    <button data-i="z-fold8" class="w" aria-label="Galaxy Z Fold8"><span class="rl"><img src="../reeks/z-fold8/21.webp" alt="" loading="lazy"><canvas data-reeks="../reeks/z-fold8" data-aantal="22" width="640" height="581"></canvas></span><b>Galaxy Z Fold8</b></button>
-    <button data-i="pixel-10-pro" aria-label="Pixel 10 Pro"><span class="rl"><img src="../reeks/pixel-10-pro/21.webp" alt="" loading="lazy"><canvas data-reeks="../reeks/pixel-10-pro" data-aantal="22" width="340" height="675"></canvas></span><b>Pixel 10 Pro</b></button>
+    <button data-i="s26-ultra" aria-label="Galaxy S26 Ultra"><span class="rl"><img src="../reeks/s26-ultra/25.webp" alt="" loading="lazy"><canvas data-reeks="../reeks/s26-ultra" data-aantal="26" width="440" height="847"></canvas></span><b class="glas pil">Galaxy S26 Ultra</b></button>
+    <button data-i="z-fold8" class="w" aria-label="Galaxy Z Fold8"><span class="rl"><img src="../reeks/z-fold8/21.webp" alt="" loading="lazy"><canvas data-reeks="../reeks/z-fold8" data-aantal="22" width="640" height="581"></canvas></span><b class="glas pil">Galaxy Z Fold8</b></button>
+    <button data-i="pixel-10-pro" aria-label="Pixel 10 Pro"><span class="rl"><img src="../reeks/pixel-10-pro/21.webp" alt="" loading="lazy"><canvas data-reeks="../reeks/pixel-10-pro" data-aantal="22" width="340" height="675"></canvas></span><b class="glas pil">Pixel 10 Pro</b></button>
   </div>
 </div></section>
 
@@ -142,13 +154,13 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px 40
 const TOESTELLEN={'s26-ultra':'Galaxy S26 Ultra','z-fold8':'Galaxy Z Fold8','pixel-10-pro':'Pixel 10 Pro'};
 const BLADEN={blauw:['Blauwe mat','Blue mat'],eiken:['Eikenhout','Oak'],marmer:['Marmer','Marble'],snijmat:['Snijmat','Cutting mat'],leisteen:['Leisteen','Slate'],leer:['Leer','Leather']};
 const DELEN={soc:['Processor','Processor','Rekent alles uit wat je telefoon doet.','Does all the calculating your phone needs.'],memory:['Geheugen','Memory','Onthoudt waar je open apps mee bezig zijn.','Remembers what your open apps are doing.'],modem:['Modem','Modem','Regelt 4G, 5G en wifi.','Handles 4G, 5G and wifi.'],camera:['Camera’s','Cameras','Elke lens heeft een eigen sensor eronder.','Each lens has its own sensor underneath.'],battery:['Batterij','Battery','Het grootste onderdeel van bijna elke telefoon.','The largest part of almost every phone.'],speaker:['Luidspreker','Speaker','Zit meestal onderin, naast de laadpoort.','Usually sits at the bottom, next to the charging port.'],port:['Laadpoort','Charging port','Voor opladen en gegevens.','For charging and data.']};
-const $=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $=i=>document.getElementById(i),donker=matchMedia('(prefers-color-scheme: dark)'),calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const nu={id:'s26-ultra',kleur:0,blad:'blauw',binnen:true,deel:null};
 let stage=null,K=null;
 const naam=id=>TOESTELLEN[id];
 
 $('model').innerHTML=Object.entries(TOESTELLEN).map(([i,n])=>`<option value="${i}">${n}</option>`).join('');
-$('namen').innerHTML=Object.keys(DELEN).map(d=>`<button data-d="${d}" hidden></button>`).join('');
+$('namen').innerHTML=Object.keys(DELEN).map(d=>`<button class="glas" data-d="${d}" hidden></button>`).join('');
 
 const teksten=()=>{
   for(const b of $('namen').children)b.textContent=tekst(...DELEN[b.dataset.d]);
@@ -165,10 +177,12 @@ const knoppen=()=>{
   $('hoe').textContent=K?tekst(K.how(ph),`The ${ph.name} is measured from product photos, and the inside is redrawn from photos in repair manuals or of an opened phone. Some covers are left out. Where the chips sit under their covers is usually an estimate.`):'';
 };
 
+// Waar op het doek de telefoon mag staan
+const vak=()=>{const p=$('podium').getBoundingClientRect(),o=$('doek').getBoundingClientRect();return {x:p.left-o.left,y:p.top-o.top,w:p.width,h:p.height}};
 // Namen bij de onderdelen; ze duwen elkaar opzij als ze te dicht op elkaar zitten
 const plaats=()=>{
   if(!stage?.phone)return;
-  const W=$('podium').clientWidth,H=$('podium').clientHeight,zien=nu.binnen&&stage.partness>.25&&stage.now.open>.6,l=[];
+  const {x:X,y:Y,w:W,h:H}=vak(),zien=nu.binnen&&stage.partness>.25&&stage.now.open>.6,l=[];
   for(const b of $('namen').children){
     const p=zien&&stage.where(b.dataset.d);b.hidden=!p;if(!p)continue;
     b.setAttribute('aria-pressed',b.dataset.d===nu.deel);l.push({b,x:p.x,y:p.y,w:b.offsetWidth,h:b.offsetHeight});
@@ -179,7 +193,7 @@ const plaats=()=>{
       if(ox<=0||oy<=0)continue;stil=false;
       if(oy<=ox){const s=(c.y<a.y?-1:1)*oy/2;a.y-=s;c.y+=s}else{const s=(c.x<a.x?-1:1)*ox/2;a.x-=s;c.x+=s}
     }
-    for(const q of l){q.x=Math.min(W-6-q.w/2,Math.max(6+q.w/2,q.x));q.y=Math.min(H-6-q.h/2,Math.max(6+q.h/2,q.y))}
+    for(const q of l){q.x=Math.min(X+W-6-q.w/2,Math.max(X+6+q.w/2,q.x));q.y=Math.min(Y+H-6-q.h/2,Math.max(Y+6+q.h/2,q.y))}
     if(stil)break}
   for(const {b,x,y,w,h} of l)b.style.transform=`translate(${(x-w/2).toFixed(1)}px,${(y-h/2).toFixed(1)}px)`;
 };
@@ -187,11 +201,15 @@ const plaats=()=>{
 let gelegd='';
 const leg=()=>{ // het werkblad achter de telefoon
   if(!K)return;
-  const w=$('werk').clientWidth,h=$('werk').clientHeight,p=$('podium').getBoundingClientRect(),o=$('werk').getBoundingClientRect(),top=p.top-o.top,foot=p.bottom-o.top;
-  const key=[w,h,nu.blad,Math.round(top)].join();if(key===gelegd)return;gelegd=key;
-  const ph=stage?.phone?.size??{W:78,H:163},hoog=stage?.scale()??p.height*.9,g=K.groundById(nu.blad);
-  K.paintMat($('blad'),w,h,{ground:g,top,foot,phone:{x:p.left-o.left+p.width/2,y:top+p.height/2,w:hoog*ph.W/ph.H,h:hoog}},()=>key===gelegd)
-    .then(ok=>{if(!ok)return;$('werk').style.background=g.color;$('werk').classList.toggle('wit',['snijmat','leisteen','leer'].includes(nu.blad));stage?.setGround(g)}).catch(()=>{gelegd=''});
+  const w=$('doek').clientWidth,h=$('doek').clientHeight,p=vak(),wit=['snijmat','leisteen','leer'].includes(nu.blad);
+  if(stage){stage.margin={top:p.y+16,bottom:h-p.y-p.h+16,left:p.x,right:w-p.x-p.w};stage.aim();stage.kick()}
+  const key=[w,h,nu.blad,Math.round(p.y),Math.round(p.x),donker.matches].join();if(key===gelegd)return;gelegd=key;
+  const ph=stage?.phone?.size??{W:78,H:163},hoog=stage?.scale()??p.h*.9,g=K.groundById(nu.blad);
+  K.paintMat($('blad'),w,h,{ground:g,top:p.y,foot:p.y+p.h,phone:{x:p.x+p.w/2,y:p.y+p.h/2,w:hoog*ph.W/ph.H,h:hoog}},()=>key===gelegd)
+    .then(ok=>{if(!ok)return;
+      // Iets donkerder in het donkere thema, en onder witte letters. Waar de mat ophoudt komt zijn kleur; het glas kijkt naar hetzelfde beeld.
+      const c=$('blad').getContext('2d');c.save();c.setTransform(1,0,0,1,0,0);c.globalCompositeOperation='destination-over';c.fillStyle=g.color;c.fillRect(0,0,$('blad').width,$('blad').height);c.globalCompositeOperation='source-over';c.fillStyle=donker.matches?wit?'#05223880':'#052238b8':wit?'#0000004d':'#0000';c.fillRect(0,0,$('blad').width,$('blad').height);c.restore();
+      $('werk').style.background=g.color;$('werk').style.setProperty('--shade',g.shade.join(' '));$('werk').classList.toggle('wit',wit);stage?.setGround(g);stage?.glass?.setMat($('blad'));stage?.wake(60)}).catch(()=>{gelegd=''});
 };
 const kies=(id,kleur=0)=>{
   const ander=id!==nu.id;nu.id=id;nu.kleur=kleur;$('model').value=id;
@@ -212,13 +230,14 @@ $('kleuren').addEventListener('click',e=>{const b=e.target.closest('button');if(
 $('bladen').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;nu.blad=b.dataset.b;for(const x of $('bladen').children)x.setAttribute('aria-pressed',x===b);leg()});
 $('rek').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;pak();strooi(b,.4,18);kijk(false);kies(b.dataset.i);$('werk').scrollIntoView({behavior:calm?'auto':'smooth'});setTimeout(()=>kijk(true),1100)});
 // Het muiswiel scrolt de pagina; zoomen gaat met ctrl erbij of door te knijpen op een touchpad
-$('podium').parentNode.addEventListener('wheel',e=>{if(!e.ctrlKey)e.stopPropagation()},true);
+donker.addEventListener('change',()=>leg());
+$('werk').addEventListener('wheel',e=>{if(!e.ctrlKey)e.stopPropagation()},true);
 document.addEventListener('taal',teksten);
 $('model').value=nu.id;teksten();
 
 // Zolang niemand hem aanraakt, wiegt de telefoon heen en weer en gaat hij om de beurt open en dicht.
 let vrij=!calm;const pak=()=>{vrij=false};
-for(const e of ['pointerdown','keydown'])$('podium').addEventListener(e,pak,true);$('paneel').addEventListener('pointerdown',pak);$('paneel').addEventListener('change',pak);
+for(const e of ['pointerdown','keydown'])$('doek').addEventListener(e,pak,true);$('paneel').addEventListener('pointerdown',pak);$('paneel').addEventListener('change',pak);
 let inBeeld=false;new IntersectionObserver(([e])=>{inBeeld=e.isIntersecting}).observe($('podium'));
 let tel=0;setInterval(()=>{
   if(!vrij||!stage||!inBeeld||document.hidden)return;tel++;
@@ -229,18 +248,30 @@ let tel=0;setInterval(()=>{
 document.querySelector('.lint>div').textContent='Samsung  •  Google  •  Apple  •  OnePlus  •  Oppo  •  Xiaomi  •  Nothing  •  Fairphone  •  '.repeat(2);
 if(!calm)new IntersectionObserver(([e],o)=>{if(!e.isIntersecting)return;o.disconnect();const t0=performance.now(),f=t=>{const u=Math.min(1,Math.max(0,(t-t0)/1400));$('meer68').textContent='+'+Math.round(68*(1-(1-u)**3));if(u<1)requestAnimationFrame(f)};requestAnimationFrame(f)},{threshold:.5}).observe($('meer68'));
 
+// Dezelfde soorten glas als in de app: het paneel, de knoppen, de schuivende druppel en de namen
+const vloei=()=>{
+  const paneel={bezel:34,bend:64,blur:9,milk:.44,light:.62},knop={bezel:21,bend:36,blur:1.8,milk:.5,light:.6};
+  K.glass($('vlak'),paneel);K.glass($('onder'),paneel);
+  K.glass($('kant'),{bezel:14,bend:20,blur:9,milk:.12,light:.5,gleam:.55});
+  K.glass($('kant'),{glide:'[aria-pressed=true]',bezel:16,bend:26,blur:6,milk:.62,light:.7,gleam:1.2});
+  for(const e of [$('model'),$('om'),$('klap'),document.querySelector('.haal .btn')])K.glass(e,knop);
+  for(const b of $('namen').children)K.glass(b,{bezel:17,bend:26,blur:2.4,milk:.46,light:.5});
+  const aan=v=>$('werk').classList.toggle('vloeibaar',v);aan(true);K.watchGlass(ms=>stage?.wake(ms));
+  $('telefoon').addEventListener('webglcontextlost',()=>aan(false));$('telefoon').addEventListener('webglcontextrestored',()=>{aan(true);stage?.kick()});
+};
+
 // De 3D-telefoon komt pas na de rest van de pagina
-const start=()=>{const s=document.createElement('script');s.src='kijker.min.js?v=416aedcf';s.onload=()=>{
+const start=()=>{const s=document.createElement('script');s.src='kijker.min.js?v=e5bbfee0';s.onload=()=>{
   K=window.Kijker;
   try{
     $('telefoon').hidden=false;
-    stage=new K.Stage($('telefoon'),{reducedMotion:calm,ground:K.groundById('blauw'),onFrame:plaats,onPick:d=>{if(!d||DELEN[d])wijs(d===nu.deel?null:d)}});
+    stage=new K.Stage($('telefoon'),{reducedMotion:calm,ground:K.groundById('blauw'),glass:!matchMedia('(prefers-reduced-transparency: reduce)').matches,onFrame:plaats,onPick:d=>{if(!d||DELEN[d])wijs(d===nu.deel?null:d)}});
     stage.heatTex.image.data.fill(0);stage.heatTex.needsUpdate=true;stage.heatTex2.image.data.fill(0);stage.heatTex2.needsUpdate=true; // geen warmte op deze pagina
-    stage.margin={top:16,bottom:16,left:0,right:0};
+    if(stage.glass)vloei();
     const ph=K.phoneById(nu.id);stage.setPhone(ph,ph.colors[nu.kleur]);nu.binnen=calm;stage.setView(calm?'inside':'outside',true);if(!calm)setTimeout(()=>{if(vrij)kijk(true)},700);
     $('foto').hidden=true;
-  }catch{stage=null;$('telefoon').hidden=true;for(const i of ['buiten','binnen','om'])$(i).hidden=true}
-  knoppen();leg();new ResizeObserver(leg).observe($('werk'));
+  }catch{stage=null;$('werk').classList.remove('vloeibaar');$('telefoon').hidden=true;for(const i of ['kant','om'])$(i).hidden=true}
+  knoppen();leg();const maat=new ResizeObserver(leg);maat.observe($('werk'));maat.observe($('podium'));
 };document.body.append(s)};
 if(document.readyState==='complete')start();else addEventListener('load',start);
 

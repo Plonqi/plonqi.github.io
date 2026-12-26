@@ -9,3 +9,7 @@ Er staan met opzet maar drie toestellen op de pagina: het is een voorproefje, vo
     node bron/bouw.mjs ../../graadje
 
 Welke toestellen erin zitten, staat in `bron/bouw.mjs`. Hou `TOESTELLEN` in `index.html` daaraan gelijk, zet in `modellen/` een plaatje per toestel en pas het aantal "+68" aan (hier en op de startpagina). Het versienummer bij de downloadknop leest de pagina zelf uit `uitgave/versie.json`.
+
+## Het glas
+
+De knoppen, namen en panelen zijn van hetzelfde vloeibare glas als in de app: `src/glass.js` uit de repository `graadje`, met dezelfde instellingen. Het wordt in de 3D-weergave getekend, die daarom het hele werkblad vult (`#doek`). `bouw.mjs` past één ding aan: plekken tellen vanaf het doek, omdat de pagina scrolt. Klasse `glas` geeft het matglas dat je ziet zolang de 3D-weergave er nog niet is; `vloei()` in `index.html` zegt welke stukken echt glas worden.
