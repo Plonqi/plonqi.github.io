@@ -12,4 +12,4 @@ Welke toestellen erin zitten, staat in `bron/bouw.mjs`. Hou `TOESTELLEN` in `ind
 
 ## Het glas
 
-De knoppen, namen en panelen zijn van hetzelfde vloeibare glas als in de app: `src/glass.js` uit de repository `graadje`, met dezelfde instellingen. Het wordt in de 3D-weergave getekend, die daarom het hele werkblad vult (`#doek`). `bouw.mjs` past één ding aan: plekken tellen vanaf het doek, omdat de pagina scrolt. Klasse `glas` geeft het matglas dat je ziet zolang de 3D-weergave er nog niet is; `vloei()` in `index.html` zegt welke stukken echt glas worden.
+De knoppen en panelen zijn van hetzelfde vloeibare glas als in de app: `src/glass.js` uit de repository `graadje`, met dezelfde instellingen. Het wordt in de 3D-weergave getekend, die daarom het hele werkblad vult (`#doek`). `bouw.mjs` past één ding aan: plekken tellen vanaf het doek, omdat de pagina scrolt. Klasse `glas` geeft het matglas dat je ziet zolang de 3D-weergave er nog niet is; `vloei()` in `index.html` zegt welke stukken echt glas worden.
