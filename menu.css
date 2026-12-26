@@ -20,11 +20,11 @@
 @keyframes draai{0%,22%,to{transform:none}8%{transform:translateY(-12px) rotateY(180deg)}16%{transform:rotateY(360deg)}}
 .menu nav{display:flex;gap:6px;margin-right:-10px}
 .menu nav a{display:flex;align-items:center;gap:8px;min-height:48px;padding:6px 16px 6px 10px;border-radius:99px;transition:background .3s,transform .4s cubic-bezier(.3,1.9,.5,1)}
-.menu nav a::before{content:"";flex:none;width:32px;height:32px;background:center/contain no-repeat;transition:transform .4s cubic-bezier(.3,1.9,.5,1)}
-.menu [href^="/spaarvarken"]::before{background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Cpath d=%22M6 13 4 4l8 4M26 13l2-9-8 4%22 fill=%22%23ff7fae%22 stroke=%22%23c93b76%22 stroke-width=%222%22 stroke-linejoin=%22round%22/%3E%3Ccircle cx=%2216%22 cy=%2217%22 r=%2212%22 fill=%22%23ff9cc2%22 stroke=%22%23c93b76%22 stroke-width=%222%22/%3E%3Crect x=%2211.5%22 y=%229%22 width=%229%22 height=%222.4%22 rx=%221.2%22 fill=%22%237a1f49%22/%3E%3Ccircle cx=%2211%22 cy=%2215%22 r=%221.7%22 fill=%22%233a0f24%22/%3E%3Ccircle cx=%2221%22 cy=%2215%22 r=%221.7%22 fill=%22%233a0f24%22/%3E%3Cellipse cx=%2216%22 cy=%2221%22 rx=%225%22 ry=%223.6%22 fill=%22%23ff6fa3%22/%3E%3Ccircle cx=%2214.2%22 cy=%2221%22 r=%221%22 fill=%22%237a1f49%22/%3E%3Ccircle cx=%2217.8%22 cy=%2221%22 r=%221%22 fill=%22%237a1f49%22/%3E%3C/svg%3E")}
-.menu [href^="/telefoon"]::before{background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect x=%228%22 y=%222%22 width=%2216%22 height=%2228%22 rx=%224%22 fill=%22%232ba3e3%22 stroke=%22%230a3d63%22 stroke-width=%222%22/%3E%3Crect x=%2211.5%22 y=%226%22 width=%225%22 height=%225%22 rx=%221.5%22 fill=%22%230a3d63%22/%3E%3Crect x=%2211.5%22 y=%2214%22 width=%229%22 height=%2211%22 rx=%221.5%22 fill=%22%23fff%22/%3E%3Cpath d=%22m16.5 15.5-3 4.5h2.5l-.5 3.5 3-4.5H16z%22 fill=%22%23ff9d1c%22/%3E%3Cpath d=%22M19 7h2v4h-2%22 stroke=%22%23ffd55c%22 stroke-width=%221.5%22 fill=%22none%22/%3E%3C/svg%3E")}
-.menu [href^="/installeren"]::before{background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect x=%223%22 y=%2220%22 width=%2226%22 height=%229%22 rx=%224%22 fill=%22%230b6b45%22/%3E%3Cpath d=%22M16 3v14m-7-6 7 7 7-7%22 fill=%22none%22 stroke=%22%23063d27%22 stroke-width=%227%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M16 3v14m-7-6 7 7 7-7%22 fill=%22none%22 stroke=%22%235fe0a5%22 stroke-width=%223.6%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Ccircle cx=%2224%22 cy=%2224.5%22 r=%221.5%22 fill=%22%23fff%22/%3E%3C/svg%3E")}
-.menu [href^="/privacy"]::before{background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Cpath d=%22M9.5 15v-4a6.5 6.5 0 0 1 13 0v4%22 fill=%22none%22 stroke=%22%235b6f86%22 stroke-width=%223.5%22 stroke-linecap=%22round%22/%3E%3Crect x=%225%22 y=%2214%22 width=%2222%22 height=%2216%22 rx=%225%22 fill=%22%23ffd24a%22 stroke=%22%23a5670a%22 stroke-width=%222%22/%3E%3Ccircle cx=%2216%22 cy=%2220.5%22 r=%222.3%22 fill=%22%236b3a04%22/%3E%3Cpath d=%22M16 21v4.5%22 stroke=%22%236b3a04%22 stroke-width=%222.2%22 stroke-linecap=%22round%22/%3E%3C/svg%3E")}
+.menu nav a::before{content:"";flex:none;width:38px;height:38px;background:center/contain no-repeat;transition:transform .4s cubic-bezier(.3,1.9,.5,1)}
+.menu [href^="/spaarvarken"]::before{background-image:url(/menu/knorrie.webp)}
+.menu [href^="/telefoon"]::before{background-image:url(/menu/graadje.webp)}
+.menu [href^="/installeren"]::before{background-image:url(/menu/installeren.webp)}
+.menu [href^="/privacy"]::before{background-image:url(/menu/privacy.webp)}
 .menu nav a:hover{background:light-dark(#fff8,#fff3)}.menu nav a:hover::before{transform:rotate(-12deg) scale(1.2)}.menu nav a:active{transform:scale(.92)}
 .menu nav [aria-current]{background:light-dark(#fff,#fff3);box-shadow:0 4px 12px -5px #0006}.menu nav [aria-current]::before{animation:knik 2.8s ease-in-out infinite}
 @keyframes knik{0%,60%,to{transform:none}70%{transform:rotate(-14deg) scale(1.12)}80%{transform:rotate(12deg) scale(1.12)}90%{transform:rotate(-6deg)}}
@@ -32,8 +32,8 @@
 .menu>div{min-height:70px;gap:6px;padding-inline:12px}
 .menu .thuis{font-size:clamp(21px,6.6vw,28px)}
 .menu nav{gap:0;margin-right:-6px}
-.menu nav a{flex-direction:column;gap:2px;min-width:clamp(50px,16vw,66px);padding:6px 3px;border-radius:18px;font-size:clamp(10.5px,3.1vw,12.5px);text-align:center}
-.menu nav a::before{width:28px;height:28px}}
+.menu nav a{flex-direction:column;gap:0;min-width:clamp(50px,16vw,66px);padding:6px 3px;border-radius:18px;font-size:clamp(10.5px,3.1vw,12.5px);text-align:center}
+.menu nav a::before{width:36px;height:36px}}
 @media(prefers-reduced-motion:reduce){.menu *,.menu *::before,.menu::after{animation:none!important;transition:none!important}}
 /* Alleen op iPhone en iPad, of juist daar niet; taal.js zet de klasse ios */
 :root:not(.ios) .alleen-ios,.ios .geen-ios{display:none!important}
