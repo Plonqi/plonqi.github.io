@@ -1,117 +1,99 @@
-// Alles waar je op de Knorrie-pagina mee kunt spelen.
+// De Knorrie-pagina: alles beweegt mee met het scrollen, vooruit en ook weer terug.
 {
 const $ = (i) => document.getElementById(i), stil = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const kiesUit = (l) => l[Math.floor(Math.random() * l.length)];
+const klem = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), zacht = (x) => x * x * (3 - 2 * x), deel = (x, a, b) => klem((x - a) / (b - a));
 const euro = (n) => tekst('€ ', '€') + Math.round(n).toLocaleString(tekst('nl-NL', 'en-GB'));
+const kreet = (el, [nl, en]) => { const t = tekst(nl, en); if (el.textContent === t) return; el.textContent = t; el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop'); };
 
-// 1. Het speelveld: munten naar Knorrie slepen of erop tikken
-const v = Varken($('dier'), { stand: 'low' });
-// Dezelfde grenzen als in de app
-const stand = (b) => (b <= 0 ? 'broke' : b < 5 ? 'low' : b < 50 ? 'ok' : b < 100 ? 'rich' : b < 1000 ? 'gold' : 'galaxy');
-const ZIN = {
-  broke: [['Mijn buik is leeg...', 'My tummy is empty...'], ['Heb je een muntje?', 'Got a coin for me?']],
-  low: [['Ik lust er nog wel een!', 'I could eat another one!'], ['Sleep een munt naar me toe!', 'Drag a coin to me!']],
-  ok: [['Mmm, lekker!', 'Mmm, tasty!'], ['Knor knor!', 'Oink oink!'], ['Nog eentje?', 'One more?']],
-  rich: [['Kijk, een kroon!', 'Look, a crown!'], ['Ik voel me rijk!', 'I feel rich!']],
-  gold: [['Ik ben van goud!', 'I’m made of gold!'], ['Glim ik een beetje?', 'Am I shiny?']],
-  galaxy: [['Ik ben een sterrenstelsel!', 'I’m a galaxy!'], ['Wauw, tot aan de maan!', 'Wow, to the moon!']],
+// Een stuk dat blijft staan: teken(p) krijgt 0 (bovenaan) tot 1 (voorbij). Het loopt iets achter je vinger aan, dat oogt soepel.
+const stukken = [];
+const stuk = (id, teken) => stukken.push({ el: $(id), teken, p: null });
+let loopt = false;
+const stap = () => {
+  loopt = false;
+  for (const s of stukken) {
+    const r = s.el.getBoundingClientRect(), doel = klem(-r.top / (r.height - innerHeight));
+    if (s.p !== null && (r.bottom < -200 || r.top > innerHeight + 200) && s.p === doel) continue;
+    const nu = s.p === null || stil ? doel : s.p + (doel - s.p) * .16, klaar = Math.abs(doel - nu) < .0004;
+    if (s.p === doel) continue;
+    s.p = klaar ? doel : nu; s.teken(s.p); if (!klaar) loopt = true;
+  }
+  if (loopt) requestAnimationFrame(stap);
 };
-let b = 3, laat = 3, loop = 0, aangeraakt = false;
-const zeg = (nl, en) => { const z = $('zeg'); z.textContent = tekst(nl, en); z.classList.remove('pop'); void z.offsetWidth; z.classList.add('pop'); };
-const tel = () => {
-  cancelAnimationFrame(loop); if (stil) { laat = b; $('saldo').textContent = euro(b); return; }
-  const van = laat, t0 = performance.now(), g = $('geld'); g.classList.remove('tik'); void g.offsetWidth; g.classList.add('tik');
-  const stap = (t) => { const u = Math.min(1, Math.max(0, (t - t0) / 700)); laat = van + (b - van) * (1 - (1 - u) ** 3); $('saldo').textContent = euro(laat); if (u < 1) loop = requestAnimationFrame(stap); };
-  loop = requestAnimationFrame(stap);
-};
-const hap = (c) => {
-  const was = stand(b); b = Math.min(b + c, 99999); const nu = stand(b);
-  v.rig.classList.add('is-fed'); setTimeout(() => v.rig.classList.remove('is-fed'), 600); tel();
-  if (nu !== was) {
-    v.zet(nu); setTimeout(() => { v.spring(); strooi(v.vak, .3, 24); if (nu === 'gold' || nu === 'galaxy') regen(nu === 'galaxy' ? 90 : 44); }, 250);
-    if (nu === 'galaxy') wereld('galaxy');
-    zeg(...ZIN[nu][0]);
-  } else { v.eet(c === 1 ? 1 : c === 5 ? 2 : 4); zeg(...kiesUit(ZIN[nu])); }
-};
-// De munt die je pakt vliegt naar de gleuf; er ligt meteen weer een nieuwe klaar.
-const vlieg = (k, dx, dy) => {
-  const a = k.getBoundingClientRect(), d = $('dier').getBoundingClientRect(), c = +k.dataset.c;
-  k.style.translate = '';
-  if (stil) { hap(c); return; }
-  const kop = k.cloneNode(true); kop.classList.add('vast'); kop.setAttribute('aria-hidden', 'true'); kop.tabIndex = -1;
-  kop.style.cssText = `position:fixed;left:${a.left}px;top:${a.top}px;width:${a.width}px;margin:0;scale:1;animation:none`; $('la').append(kop);
-  const x = d.left + d.width / 2 - a.left - a.width / 2, y = d.top + d.height * .25 - a.top - a.height / 2;
-  kop.animate([{ transform: 'none' }, { transform: `translate(${x * .7}px,${y - 90}px) rotateY(360deg)`, offset: .55, easing: 'ease-in' }, { transform: `translate(${x}px,${y}px) rotateY(720deg) scale(.3)` }], { duration: dy < -60 ? 380 : 620, easing: 'cubic-bezier(.2,.6,.4,1)', fill: 'forwards' }).onfinish = () => { kop.remove(); hap(c); };
-  k.animate([{ transform: 'translateY(90px) scale(.3)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 480, easing: 'cubic-bezier(.3,1.7,.5,1)' });
-};
-for (const k of $('la').querySelectorAll('button')) {
-  let s = null;
-  k.addEventListener('pointerdown', (e) => { aangeraakt = true; s = { x: e.clientX, y: e.clientY, dx: 0, dy: 0 }; k.setPointerCapture(e.pointerId); k.classList.add('vast'); v.schrik(); });
-  k.addEventListener('pointermove', (e) => { if (!s) return; s.dx = e.clientX - s.x; s.dy = e.clientY - s.y; k.style.translate = `${s.dx}px ${s.dy}px`; });
-  const los = (weg) => {
-    if (!s) return; const { dx, dy } = s, d = $('dier').getBoundingClientRect(), a = k.getBoundingClientRect(), mx = a.left + a.width / 2, my = a.top + a.height / 2; s = null; k.classList.remove('vast');
-    const raak = mx > d.left - 40 && mx < d.right + 40 && my > d.top - 60 && my < d.bottom + 30;
-    if (!weg && (raak || Math.hypot(dx, dy) < 9)) { vlieg(k, dx, dy); return; }
-    k.style.translate = ''; if (!stil) k.animate([{ translate: `${dx}px ${dy}px` }, { translate: '0 0' }], { duration: 520, easing: 'cubic-bezier(.3,1.6,.5,1)' });
-    if (!weg) zeg('Hé, hier is mijn mond!', 'Hey, my mouth is over here!');
-  };
-  k.addEventListener('pointerup', () => los(false)); k.addEventListener('pointercancel', () => los(true));
-  k.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); aangeraakt = true; vlieg(k, 0, 0); } });
-}
-$('leeg').addEventListener('click', () => { aangeraakt = true; if (!b) { v.wiebel(); return; } strooi(v.vak, .3, 30); b = 0; v.zet('broke'); v.schrik(); tel(); zeg(...ZIN.broke[0]); });
-$('dier').addEventListener('pointerdown', () => zeg(...kiesUit([['Hihi, dat kietelt!', 'Hee hee, that tickles!'], ['Knor!', 'Oink!'], ...ZIN[stand(b)]])));
+const wek = () => { if (!loopt) { loopt = true; requestAnimationFrame(stap); } };
 
-// 2. Werelden: een nieuwe rolt als een cirkel over de oude heen
-const WERELDEN = { light: ['Weide', 'Meadow', '#7fd3ff,#8fe3b0'], dark: ['Maannacht', 'Moonlit night', '#2a2f7a,#f7ebc6'], ocean: ['Onder water', 'Under water', '#27c3cf,#f6d9a0'], sunset: ['Zonsondergang', 'Sunset', '#ff8f7a,#ffd27a'], galaxy: ['Heelal', 'Space', '#1c0859,#b45cff'] };
-let nu = '';
-const wereld = (naam, bij) => {
-  if (naam === nu) return; nu = naam;
-  const w = document.createElement('div'); w.className = 'wereld';
-  w.innerHTML = `<svg aria-hidden="true"><use href="#scene-${naam}"/></svg>`; if (!stil) w.append(lucht(naam));
-  const vak = $('wereld'), oud = [...vak.children]; vak.append(w);
-  $('speel').classList.toggle('donker', naam === 'dark' || naam === 'galaxy');
-  for (const k of $('kies').children) k.setAttribute('aria-pressed', k.dataset.w === naam);
-  const weg = () => oud.forEach((o) => o.remove());
-  if (!oud.length || stil) { weg(); return; }
-  const r = vak.getBoundingClientRect(), p = bij?.getBoundingClientRect(), x = p ? p.left + 22 - r.left : r.width / 2, y = p ? p.top + 22 - r.top : r.height / 2;
-  w.animate([{ clipPath: `circle(0 at ${x}px ${y}px)` }, { clipPath: `circle(${Math.hypot(r.width, r.height)}px at ${x}px ${y}px)` }], { duration: 950, easing: 'cubic-bezier(.5,0,.3,1)' }).onfinish = weg;
-};
-$('kies').innerHTML = Object.entries(WERELDEN).map(([w, [nl, en, k]]) => `<button data-w="${w}" aria-label="${tekst(nl, en)}" title="${tekst(nl, en)}" style="--k:linear-gradient(${k})"></button>`).join('');
-$('kies').addEventListener('click', (e) => { const k = e.target.closest('button'); if (!k) return; aangeraakt = true; wereld(k.dataset.w, k); v.spring(); });
-wereld(getComputedStyle(document.documentElement).colorScheme === 'dark' || (document.documentElement.dataset.theme !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light');
-new IntersectionObserver(([e]) => $('wereld').classList.toggle('pauze', !e.isIntersecting)).observe($('speel'));
-zeg('Sleep een munt naar me toe!', 'Drag a coin to me!');
-if (!stil) { v.zwaai(); setTimeout(() => { if (!aangeraakt && scrollY < 200) vlieg($('la').children[1], 0, 0); }, 3200); }
+// 1. Knorrie groeit. Per halte: bedrag, stand (zelfde grenzen als in de app), wereld en tekst.
+const HALTES = [
+  [3, 'low', 'light', ['Hoi, ik ben Knorrie!', 'Hi, I’m Knorrie!']],
+  [20, 'ok', 'ocean', ['Mmm, muntjes!', 'Mmm, coins!']],
+  [63, 'rich', 'sunset', ['Kijk, een kroon!', 'Look, a crown!']],
+  [250, 'gold', 'dark', ['Ik ben van goud!', 'I’m made of gold!']],
+  [1200, 'galaxy', 'galaxy', ['Tot aan de sterren!', 'To the stars!']],
+];
+const plak = $('groei').firstElementChild, titel = plak.querySelector('.kreet'), v = Varken($('dier'), { stand: 'low' }), N = HALTES.length - 1;
+const werelden = HALTES.map(([, , naam]) => {
+  const w = document.createElement('div'); w.className = 'wereld'; w.innerHTML = `<svg aria-hidden="true"><use href="#scene-${naam}"/></svg>`;
+  if (!stil) w.append(lucht(naam)); $('wereld').append(w); return w;
+});
+const PER = 7, munten = stil ? [] : Array.from({ length: PER }, () => { const m = document.createElement('div'); m.className = 'munt'; plak.append(m); return m; });
+let halte = 0, geland = 0;
+stuk('groei', (p) => {
+  const q = Math.min(N, p * (N + .35)), k = Math.min(N - 1, Math.floor(q)), f = q - k, W = plak.clientWidth, H = plak.clientHeight;
+  // de nieuwe wereld groeit als een cirkel vanuit Knorrie
+  const open = zacht(deel(f, .5, .95)), straal = open * Math.hypot(W / 2, H * .65);
+  werelden.forEach((w, i) => {
+    const aan = i === k + 1 ? open > 0 : i === k && open < 1;
+    w.style.display = aan ? '' : 'none';
+    w.style.clipPath = i === k + 1 && open < 1 ? (stil ? 'none' : `circle(${straal}px at 50% 55%)`) : '';
+  });
+  $('geld').textContent = euro(HALTES[k][0] + (HALTES[k + 1][0] - HALTES[k][0]) * zacht(deel(f, .12, .72)));
+  const nu = f > .68 ? k + 1 : k;
+  if (nu !== halte) { const hoger = nu > halte; halte = nu; v.zet(HALTES[nu][1]); if (hoger && !stil) { v.spring(); strooi(v.vak, .3, 22); } }
+  kreet(titel, HALTES[nu][3]);
+  plak.classList.toggle('donker', nu > 2); $('pijl').style.opacity = p > .02 ? 0 : 1;
+  // de munten vallen in de gleuf
+  const d = $('dier'), gy = d.offsetTop + d.offsetHeight * .17; let n = 0;
+  munten.forEach((m, i) => {
+    const u = deel(f, .04 + i * .065, .28 + i * .065); if (u === 1) n++;
+    m.style.visibility = u > 0 && u < 1 ? 'visible' : 'hidden'; if (!(u > 0 && u < 1)) return;
+    const x = W / 2 + ((i * 37 % PER) / (PER - 1) - .5) * Math.min(W * .8, 700) * (1 - u ** 1.6), b = m.offsetWidth;
+    m.style.transform = `translate(${x - b / 2}px,${-b + (gy + b * .5) * u ** 1.5}px) rotateY(${u * 900}deg) scale(${1 - .55 * deel(u, .85, 1)})`;
+  });
+  if (n > geland) { v.rig.classList.add('is-fed'); setTimeout(() => v.rig.classList.remove('is-fed'), 600); } geland = n;
+  if (!stil) d.style.transform = `rotate(${Math.sin(q * Math.PI * 4) * 4}deg) scale(${.86 + .14 * q / N})`;
+});
+new IntersectionObserver(([e]) => $('wereld').classList.toggle('pauze', !e.isIntersecting)).observe($('groei'));
 
-// 3. Sparen: kies iets en Knorrie loopt ernaartoe
-const WENS = [4, 80, 250], loper = Varken($('loper'), { stand: 'ok' });
-let w = 1, gang = null;
-const ga = () => {
-  const per = +$('week').value, n = Math.ceil(WENS[w] / per);
-  $('pw').textContent = tekst(`${euro(per)} per week, voor ${euro(WENS[w])}`, `${euro(per)} a week, to reach ${euro(WENS[w])}`);
-  $('duur').textContent = n === 1 ? tekst('Al na 1 week!', 'In just 1 week!') : tekst(`Over ${n} weken`, `In ${n} weeks`);
-  const ver = $('weg').clientWidth - $('loper').offsetWidth - $('prijs').offsetWidth * .8, hops = Math.max(2, Math.min(9, Math.round(n / 3) + 1));
-  gang?.cancel(); if (stil) { $('loper').style.transform = `translateX(${ver}px)`; return; }
-  const f = []; for (let i = 0; i <= hops; i++) { f.push({ transform: `translate(${ver * i / hops}px,0) scale(1.06,.92)` }); if (i < hops) f.push({ transform: `translate(${ver * (i + .5) / hops}px,-46px) rotate(${i % 2 ? 6 : -6}deg)` }); }
-  gang = $('loper').animate(f, { duration: 260 * hops + 500, fill: 'forwards' });
-  gang.onfinish = () => { loper.spring(); strooi($('prijs'), .4, 18); $('prijs').animate([{ transform: 'none' }, { transform: 'scale(1.35) rotate(12deg)' }, { transform: 'none' }], { duration: 600, easing: 'cubic-bezier(.3,1.7,.5,1)' }); };
-};
-const wens = (i) => { w = i; for (const k of $('wens').children) k.setAttribute('aria-pressed', +k.dataset.w === i); $('prijs').innerHTML = $('wens').children[i].innerHTML; $('week').max = i ? 25 : 4; if (!i) $('week').value = 1; else if (+$('week').value < 5) $('week').value = 5; ga(); };
-$('wens').addEventListener('click', (e) => { const k = e.target.closest('button'); if (k) wens(+k.dataset.w); });
-$('week').addEventListener('input', ga);
-wens(1); gang?.cancel();
-new IntersectionObserver(([e], o) => { if (e.isIntersecting) { o.disconnect(); ga(); } }, { threshold: .6 }).observe($('weg'));
+// 2. Knorrie huppelt van wens naar wens
+const WENS = [['Sparen voor een ijsje', 'Saving for an ice cream'], ['Dan een koptelefoon', 'Then some headphones'], ['En dan die fiets!', 'And then that bike!'], ['Gelukt!', 'Did it!']];
+const wensen = [...document.querySelectorAll('.wens')], PLEK = [.33, .6, .87], loper = Varken($('loper'), { stand: 'ok' });
+wensen.forEach((w, i) => { w.style.left = `${PLEK[i] * 100}%`; });
+let gehad = 0;
+stuk('doel', (p) => {
+  const u = deel(p, .04, .88), B = $('weg').clientWidth, b = $('loper').offsetWidth, x = u * Math.min(B * PLEK[2] - b * .5, B - b), hop = u * 12, h = Math.abs(Math.sin(hop * Math.PI));
+  $('loper').style.transform = stil ? `translateX(${x}px)` : `translate(${x}px,${-h * 46}px) rotate(${Math.sin(hop * Math.PI) * 6}deg) scale(${1.05 - h * .05},${.94 + h * .08})`;
+  let n = 0; wensen.forEach((w, i) => { const ja = x + b * .62 >= B * PLEK[i]; w.classList.toggle('klaar', ja); if (ja) n = i + 1; });
+  if (n > gehad && !stil) strooi(wensen[n - 1], .4, 16);
+  if (n !== gehad) { gehad = n; loper.zet(['ok', 'rich', 'rich', 'gold'][n]); }
+  kreet($('doel').querySelector('.kreet'), WENS[n]);
+});
 
-// 4. Schermen van de app
-const BIJ = [['Tik geld erin of eruit', 'Tap money in or out'], ['Zie waar het bleef', 'See where it went'], ['Spaar voor meer dingen tegelijk', 'Save for several things at once']];
-const kaarten = [...$('waaier').children];
-let voor = 0, wissel = 0;
-const draai = (i) => { voor = i; kaarten.forEach((k, j) => { k.dataset.p = (j - i + 3) % 3; }); $('bij').textContent = tekst(...BIJ[i]); };
-$('waaier').addEventListener('click', (e) => { const k = e.target.closest('button'); if (!k) return; clearInterval(wissel); wissel = -1; const i = kaarten.indexOf(k); draai(i === voor ? (i + 1) % 3 : i); });
-draai(0);
-if (!stil) new IntersectionObserver(([e]) => { if (wissel === -1) return; clearInterval(wissel); if (e.isIntersecting) wissel = setInterval(() => draai((voor + 1) % 3), 2600); }, { threshold: .4 }).observe($('waaier'));
+// 3. De schermen van de app schuiven een voor een naar voren
+const BIJ = [['Geld erin, geld eruit', 'Money in, money out'], ['Zie waar het bleef', 'See where it went'], ['Spaar voor meer dingen', 'Save for more things']], kaarten = [...$('waaier').children];
+stuk('app', (p) => {
+  const q = p * 2.5 - .25, i = Math.floor(q), voor = klem(i + zacht(deel(q - i, .25, .75)), 0, 2);
+  kaarten.forEach((k, j) => {
+    const a = j - voor, ver = Math.abs(a);
+    k.style.transform = `translate(${klem(a, -1.6, 1.6) * 78}%,${ver * 5}%) rotate(${a * 8}deg) scale(${1 - ver * .13})`;
+    k.style.zIndex = 9 - Math.round(ver * 2); k.style.filter = ver > .02 ? `brightness(${1 - Math.min(ver, 1) * .2})` : '';
+  });
+  kreet($('app').querySelector('.kreet'), BIJ[Math.round(voor)]);
+});
 
-// 5. Filmpje en beelden in de goede taal
+addEventListener('scroll', wek, { passive: true }); addEventListener('resize', () => { for (const s of stukken) s.p = null; wek(); });
+stap(); if (!stil) v.zwaai();
+
+// 4. Filmpje en beelden in de goede taal
 const t = tekst('nl', 'en');
 for (const i of document.querySelectorAll('[data-beeld]')) i.src = `${i.dataset.beeld}-${t}.webp`;
 $('video').src = `film-${t}.mp4`; $('video').poster = `poster-${t}.webp`;

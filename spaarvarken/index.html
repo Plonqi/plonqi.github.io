@@ -31,59 +31,32 @@ section{padding-block:clamp(56px,8vw,110px)}
 .btn{display:inline-flex;align-items:center;min-height:50px;padding:10px 24px;border:1px solid #0000;border-radius:99px;background:var(--btn);color:var(--btnink);font:700 16px/1.2 Jakarta,system-ui,sans-serif;text-decoration:none}
 .btn.g{background:#ffffff40;border-color:currentColor;color:inherit}
 
-/* Het speelveld */
-#speel{position:relative;isolation:isolate;overflow:hidden;height:max(620px,calc(100svh - 64px));padding:0;color:#0b3324;user-select:none;-webkit-user-select:none}
-#speel.donker{color:#f1f2ff}
+/* Drie stukken die blijven staan terwijl je scrolt; speel.js laat ze meebewegen */
+.vast{padding:0;position:relative}.vast>.plak{position:sticky;top:0;height:100vh;height:100svh;min-height:480px;overflow:hidden}
+#groei{height:620vh}#doel{height:380vh}#app{height:340vh}
+
+#groei .plak{isolation:isolate;color:#0b3324}#groei .donker{color:#f1f2ff}
 .wereld{position:absolute;inset:0;z-index:-1}.wereld svg{position:absolute;inset:0;width:100%;height:100%}
-#speel h1{position:absolute;left:max(5vw,16px);top:clamp(18px,4vh,44px);width:min(5em,60%)}
-#speel.donker h1{text-shadow:0 2px 14px #14184a,0 0 3px #14184a}
-#dier{position:absolute;left:50%;bottom:27%;height:min(43%,390px);max-width:78vw;translate:-50% 0;z-index:2}
-#zeg{position:absolute;left:50%;bottom:calc(27% + min(44%,400px));translate:-50% 0;z-index:3;width:max-content;max-width:min(340px,76vw);padding:12px 20px;border-radius:24px;background:#fff;color:#0b3324;font-weight:700;font-size:18px;line-height:1.3;text-align:center;box-shadow:0 10px 26px -12px #0008}
-#zeg::after{content:"";position:absolute;left:50%;bottom:-9px;width:20px;height:20px;margin-left:-10px;border-radius:0 0 6px;background:inherit;rotate:45deg}
-#zeg.pop{animation:pop .5s cubic-bezier(.3,1.8,.5,1)}@keyframes pop{from{transform:scale(.3) translateY(40px);opacity:0}}
-#geld{position:absolute;left:0;right:0;bottom:17.5%;text-align:center;font-size:clamp(40px,7vh,64px);font-weight:800;line-height:1;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
-#geld.tik span{display:inline-block;animation:tik .4s cubic-bezier(.3,1.9,.5,1)}@keyframes tik{40%{transform:scale(1.3) rotate(-4deg)}}
-#la{position:absolute;left:0;right:0;bottom:max(16px,2.4%);z-index:4;display:flex;justify-content:center;align-items:center;gap:clamp(8px,2vw,20px)}
-#la button{touch-action:none;position:relative;flex:none;display:grid;place-items:center;width:clamp(62px,10vh,86px);aspect-ratio:1;padding:0;border:0;border-radius:50%;font-weight:800;font-size:20px;letter-spacing:-.03em;color:#6b3a04;background:radial-gradient(circle at 34% 28%,#fffbe0,#fcd34d 46%,#d98a12);box-shadow:inset 0 0 0 5px #b4530955,inset 0 0 0 7px #fff5,0 10px 16px -6px #0007;animation:wieg 2.6s ease-in-out infinite}
-#la button:nth-child(2){animation-delay:-.6s}#la button:nth-child(3){animation-delay:-1.2s}#la button:nth-child(4){animation-delay:-1.8s}
-#la .z{background:radial-gradient(circle at 34% 28%,#fff,#dbe4ec 46%,#8fa3b3);color:#33424f;box-shadow:inset 0 0 0 5px #5b708055,inset 0 0 0 7px #fff5,0 10px 16px -6px #0007}
-#la .p{background:radial-gradient(circle at 34% 28%,#fff,#c9a5ff 46%,#6a35dc);color:#2b0f73;box-shadow:inset 0 0 0 5px #3b148a55,inset 0 0 0 7px #fff5,0 10px 16px -6px #0007}
-#la button.vast{animation:none;z-index:9;scale:1.15;transition:none;cursor:grabbing}
-@keyframes wieg{50%{transform:translateY(-9px) rotate(9deg)}}
-#leeg{position:absolute;right:max(5vw,16px);top:clamp(18px,4vh,44px);z-index:4;min-height:44px;padding:8px 18px;border:0;border-radius:99px;background:#ffffffb8;color:#0b3324;font-weight:700;font-size:15px}
-#kies{position:absolute;right:max(2.4vw,10px);top:50%;translate:0 -50%;z-index:4;display:grid;gap:10px}
-#kies button{width:46px;height:46px;padding:0;border:3px solid #fff;border-radius:50%;background:var(--k);box-shadow:0 4px 12px #0005;transition:transform .35s cubic-bezier(.3,1.9,.5,1)}
-#kies button:hover{transform:scale(1.14)}#kies button[aria-pressed=true]{transform:scale(1.25);box-shadow:0 0 0 3px #0b3324,0 4px 12px #0005}
+.kreet{position:absolute;left:0;right:0;top:clamp(24px,7vh,72px);padding-inline:16px;text-align:center}
+.kreet.pop{animation:pop .55s cubic-bezier(.3,1.7,.5,1)}@keyframes pop{from{transform:translateY(26px) scale(.8);opacity:0}}
+.donker .kreet{text-shadow:0 2px 14px #14184a,0 0 3px #14184a}
+#dier{position:absolute;left:50%;bottom:27%;height:min(46%,430px);max-width:78vw;translate:-50% 0;z-index:2;transform-origin:50% 100%}
+#geld{position:absolute;left:0;right:0;bottom:15%;text-align:center;font-size:clamp(46px,9vh,80px);font-weight:800;line-height:1;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.munt{position:absolute;left:0;top:0;z-index:3;width:clamp(34px,5vh,50px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 34% 28%,#fffbe0,#fcd34d 46%,#d98a12);box-shadow:inset 0 0 0 4px #b4530955,inset 0 0 0 6px #fff5;visibility:hidden;will-change:transform}
+#pijl{position:absolute;left:50%;bottom:calc(5% + 40px);width:30px;margin-left:-15px;animation:wijs 1.4s ease-in-out infinite;transition:opacity .4s}@keyframes wijs{50%{transform:translateY(12px)}}
 
-/* Sparen voor iets */
-#doel{background:var(--wei);overflow:hidden}
-.wens{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
-.wens button{display:grid;place-items:center;width:clamp(92px,25vw,128px);aspect-ratio:1;padding:14px;border:4px solid #0000;border-radius:30px;background:light-dark(#fff,#0f2a20);transition:transform .35s cubic-bezier(.3,1.9,.5,1)}
-.wens button:hover{transform:rotate(-4deg) scale(1.05)}.wens button[aria-pressed=true]{border-color:#ff5c93;transform:scale(1.06)}
-:is(.wens,#prijs) [stroke="#17324d"]{stroke:light-dark(#17324d,#bfe3ff)}
-.wens svg,#prijs svg{width:100%;height:100%}
-#weg{position:relative;height:clamp(150px,22vw,210px);margin-top:26px}
-#weg::before{content:"";position:absolute;left:0;right:0;bottom:18px;height:16px;border-radius:99px;background:repeating-linear-gradient(90deg,#fcd34d 0 18px,#0000 18px 34px),light-dark(#0b6b45,#071a13)}
-#loper{position:absolute;left:0;bottom:26px;width:clamp(96px,15vw,150px)}
-#prijs{position:absolute;right:0;bottom:36px;width:clamp(80px,12vw,120px);aspect-ratio:1}
-.per{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 26px;align-items:center;margin-top:18px}
-.per output{font-size:clamp(26px,4vw,44px);font-weight:800;letter-spacing:-.03em;line-height:1.1;text-align:right;min-width:6.2em}
-.per label{grid-column:1/-1;font-weight:700;font-size:19px}
-.per input{-webkit-appearance:none;appearance:none;width:100%;height:44px;margin:0;background:none;cursor:pointer}
-.per input::-webkit-slider-runnable-track{height:14px;border-radius:9px;background:light-dark(#0b6b4540,#5fe0a540)}
-.per input::-webkit-slider-thumb{-webkit-appearance:none;width:44px;height:44px;margin-top:-15px;border-radius:50%;background:radial-gradient(circle at 34% 28%,#fffbe0,#fcd34d 46%,#d98a12);box-shadow:inset 0 0 0 4px #b4530955,0 4px 10px #0005}
-.per input::-moz-range-track{height:14px;border-radius:9px;background:light-dark(#0b6b4540,#5fe0a540)}
-.per input::-moz-range-thumb{width:40px;height:40px;border:0;border-radius:50%;background:#fcd34d}
+#doel{background:var(--wei)}#doel .plak{display:flex;flex-direction:column;justify-content:center;gap:clamp(40px,12vh,130px)}#doel .kreet{position:static}
+#weg{position:relative;height:clamp(190px,34vh,320px)}
+#weg::before{content:"";position:absolute;left:-5vw;right:-5vw;bottom:18px;height:16px;background:repeating-linear-gradient(90deg,#fcd34d 0 18px,#0000 18px 34px) var(--schuif,0) 0,light-dark(#0b6b45,#071a13)}
+#loper{position:absolute;left:0;bottom:26px;width:clamp(104px,17vw,190px);transform-origin:50% 100%;z-index:2}
+.wens{position:absolute;bottom:36px;width:clamp(82px,11vw,130px);aspect-ratio:1;translate:-50% 0;transition:transform .6s cubic-bezier(.3,1.9,.5,1)}
+.wens svg{width:100%;height:100%}.wens.klaar{transform:translateY(-130%) rotate(-10deg) scale(1.15)}
+.wens [stroke="#17324d"]{stroke:light-dark(#17324d,#bfe3ff)}
 
-/* Schermen als een stapel kaarten */
-#app{overflow:hidden}
-.waaier{position:relative;height:clamp(500px,68vw,690px);margin-top:36px}
-.waaier button{position:absolute;left:50%;top:0;width:clamp(210px,28vw,300px);margin-left:calc(clamp(210px,28vw,300px)/-2);padding:0;border:8px solid #0d1714;border-radius:40px;background:#0d1714;overflow:hidden;box-shadow:0 30px 50px -26px #000a;transition:transform .7s cubic-bezier(.3,1.35,.4,1),filter .5s}
-.waaier img{width:100%;border-radius:31px}
-.waaier [data-p="0"]{z-index:3;transform:none}
-.waaier [data-p="1"]{z-index:2;transform:translate(74%,34px) rotate(9deg) scale(.86);filter:brightness(.82)}
-.waaier [data-p="2"]{z-index:1;transform:translate(-74%,34px) rotate(-9deg) scale(.86);filter:brightness(.82)}
-#bij{text-align:center;font-weight:800;font-size:clamp(22px,3vw,30px);letter-spacing:-.02em;min-height:1.6em;margin-top:18px}
+#app .plak{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(20px,4vh,44px)}#app .kreet{position:static}
+.waaier{position:relative;height:min(68svh,650px);aspect-ratio:640/1385;max-width:66vw}
+.waaier div{position:absolute;inset:0;border:7px solid #0d1714;border-radius:clamp(26px,5vh,40px);background:#0d1714;overflow:hidden;box-shadow:0 30px 50px -26px #000a}
+.waaier img{width:100%;height:100%;object-fit:cover;object-position:top;border-radius:clamp(19px,4.2vh,32px)}
 
 .film{background:#06281c;color:#eafaf1}
 .film .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,6vw,90px);align-items:center}
@@ -95,11 +68,8 @@ main~.wandel{background:var(--wei)}
 footer{border-top:1px solid var(--line);color:var(--soft);font-size:15px}
 footer .in{display:flex;flex-wrap:wrap;gap:8px 18px;padding-block:24px}footer a{display:inline-block;padding:10px 0}
 @media(max-width:760px){
-#speel{height:max(540px,calc(100svh - 92px))}
-#speel h1{width:62%;font-size:clamp(30px,9vw,40px)}#dier{bottom:29%;height:auto;width:min(66vw,300px)}#zeg{bottom:calc(29% + min(58vw,264px));font-size:16px}
-#kies{gap:8px;top:84px;translate:none}#kies button{width:40px;height:40px}
-.waaier [data-p="1"]{transform:translate(46%,40px) rotate(9deg) scale(.82)}.waaier [data-p="2"]{transform:translate(-46%,40px) rotate(-9deg) scale(.82)}
-.film .in{grid-template-columns:minmax(0,1fr)}.film .varken{display:none}.per{grid-template-columns:minmax(0,1fr)}.per output{text-align:left}}
+#dier{height:auto;width:min(72vw,320px);bottom:30%}#doel .kreet{min-height:2.1em}
+.film .in{grid-template-columns:minmax(0,1fr)}.film .varken{display:none}}
 </style>
 <script src="../taal.js"></script>
 <script src="../varken.js"></script>
@@ -217,41 +187,31 @@ footer .in{display:flex;flex-wrap:wrap;gap:8px 18px;padding-block:24px}footer a{
   </svg>
 <header class="menu"><div><a class="thuis" href="/" data-en="Apps by Plonqi">Apps van Plonqi</a><nav aria-label="Menu"><a href="/spaarvarken/" aria-current="page">Knorrie</a><a href="/telefoon/">Graadje</a><a href="/installeren.html" data-en="Install">Installeren</a><a href="/privacy.html">Privacy</a></nav></div></header>
 <main>
-<section id="speel" data-rustig aria-label="Speel met Knorrie" data-en-aria-label="Play with Knorrie">
-  <div class="wereld" id="wereld"></div>
-  <h1 data-en="Hi, I’m Knorrie!">Hoi, ik ben Knorrie!</h1>
-  <button id="leeg" data-en="Empty">Leeg</button>
-  <p id="zeg" aria-live="polite"></p>
+<section id="groei" class="vast" data-rustig><div class="plak">
+  <div id="wereld"></div>
+  <h1 class="kreet" data-en="Hi, I’m Knorrie!">Hoi, ik ben Knorrie!</h1>
   <div id="dier" class="reis-knorrie" data-eet="nee"><img src="../varken-rijk.webp" alt="Knorrie, een roze spaarvarken" data-en-alt="Knorrie, a pink piggy bank"></div>
-  <div id="geld"><span id="saldo">€ 3</span></div>
-  <div id="la">
-    <button data-c="1" aria-label="Stop 1 euro in Knorrie" data-en-aria-label="Put 1 euro in Knorrie" class="z">€1</button>
-    <button data-c="5" aria-label="Stop 5 euro in Knorrie" data-en-aria-label="Put 5 euros in Knorrie">€5</button>
-    <button data-c="50" aria-label="Stop 50 euro in Knorrie" data-en-aria-label="Put 50 euros in Knorrie">€50</button>
-    <button data-c="500" aria-label="Stop 500 euro in Knorrie" data-en-aria-label="Put 500 euros in Knorrie" class="p">€500</button>
-  </div>
-  <div id="kies" role="group" aria-label="Kies een plek voor Knorrie" data-en-aria-label="Pick a place for Knorrie"></div>
-</section>
-
-<section id="doel"><div class="in">
-  <h2 data-en="What are you saving for?">Waar spaar jij voor?</h2>
-  <div class="wens" id="wens">
-    <button data-w="0" aria-pressed="false" aria-label="IJsje" data-en-aria-label="Ice cream"><svg viewBox="0 0 64 64"><path d="M20 32h24L32 61Z" fill="#e8a04a"/><path d="m25 34 11 14M39 34 28 48" stroke="#b9752a" stroke-width="2"/><circle cx="24" cy="25" r="10" fill="#ff9cc2"/><circle cx="40" cy="25" r="10" fill="#fff3c4"/><circle cx="32" cy="14" r="10" fill="#8ee0c0"/><circle cx="29" cy="11" r="2.5" fill="#fff" opacity=".8"/><circle cx="38" cy="4" r="3.5" fill="#e2304f"/></svg></button>
-    <button data-w="1" aria-pressed="true" aria-label="Koptelefoon" data-en-aria-label="Headphones"><svg viewBox="0 0 64 64" fill="none" stroke-linecap="round"><path d="M10 40V32a22 22 0 0 1 44 0v8" stroke="#5b3bd6" stroke-width="6"/><rect x="5" y="34" width="13" height="20" rx="6" fill="#ff5c93"/><rect x="46" y="34" width="13" height="20" rx="6" fill="#ff5c93"/><path d="M9 39v9M50 39v9" stroke="#fff" stroke-opacity=".6" stroke-width="2.5"/></svg></button>
-    <button data-w="2" aria-pressed="false" aria-label="Fiets" data-en-aria-label="Bike"><svg viewBox="0 0 64 64" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="15" cy="43" r="11" stroke="#17324d" stroke-width="4"/><circle cx="49" cy="43" r="11" stroke="#17324d" stroke-width="4"/><path d="M15 43 24 23h18L30 43H15ZM24 23l6 20M42 23l7 20" stroke="#ff5c93" stroke-width="4.5"/><path d="M19 18h9M40 16h6l-3 7" stroke="#17324d" stroke-width="4.5"/><circle cx="15" cy="43" r="2.5" fill="#fcd34d"/><circle cx="49" cy="43" r="2.5" fill="#fcd34d"/></svg></button>
-  </div>
-  <div id="weg" aria-hidden="true"><div id="loper" data-eet="nee"></div><div id="prijs"></div></div>
-  <div class="per"><label for="week" id="pw"></label><input id="week" type="range" min="1" max="25" value="5"><output id="duur" for="week"></output></div>
+  <div id="geld">€ 3</div>
+  <svg id="pijl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v15m-7-7 7 7 7-7"/></svg>
 </div></section>
 
-<section id="app"><div class="in">
-  <h2 style="text-align:center" data-en="Tap a screen">Tik op een scherm</h2>
-  <div class="waaier" id="waaier" data-rustig>
-    <button data-p="0"><img data-beeld="thuis" src="thuis-nl.webp" width="640" height="1385" loading="lazy" alt="Knorrie op een telefoon, met 63 euro gespaard" data-en-alt="Knorrie on a phone, with 63 euros saved"></button>
-    <button data-p="1"><img data-beeld="overzicht" src="overzicht-nl.webp" width="640" height="1385" loading="lazy" alt="Een grafiek van je saldo en de geschiedenis" data-en-alt="A chart of your balance and the history"></button>
-    <button data-p="2"><img data-beeld="doelen" src="doelen-nl.webp" width="640" height="1385" loading="lazy" alt="Twee spaardoelen: een koptelefoon en een nieuwe fiets" data-en-alt="Two goals: headphones and a new bike"></button>
+<section id="doel" class="vast" data-rustig><div class="plak">
+  <h2 class="kreet" data-en="Saving for an ice cream">Sparen voor een ijsje</h2>
+  <div class="in" style="width:100%;margin-block:0"><div id="weg" aria-hidden="true">
+    <div class="wens"><svg viewBox="0 0 64 64"><path d="M20 32h24L32 61Z" fill="#e8a04a"/><path d="m25 34 11 14M39 34 28 48" stroke="#b9752a" stroke-width="2"/><circle cx="24" cy="25" r="10" fill="#ff9cc2"/><circle cx="40" cy="25" r="10" fill="#fff3c4"/><circle cx="32" cy="14" r="10" fill="#8ee0c0"/><circle cx="29" cy="11" r="2.5" fill="#fff" opacity=".8"/><circle cx="38" cy="4" r="3.5" fill="#e2304f"/></svg></div>
+    <div class="wens"><svg viewBox="0 0 64 64" fill="none" stroke-linecap="round"><path d="M10 40V32a22 22 0 0 1 44 0v8" stroke="#5b3bd6" stroke-width="6"/><rect x="5" y="34" width="13" height="20" rx="6" fill="#ff5c93"/><rect x="46" y="34" width="13" height="20" rx="6" fill="#ff5c93"/><path d="M9 39v9M50 39v9" stroke="#fff" stroke-opacity=".6" stroke-width="2.5"/></svg></div>
+    <div class="wens"><svg viewBox="0 0 64 64" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="15" cy="43" r="11" stroke="#17324d" stroke-width="4"/><circle cx="49" cy="43" r="11" stroke="#17324d" stroke-width="4"/><path d="M15 43 24 23h18L30 43H15ZM24 23l6 20M42 23l7 20" stroke="#ff5c93" stroke-width="4.5"/><path d="M19 18h9M40 16h6l-3 7" stroke="#17324d" stroke-width="4.5"/><circle cx="15" cy="43" r="2.5" fill="#fcd34d"/><circle cx="49" cy="43" r="2.5" fill="#fcd34d"/></svg></div>
+    <div id="loper" data-eet="nee"></div>
+  </div></div>
+</div></section>
+
+<section id="app" class="vast" data-rustig><div class="plak">
+  <h2 class="kreet" data-en="Money in, money out">Geld erin, geld eruit</h2>
+  <div class="waaier" id="waaier">
+    <div><img data-beeld="thuis" src="thuis-nl.webp" width="640" height="1385" alt="Knorrie op een telefoon, met 63 euro gespaard" data-en-alt="Knorrie on a phone, with 63 euros saved"></div>
+    <div><img data-beeld="overzicht" src="overzicht-nl.webp" width="640" height="1385" alt="Een grafiek van je saldo en de geschiedenis" data-en-alt="A chart of your balance and the history"></div>
+    <div><img data-beeld="doelen" src="doelen-nl.webp" width="640" height="1385" alt="Twee spaardoelen: een koptelefoon en een nieuwe fiets" data-en-alt="Two goals: headphones and a new bike"></div>
   </div>
-  <p id="bij" aria-live="polite"></p>
 </div></section>
 
 <section class="film" id="film"><div class="in">
