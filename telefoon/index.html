@@ -9,11 +9,11 @@
 <meta property="og:title" content="Graadje">
 <meta property="og:description" content="Haal je telefoon uit elkaar zonder schroevendraaier. 71 telefoons in 3D, van buiten en van binnen." data-en-content="Take your phone apart without a screwdriver. 71 phones in 3D, inside and out.">
 <meta property="og:image" content="https://plonqi.github.io/telefoon/open.webp">
-<meta name="theme-color" content="#2ba3e3">
+<meta name="theme-color" content="#ffd55c" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#6b4a06" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="graadje-logo.webp">
-<link rel="stylesheet" href="/menu.css?v=b77794fe">
+<link rel="stylesheet" href="/menu.css?v=86bbda63">
 <link rel="stylesheet" href="/varken.css?v=d1cbddce">
-<link rel="stylesheet" href="/leven.css?v=c18b06c5">
+<link rel="stylesheet" href="/leven.css?v=a9bebd66">
 <style>
 @font-face{font-family:Jakarta;src:url(../letter.woff2);font-weight:200 800;font-display:swap}
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0c1a24);--ink:light-dark(#0b2030,#eef6fb);--soft:light-dark(#3f5666,#b4c6d3);--line:light-dark(#d5e0e8,#294050);
@@ -89,6 +89,7 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px 40
 .kop h1{font-size:clamp(32px,9.4vw,40px)}.kop{color:inherit;height:128px;display:grid;grid-template-columns:minmax(0,1fr) auto;align-content:start;align-items:center;gap:10px}.kop p{grid-row:2;grid-column:1/-1;margin:0;font-size:17px;max-width:235px}.haal small,.ruim{display:none}
 #podium{height:clamp(420px,62svh,560px);margin-inline:-16px}#vlak{display:none}#paneel{margin-top:22px;padding:16px;border:0;border-radius:26px;background:var(--vlak)}.k{padding-inline:8px;font-size:15px}
 .trio{grid-template-columns:1fr 1fr}.trio .w{grid-column:1/-1;grid-row:1}}
+@media(max-width:340px){.kop h1{font-size:25px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 <script src="../taal.js?v=544b4f3b"></script>
@@ -96,7 +97,7 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px 40
 <script src="../leven.js?v=0643e3f2"></script>
 </head>
 <body>
-<header class="menu"><div><a class="thuis" href="/" data-en="Apps by Plonqi">Apps van Plonqi</a><nav aria-label="Menu"><a href="/spaarvarken/">Knorrie</a><a href="/telefoon/" aria-current="page">Graadje</a><a href="/installeren.html" data-en="Install">Installeren</a><a href="/privacy.html">Privacy</a></nav></div></header>
+<header class="menu" data-kleur="graadje"><div><a class="thuis" href="/" aria-label="Plonqi"><span>P</span><span>l</span><span class="o">o</span><span>n</span><span>q</span><span>i</span></a><nav aria-label="Menu"><a href="/spaarvarken/">Knorrie</a><a href="/telefoon/" aria-current="page">Graadje</a><a href="/installeren.html" data-en="Install">Installeren</a><a href="/privacy.html">Privacy</a></nav></div></header>
 <main>
 <div id="werk">
   <canvas id="blad" aria-hidden="true"></canvas><div id="dim"></div>

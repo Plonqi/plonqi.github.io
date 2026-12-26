@@ -31,7 +31,7 @@ Op een iPhone of iPad zet `taal.js` de klasse `ios` op de pagina. Wat `class="al
 
 ## Het menu
 
-Elke pagina heeft hetzelfde menu bovenaan. Het uiterlijk staat in `menu.css`, de regel `<header class="menu">` in elke pagina zelf. Verander je het menu, doe dat dan op alle pagina's. De pagina waar je bent, krijgt `aria-current="page"`.
+Elke pagina heeft hetzelfde menu bovenaan. Het uiterlijk staat in `menu.css`, de regel `<header class="menu">` in elke pagina zelf. De kleur kies je met `data-kleur` (staat in `menu.css`); zet `theme-color` in de `<head>` op dezelfde kleur, dan kleurt de balk van de browser mee. De plaatjes horen bij het adres van de link. Verander je het menu, doe dat dan op alle pagina's. De pagina waar je bent, krijgt `aria-current="page"`.
 
 ## Beweging
 
