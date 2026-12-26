@@ -11,3 +11,5 @@
 .menu>div{padding-block:6px 2px}
 .menu nav{gap:0;margin-inline:-8px}
 .menu nav a{padding:10px 8px;font-size:15px}}
+/* Alleen op iPhone en iPad, of juist daar niet; taal.js zet de klasse ios */
+:root:not(.ios) .alleen-ios,.ios .geen-ios{display:none!important}

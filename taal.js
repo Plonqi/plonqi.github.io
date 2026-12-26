@@ -5,6 +5,10 @@ const link = new URLSearchParams(location.search).get('taal');
 const taal = link === 'nl' || link === 'en' ? link : /^nl\b/i.test(navigator.language || 'nl') ? 'nl' : 'en';
 document.documentElement.lang = taal;
 
+// Een iPhone of iPad (die laatste doet zich voor als Mac) krijgt de klasse 'ios'. menu.css toont dan alleen-ios en verbergt geen-ios.
+if (/iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1))
+  document.documentElement.classList.add('ios');
+
 // Voor teksten die een script maakt: tekst('Hallo', 'Hello').
 window.tekst = (nl, en) => (taal === 'en' ? en : nl);
 

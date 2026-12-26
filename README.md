@@ -25,6 +25,10 @@ Elke pagina werkt in beide talen via `taal.js`. Het Nederlands staat gewoon in d
 - De taal gaat vanzelf, zonder knop: die van de browser, Nederlands of anders Engels. Een link met `?taal=en` of `?taal=nl` gaat voor, handig om te delen of te testen.
 - Nieuwe tekst? Schrijf hem altijd in beide talen.
 
+## iPhone en iPad
+
+Op een iPhone of iPad zet `taal.js` de klasse `ios` op de pagina. Wat `class="alleen-ios"` heeft, zie je alleen daar; `class="geen-ios"` juist alleen op andere toestellen. Gebruik dat voor downloadknoppen, want een APK werkt niet op een iPhone. Knorrie zet je er op je beginscherm (`installeren.html#iphone`); Graadje is er alleen voor Android.
+
 ## Het menu
 
 Elke pagina heeft hetzelfde menu bovenaan. Het uiterlijk staat in `menu.css`, de regel `<header class="menu">` in elke pagina zelf. Verander je het menu, doe dat dan op alle pagina's. De pagina waar je bent, krijgt `aria-current="page"`.

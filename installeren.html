@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title data-en="Install Knorrie and Graadje">Knorrie en Graadje installeren</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Zo zet je Knorrie en Graadje op je Android-telefoon en houd je ze bij." data-en-content="How to put Knorrie and Graadje on your Android phone and keep them up to date.">
+<meta name="description" content="Zo zet je Knorrie en Graadje op je telefoon en houd je ze bij." data-en-content="How to put Knorrie and Graadje on your phone and keep them up to date.">
 <meta name="theme-color" content="#2ba3e3">
 <link rel="icon" href="knorrie-logo.png">
 <link rel="stylesheet" href="/menu.css">
@@ -68,6 +68,10 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px 40
 .tel[data-s="2"] .knop{background:#0b6b45}.tel[data-s="2"] .knop::after{transform:translateX(32px)}
 .tel .s1{justify-content:flex-start}.tel[data-s="1"] .kaart{animation:valt .8s .2s cubic-bezier(.3,1.6,.5,1) both}@keyframes valt{from{transform:translateY(-150px)}}
 .tel[data-s="3"] img{animation:plop .8s .2s cubic-bezier(.3,1.9,.5,1) both}.tel[data-s="3"] img+img{animation-delay:.5s}@keyframes plop{from{transform:scale(0) rotate(-40deg)}}
+.tel .adres{position:absolute;inset:auto 14px 18px;display:flex;justify-content:space-between;align-items:center;padding:9px 9px 9px 18px;border-radius:99px;background:#fff;font-weight:600;font-size:14px}.tel em{font-style:normal;padding:4px 9px;border-radius:99px;background:#d5e8f3}
+#ios .s1{justify-content:center}.tel .deel{width:84px}.tel[data-s="1"] .pijl{animation:omhoog 1s .3s ease-in-out 2}@keyframes omhoog{50%{transform:translateY(-6px)}}
+.tel .kaart{justify-content:space-between}.tel .vaag{opacity:.55}.tel[data-s="2"] .tik{animation:druk .9s .7s 2}@keyframes druk{50%{transform:scale(.93);background:#c9f2da}}
+.tel .icoon{border-radius:22px}.ios #iphone{background:var(--bg);color:var(--ink)}
 .tel .apps{display:flex;gap:22px}.tel .apps img{width:84px;height:84px}
 @media(max-width:760px){.metvarken,.doe{grid-template-columns:minmax(0,1fr)}.metvarken .varken{width:200px;margin:auto}.doe .tel{grid-row:1;width:230px}}
 @media(max-width:760px){.duo,.twee{grid-template-columns:minmax(0,1fr)}.duo>div,.duo>div:first-child,.duo>div:last-child{padding-inline:max(5vw,16px)}dl>div{grid-template-columns:minmax(0,1fr)}}
@@ -80,22 +84,25 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px 40
 <body>
 <header class="menu"><div><a class="thuis" href="/" data-en="Apps by Plonqi">Apps van Plonqi</a><nav aria-label="Menu"><a href="/spaarvarken/">Knorrie</a><a href="/telefoon/">Graadje</a><a href="/installeren.html" aria-current="page" data-en="Install">Installeren</a><a href="/privacy.html">Privacy</a></nav></div></header>
 <main>
-<div class="in intro metvarken"><div><h1 data-en="Put Knorrie and Graadje on your phone">Zet Knorrie en Graadje op je telefoon</h1>
-<p data-en="You need a phone with Android 8 or newer. The apps are not in the Play Store. You download a file (an APK) and install it yourself.">Je hebt een telefoon met Android 8 of nieuwer nodig. De apps staan niet in de Play Store. Je downloadt een bestand (een APK) en installeert dat zelf.</p></div>
+<div class="in intro metvarken"><div><h1 class="geen-ios" data-en="Put Knorrie and Graadje on your phone">Zet Knorrie en Graadje op je telefoon</h1><h1 class="alleen-ios" data-en="Put Knorrie on your iPhone">Zet Knorrie op je iPhone</h1>
+<p class="alleen-ios" data-en="Free and without the App Store. It takes less than a minute.">Gratis en zonder App Store. Het duurt nog geen minuut.</p>
+<p class="geen-ios"><a href="#iphone" data-en="Do you have an iPhone?">Heb je een iPhone?</a></p>
+<p class="geen-ios" data-en="You need a phone with Android 8 or newer. The apps are not in the Play Store. You download a file (an APK) and install it yourself.">Je hebt een telefoon met Android 8 of nieuwer nodig. De apps staan niet in de Play Store. Je downloadt een bestand (een APK) en installeert dat zelf.</p></div>
 <div id="hulp" class="reis-knorrie"></div></div>
 
 <div class="duo">
 <div class="wei"><div class="kop"><img src="knorrie-logo.png" alt=""><h2>Knorrie</h2></div>
-<p data-en="Knorrie also works without installing, right in your browser. The app adds widgets and a reminder.">Knorrie werkt ook zonder installeren, gewoon in je browser. In de app krijg je er widgets en een herinnering bij.</p>
-<div class="rij"><a class="btn" href="https://plonqi.github.io/Knorrie/Knorrie.apk" data-en="Download Knorrie">Download Knorrie</a><a class="btn b" href="https://plonqi.github.io/Knorrie/" data-en="Open in your browser">Open in je browser</a></div></div>
+<p class="geen-ios" data-en="Knorrie also works without installing, right in your browser. The app adds widgets and a reminder.">Knorrie werkt ook zonder installeren, gewoon in je browser. In de app krijg je er widgets en een herinnering bij.</p>
+<p class="alleen-ios" data-en="On an iPhone, Knorrie runs full screen and without internet. The widgets and the reminder are only on Android.">Op een iPhone werkt Knorrie op het hele scherm en zonder internet. De widgets en de herinnering zijn er alleen op Android.</p>
+<div class="rij"><a class="btn geen-ios" href="https://plonqi.github.io/Knorrie/Knorrie.apk" data-en="Download Knorrie">Download Knorrie</a><a class="btn alleen-ios" href="#iphone" data-en="Show me how">Laat zien hoe</a><a class="btn b geen-ios" href="https://plonqi.github.io/Knorrie/" data-en="Open in your browser">Open in je browser</a></div></div>
 <div class="mat"><div class="kop"><img src="graadje-logo.webp" alt=""><h2>Graadje</h2></div>
 <p data-en="Graadje only works as an Android app, and the app is in Dutch. You can look at an iPhone in it, but not measure one.">Graadje werkt alleen als app op Android. Een iPhone kun je in de app wel bekijken, maar niet meten.</p>
-<div class="rij"><a class="btn" href="https://raw.githubusercontent.com/Plonqi/graadje/main/uitgave/Graadje.apk" data-en="Download Graadje">Download Graadje</a></div></div>
+<div class="rij geen-ios"><a class="btn" href="https://raw.githubusercontent.com/Plonqi/graadje/main/uitgave/Graadje.apk" data-en="Download Graadje">Download Graadje</a></div></div>
 </div>
 
-<section id="stappen"><div class="in"><h2 data-en="How to install the app">Zo installeer je de app</h2>
+<section id="stappen" class="geen-ios"><div class="in"><h2 data-en="How to install on Android">Zo installeer je op Android</h2>
 <div class="doe">
-<ol class="stap" id="stap">
+<ol class="stap" data-voor="tel">
 <li><h3 data-en="Download the file">Download het bestand</h3><p data-en="Open this page on your phone and tap the app you want above.">Open deze pagina op je telefoon en tik hierboven op de app die je wilt.</p></li>
 <li><h3 data-en="Open the file">Open het bestand</h3><p data-en="Tap the notification that the download is done, or find the file in your downloads.">Tik op de melding dat het downloaden klaar is, of zoek het bestand bij je downloads.</p></li>
 <li><h3 data-en="Give your browser permission">Geef je browser toestemming</h3><p data-en="The first time, Android asks whether your browser may install apps. Turn that on and go back.">De eerste keer vraagt Android of je browser apps mag installeren. Zet dat aan en ga terug.</p></li>
@@ -114,7 +121,27 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px 40
 <div><h3 data-en="Already saving in your browser?">Spaar je al in je browser?</h3><p class="lead"><span data-en="Your savings do not move to the app by themselves. In the browser, go to Settings and tap">Je spaargeld gaat niet vanzelf mee naar de app. Tik in de browser bij Instellingen op</span> <b data-en="Sync">Synchroniseer</b> <span data-en="and enter your code in the app. Without internet, use">en vul je code in de app in. Zonder internet kan het met</span> <b data-en="Copy sync code">Kopieer sync-code</b> <span data-en="and">en</span> <b data-en="Paste sync code">Plak sync-code</b>.</p></div>
 </div></div></section>
 
-<section id="bijwerken" class="wei"><div class="in"><h2 data-en="Installing a new version">Een nieuwe versie installeren</h2>
+<section id="iphone" class="effen"><div class="in"><h2 data-en="Knorrie on your iPhone or iPad">Knorrie op je iPhone of iPad</h2>
+<div class="doe">
+<ol class="stap" data-voor="ios">
+<li><h3 data-en="Open Knorrie in Safari">Open Knorrie in Safari</h3><p><a href="https://plonqi.github.io/Knorrie/">plonqi.github.io/Knorrie</a></p></li>
+<li><h3 data-en="Tap Share">Tik op Deel</h3><p data-en="That is the square with an arrow. Can't see it? Tap the three dots first.">Dat is het vierkantje met een pijl. Zie je dat niet? Tik dan eerst op de drie puntjes.</p></li>
+<li><h3 data-en="Choose Add to Home Screen">Kies Zet op beginscherm</h3><p data-en="Scroll down a little if you don't see it.">Veeg een stukje omlaag als je het niet ziet.</p></li>
+<li><h3 data-en="Tap Add">Tik op Voeg toe</h3><p data-en="Knorrie is now among your other apps. Knorrie tells you when there is a new version.">Knorrie staat nu tussen je andere apps. Knorrie meldt zelf als er een nieuwe versie is.</p></li>
+</ol>
+<div class="tel" data-s="0" id="ios" aria-hidden="true">
+<div class="s0"><img src="knorrie-logo.png" alt=""><b>Knorrie</b><div class="adres"><span>plonqi.github.io</span><em>•••</em></div></div>
+<div class="s1"><svg class="deel" viewBox="0 0 48 60" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22H6v32h36V22h-9"/><path class="pijl" d="M24 38V5M13 15 24 4l11 11"/></svg><b data-en="Share">Deel</b></div>
+<div class="s2"><div class="kaart vaag"><span data-en="Copy">Kopieer</span></div><div class="kaart tik"><span data-en="Add to Home Screen">Zet op beginscherm</span><b>＋</b></div></div>
+<div class="s3"><img class="icoon" src="knorrie-iphone.png" alt=""><b>Knorrie</b></div>
+</div>
+</div>
+<div class="twee">
+<div><h3 data-en="Already saving in Safari?">Spaar je al in Safari?</h3><p class="lead"><span data-en="Your savings do not move to the Home Screen by themselves. In Safari, go to Settings and tap">Je spaargeld gaat niet vanzelf mee naar je beginscherm. Tik in Safari bij Instellingen op</span> <b data-en="Sync">Synchroniseer</b> <span data-en="and enter your code in the Knorrie on your Home Screen.">en vul je code in bij de Knorrie op je beginscherm.</span></p></div>
+<div><h3 data-en="And Graadje?">En Graadje?</h3><p class="lead" data-en="Graadje is only for Android.">Graadje is er alleen voor Android.</p></div>
+</div></div></section>
+
+<section id="bijwerken" class="wei geen-ios"><div class="in"><h2 data-en="Installing a new version">Een nieuwe versie installeren</h2>
 <div class="twee">
 <div><h3>Knorrie</h3><p class="lead"><span data-en="The app looks for a new version by itself and downloads it, also over mobile data. Then tap">De app zoekt zelf naar een nieuwe versie en haalt die op, ook over mobiel internet. Tik daarna op</span> <b data-en="Install">Installeren</b><span data-en=". You can also check yourself in Settings.">. Zelf kijken kan bij Instellingen.</span></p></div>
 <div><h3>Graadje</h3><p class="lead"><span data-en="On Wi-Fi the app checks once a day. If there is something new, a dot appears on the gear icon. In its settings, tap">Op wifi kijkt de app één keer per dag. Is er iets nieuws, dan staat er een stipje op het tandwiel. Tik bij Instellingen op</span> <b data-en="Bijwerken (Update)">Bijwerken</b><span data-en=". With version 2.7 or older, you download the update through your browser.">. Heb je versie 2.7 of ouder, dan download je de update via je browser.</span></p></div>
@@ -130,11 +157,16 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px 40
 </main>
 <footer><div class="in"><p data-en="Brand names belong to their owners. Graadje is not affiliated with these manufacturers.">Merknamen zijn van hun eigenaren. Graadje is niet verbonden aan deze fabrikanten.</p><div><a href="https://github.com/Plonqi/Knorrie" data-en="Knorrie on GitHub">Knorrie op GitHub</a><a href="https://github.com/Plonqi/graadje" data-en="Graadje on GitHub">Graadje op GitHub</a></div></div></footer>
 <script>
-{const stil=matchMedia('(prefers-reduced-motion: reduce)').matches,h=Varken(document.getElementById('hulp'),{stand:'ok'}),tel=document.getElementById('tel'),li=[...document.getElementById('stap').children];
+{const stil=matchMedia('(prefers-reduced-motion: reduce)').matches,h=Varken(document.getElementById('hulp'),{stand:'ok'});
+if(!stil)h.zwaai();
+// Elke lijst met stappen heeft een eigen telefoon die ze voordoet
+document.querySelectorAll('.stap').forEach(lijst=>{
+const tel=document.getElementById(lijst.dataset.voor),li=[...lijst.children];
 let nu=0,klok=0,zelf=true;
 const naar=i=>{nu=i;tel.dataset.s=i;li.forEach((l,j)=>l.classList.toggle('aan',j===i));if(i===3&&!stil)setTimeout(()=>strooi(tel,.45,20),500)};
 li.forEach((l,i)=>l.addEventListener('click',()=>{zelf=false;clearInterval(klok);naar(i)}));naar(0);
-if(!stil){h.zwaai();new IntersectionObserver(([e])=>{clearInterval(klok);if(e.isIntersecting&&zelf)klok=setInterval(()=>naar((nu+1)%4),3400)},{threshold:.4}).observe(tel)}}
+if(!stil)new IntersectionObserver(([e])=>{clearInterval(klok);if(e.isIntersecting&&zelf)klok=setInterval(()=>naar((nu+1)%4),3400)},{threshold:.4}).observe(tel);
+})}
 </script>
 </body>
 </html>
