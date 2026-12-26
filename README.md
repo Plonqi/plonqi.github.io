@@ -2,7 +2,7 @@
 
 De startpagina met de twee apps van Plonqi: [Graadje](https://github.com/Plonqi/graadje) en [Knorrie](https://github.com/Plonqi/Knorrie).
 
-Alles staat in `index.html`, met de plaatjes ernaast. Wat op `main` staat, komt meteen op https://plonqi.github.io/.
+De startpagina is `index.html`, de pagina over Graadje staat in `telefoon/` (zie `telefoon/bron/LEESMIJ.md`). Wat op `main` staat, komt meteen op https://plonqi.github.io/.
 
 De pagina over Knorrie is `spaarvarken/index.html` (https://plonqi.github.io/spaarvarken/). De schermbeelden en het filmpje staan daar in twee talen: `naam-nl` en `naam-en`. De map heet niet `knorrie`, omdat de app zelf op `/Knorrie/` staat.
 
@@ -28,3 +28,13 @@ Elke pagina werkt in beide talen via `taal.js`. Het Nederlands staat gewoon in d
 ## Het menu
 
 Elke pagina heeft hetzelfde menu bovenaan. Het uiterlijk staat in `menu.css`, de regel `<header class="menu">` in elke pagina zelf. Verander je het menu, doe dat dan op alle pagina's. De pagina waar je bent, krijgt `aria-current="page"`.
+
+## Beweging
+
+De site hoort te leven: veel animaties en dingen om aan te raken, weinig tekst. Elke pagina laadt daarom in deze volgorde `taal.js`, `varken.js` en `leven.js`, met `varken.css` en `leven.css`.
+
+- `varken.js`: de levende Knorrie uit de app. `Varken(element, { stand: 'ok' })` geeft een varken dat kan `spring`en, `zwaai`en, `eet`en en `schrik`ken; `zet('gold')` verandert hem. Standen: broke, low, ok, rich, gold en galaxy. In december draagt hij vanzelf een kerstmuts.
+- `leven.js`: laat onderdelen binnenkomen bij het scrollen (`data-rustig` zet dat uit voor een stuk), `strooi(element, hoogte, aantal)` gooit munten uit een element, `regen(aantal)` laat munten over het hele scherm vallen en `lucht(naam)` maakt wolken, sterren of bellen.
+- `<canvas data-reeks="/reeks/z-fold8" data-aantal="22">` speelt de plaatjes `00.webp` tot `21.webp` af. Ze zijn gemaakt met het 3D-model uit de repository `graadje`.
+- `data-reis="knorrie"` of `data-reis="telefoon"` op een knop: eerst de animatie, dan pas naar de pagina. Wat op beide pagina's `reis-knorrie` of `reis-telefoon` heet, vliegt mee. Browsers die dat niet kennen, gaan gewoon naar de pagina.
+- Heeft iemand op zijn toestel animaties uitgezet, dan staat alles stil en blijft alles werken.

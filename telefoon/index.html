@@ -12,6 +12,8 @@
 <meta name="theme-color" content="#2ba3e3">
 <link rel="icon" href="graadje-logo.webp">
 <link rel="stylesheet" href="/menu.css">
+<link rel="stylesheet" href="/varken.css">
+<link rel="stylesheet" href="/leven.css">
 <style>
 @font-face{font-family:Jakarta;src:url(../letter.woff2);font-weight:200 800;font-display:swap}
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0c1a24);--ink:light-dark(#0b2030,#eef6fb);--soft:light-dark(#3f5666,#b4c6d3);--line:light-dark(#d5e0e8,#294050);
@@ -65,12 +67,14 @@ section{padding-block:clamp(56px,8vw,110px)}
 .lead{margin:18px 0 28px;max-width:34em}
 .feit{display:grid;gap:20px;padding:0;list-style:none;max-width:34em}.feit p{margin-top:3px;color:var(--soft)}
 .open{width:min(100%,520px);margin:auto}
-#merken{display:flex;gap:8px;overflow-x:auto;margin:26px -16px 0;padding:4px 16px}
-#merken .k{flex:none;border-color:currentColor}#merken .k[aria-pressed=true]{border-color:#0000}
-#rek{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:22px 14px;margin-top:26px}
-#rek button{display:flex;flex-direction:column;justify-content:flex-end;gap:10px;padding:8px 4px;border:0;border-radius:18px;background:none;font-size:14px}
-#rek button:hover{background:#ffffff38}
-#rek img{width:88px;height:170px;margin:auto auto 0;object-fit:contain;filter:drop-shadow(0 8px 7px #02304f66)}#rek span{min-height:2.6em}
+.trio{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.75fr) minmax(0,1fr);gap:clamp(18px,4vw,60px);align-items:end;margin-top:36px}
+.trio button{display:block;padding:0;border:0;background:none;color:inherit;font:700 18px/1.3 Jakarta,system-ui,sans-serif;cursor:pointer;transition:transform .45s cubic-bezier(.3,1.7,.5,1)}
+.trio button:hover{transform:translateY(-12px) scale(1.04)}.trio b{display:block;margin-top:16px}
+.rl{display:block;position:relative}.rl img{width:100%}.rl canvas{position:absolute;inset:0}.speelt img{visibility:hidden}
+.meerin>b{display:block;font-size:clamp(90px,14vw,180px);line-height:.95;font-weight:800;letter-spacing:-.06em;font-variant-numeric:tabular-nums}
+.lint{overflow:hidden;margin:0 0 28px;font-weight:800;font-size:22px;white-space:pre}.lint>div{width:max-content;animation:lint 22s linear infinite}@keyframes lint{to{transform:translateX(-50%)}}
+.klein{margin-top:16px;font-size:15px}
+.app img{animation:zweeft 6s ease-in-out infinite}.app img+img{animation-delay:-3s}
 .app{display:flex;gap:clamp(12px,2vw,24px);justify-content:center}.app img{width:calc(50% - 12px);max-width:270px;border-radius:clamp(20px,3vw,34px);box-shadow:0 0 0 1px var(--line),0 24px 40px -22px #0b203080}.app img+img{margin-top:48px;margin-bottom:-48px}
 .vol{border-top:1px solid var(--line)}
 .stap{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,4vw,48px);padding:0;list-style:none;margin-top:32px}
@@ -84,10 +88,12 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px 40
 #werk .in{display:block;height:auto;padding-block:20px 20px}
 .kop h1{font-size:clamp(32px,9.4vw,40px)}.kop{color:inherit;height:128px;display:grid;grid-template-columns:minmax(0,1fr) auto;align-content:start;align-items:center;gap:10px}.kop p{grid-row:2;grid-column:1/-1;margin:0;font-size:17px;max-width:235px}.haal small,.ruim{display:none}
 #podium{height:clamp(420px,62svh,560px);margin-inline:-16px}#vlak{display:none}#paneel{margin-top:22px;padding:16px;border:0;border-radius:26px;background:var(--vlak)}.k{padding-inline:8px;font-size:15px}
-#rek{grid-template-columns:none;grid-template-rows:auto auto;grid-auto-flow:column;grid-auto-columns:98px;gap:16px 6px;overflow-x:auto;margin-inline:-16px;padding-inline:12px}#rek img{width:72px;height:140px}}
+.trio{grid-template-columns:1fr 1fr}.trio .w{grid-column:1/-1;grid-row:1}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 <script src="../taal.js"></script>
+<script src="../varken.js"></script>
+<script src="../leven.js"></script>
 </head>
 <body>
 <header class="menu"><div><a class="thuis" href="/" data-en="Apps by Plonqi">Apps van Plonqi</a><nav aria-label="Menu"><a href="/spaarvarken/">Knorrie</a><a href="/telefoon/" aria-current="page">Graadje</a><a href="/installeren.html" data-en="Install">Installeren</a><a href="/privacy.html">Privacy</a></nav></div></header>
@@ -98,7 +104,7 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px 40
     <div id="vlak"></div>
     <div class="kop"><h1>Graadje</h1><p><span data-en="Take your phone apart without a screwdriver.">Haal je telefoon uit elkaar zonder schroevendraaier.</span> <span class="ruim" data-en="Try it right here.">Probeer het hier.</span></p>
       <div class="haal"><a class="btn" href="https://raw.githubusercontent.com/Plonqi/graadje/main/uitgave/Graadje.apk" data-en="Download the app">Download de app</a><small><span data-en="For Android 8 and newer">Voor Android 8 en nieuwer</span><span id="versie"></span></small></div></div>
-    <div id="podium"><img id="foto" src="telefoon.webp" width="598" height="1266" alt="Een opengemaakte Galaxy S26 Ultra" data-en-alt="An opened Galaxy S26 Ultra"><canvas id="telefoon" tabindex="0" hidden aria-label="Telefoon in 3D. Draai hem door te slepen of met de pijltjestoetsen." data-en-aria-label="Phone in 3D. Drag or use the arrow keys to turn it."></canvas><div id="namen"></div></div>
+    <div id="podium" class="reis-telefoon"><img id="foto" src="telefoon.webp" width="598" height="1266" alt="Een opengemaakte Galaxy S26 Ultra" data-en-alt="An opened Galaxy S26 Ultra"><canvas id="telefoon" tabindex="0" hidden aria-label="Telefoon in 3D. Draai hem door te slepen of met de pijltjestoetsen." data-en-aria-label="Phone in 3D. Drag or use the arrow keys to turn it."></canvas><div id="namen"></div></div>
     <div id="paneel">
       <select id="model" aria-label="Kies een telefoon" data-en-aria-label="Choose a phone"></select>
       <div class="r"><button class="k" id="buiten" aria-pressed="false" data-en="Outside">Buitenkant</button><button class="k" id="binnen" aria-pressed="true" data-en="Inside">Binnenin</button><button class="k" id="om" data-en="Turn over">Draai om</button><button class="k" id="klap" hidden></button></div>
@@ -110,76 +116,39 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px 40
   </div>
 </div>
 
-<section><div class="in gr">
-  <img class="open" src="open.webp" width="868" height="1452" loading="lazy" alt="Een Pixel 10 Pro in Graadje: de groene achterkant zweeft los naast het binnenwerk" data-en-alt="A Pixel 10 Pro in Graadje: the green back floats free of the inside">
-  <div><h2 data-en="Recreated from the real phone">Nagemaakt van het echte toestel</h2>
-    <p class="lead" data-en="Every phone in the app is drawn by hand, piece by piece. This is what the drawings are based on.">Elke telefoon in de app is zelf getekend, onderdeel voor onderdeel. Hier komt dat vandaan.</p>
-    <ul class="feit">
-      <li><h3 data-en="The outside is measured">De buitenkant is nagemeten</h3><p data-en="From product photos: the size, the cameras, the buttons and the colours.">Op productfoto’s: de maat, de camera’s, de knoppen en de kleuren.</p></li>
-      <li><h3 data-en="The inside is redrawn">Het binnenwerk is nagetekend</h3><p data-en="From photos in repair manuals and of opened phones. Cover plates and the wireless charger are usually left out, or you would hardly see a thing.">Van foto’s uit reparatiehandleidingen en van opengemaakte toestellen. Afdekplaten en de draadloze oplader laten we meestal weg, anders zie je bijna niets.</p></li>
-      <li><h3 data-en="Some of it is an estimate">Een deel is een inschatting</h3><p data-en="Some chips sit under a metal cover, so their exact spot is usually a guess. Serial numbers and codes are made up.">Sommige chips zitten onder een metalen kap. Waar precies, is meestal een inschatting. Serienummers en codes zijn verzonnen.</p></li>
-    </ul></div>
-</div></section>
-
 <section id="toestellen" class="mat"><div class="in">
-  <h2 data-en="Is yours one of the 71?">Zit die van jou bij de 71?</h2>
-  <p class="lead" style="margin-bottom:0" data-en="Tap a phone to put it on the workbench above. Not listed? Then the app shows a standard phone with the name of your model.">Tik op een telefoon en hij ligt hierboven op het werkblad. Staat hij er niet bij, dan toont de app een standaardtelefoon met de naam van jouw model.</p>
-  <div id="merken" role="group" aria-label="Merk" data-en-aria-label="Brand"></div>
-  <div id="rek"></div>
+  <h2 data-en="Pick one and take it apart">Kies er een en haal hem uit elkaar</h2>
+  <div class="trio" id="rek">
+    <button data-i="s26-ultra" aria-label="Galaxy S26 Ultra"><span class="rl"><img src="../reeks/s26-ultra/25.webp" alt="" loading="lazy"><canvas data-reeks="../reeks/s26-ultra" data-aantal="26" width="440" height="847"></canvas></span><b>Galaxy S26 Ultra</b></button>
+    <button data-i="z-fold8" class="w" aria-label="Galaxy Z Fold8"><span class="rl"><img src="../reeks/z-fold8/21.webp" alt="" loading="lazy"><canvas data-reeks="../reeks/z-fold8" data-aantal="22" width="640" height="581"></canvas></span><b>Galaxy Z Fold8</b></button>
+    <button data-i="pixel-10-pro" aria-label="Pixel 10 Pro"><span class="rl"><img src="../reeks/pixel-10-pro/21.webp" alt="" loading="lazy"><canvas data-reeks="../reeks/pixel-10-pro" data-aantal="22" width="340" height="675"></canvas></span><b>Pixel 10 Pro</b></button>
+  </div>
 </div></section>
 
-<section><div class="in gr">
-  <div><h2 data-en="On your own phone">Op je eigen telefoon</h2>
-    <p class="lead" data-en="The app recognises your phone and puts it on the workbench straight away. The app itself is in Dutch.">De app herkent je toestel en legt het meteen voor je klaar.</p>
-    <ul class="feit">
-      <li><h3 data-en="Settings on the phone itself">Instellingen op de telefoon zelf</h3><p data-en="Tap the gear and the phone on the workbench turns its screen towards you. That is where you change things.">Tik op het tandwiel en de telefoon op het werkblad draait zijn scherm naar je toe. Daarop stel je alles in.</p></li>
-      <li><h3 data-en="Also shows how warm it is">Ook te zien: hoe warm hij is</h3><p data-en="Your battery’s temperature is measured. Other parts are usually an estimate, marked with ±. You can put it in a widget or get a warning. iPhones are there to look at only.">Van je batterij is dat gemeten. De rest is meestal geschat, en dan staat er ± bij. Het kan ook in een widget of als waarschuwing. iPhones kun je alleen bekijken.</p></li>
-      <li><h3 data-en="Your readings stay on your phone">Je metingen blijven op je telefoon</h3><p data-en="The app only uses the internet to check for and download a new version. You can turn off the automatic check.">De app gebruikt internet alleen om te kijken of er een nieuwe versie is en die op te halen. Het automatisch kijken kun je uitzetten.</p></li>
-    </ul></div>
+<section id="app"><div class="in gr">
   <div class="app"><img src="app-binnenin.webp" width="720" height="1560" loading="lazy" alt="De app met een opengemaakte Fairphone op eikenhout" data-en-alt="The app with an opened Fairphone on oak"><img src="app-buiten.webp" width="720" height="1560" loading="lazy" alt="De app met een Galaxy Z Fold8 op marmer" data-en-alt="The app with a Galaxy Z Fold8 on marble"></div>
-</div></section>
-
-<section id="installeren" class="vol"><div class="in">
-  <h2 data-en="Install on Android">Installeren op Android</h2>
-  <ol class="stap">
-    <li><h3 data-en="Download the app">Download de app</h3><p data-en="Do this on your phone. You need Android 8 or newer.">Doe dat op je telefoon. Je hebt Android 8 of nieuwer nodig.</p></li>
-    <li><h3 data-en="Open the file">Open het bestand</h3><p data-en="Android asks whether your browser may install apps. Allow it.">Android vraagt of je browser apps mag installeren. Sta dat toe.</p></li>
-    <li><h3 data-en="Tap Install">Tik op Installeren</h3><p data-en="When there is a new version, the app will tell you.">Is er later een nieuwe versie, dan zie je dat in de app.</p></li>
-  </ol>
-  <p class="sam" data-en="Using a Samsung and it won't install? Turn off Auto Blocker for a moment under Settings, Security and privacy. Turn it back on afterwards.">Heb je een Samsung en lukt het niet? Zet Automatische blokkering even uit bij Instellingen, Beveiliging en privacy. Zet hem daarna weer aan.</p>
-  <a class="btn" href="https://raw.githubusercontent.com/Plonqi/graadje/main/uitgave/Graadje.apk" data-en="Download Graadje">Download Graadje</a>
+  <div class="meerin"><b id="meer68">+68</b><h2 data-en="more in the app">andere in de app</h2>
+    <p class="lead" data-en="Graadje finds your own phone by itself.">Graadje pakt vanzelf je eigen telefoon erbij.</p>
+    <div class="lint" aria-label="Samsung, Google, Apple, OnePlus, Oppo, Xiaomi, Nothing, Fairphone"><div aria-hidden="true"></div></div>
+    <a class="btn" href="https://raw.githubusercontent.com/Plonqi/graadje/main/uitgave/Graadje.apk" data-en="Download Graadje">Download Graadje</a>
+    <p class="klein"><span data-en="For Android. The app itself is in Dutch.">Voor Android.</span> <a href="../installeren.html" data-en="Help with installing">Hulp bij installeren</a> · <a href="../privacy.html" data-en="Privacy">Privacy</a></p></div>
 </div></section>
 </main>
 <footer><div class="in"><p data-en="Brand names belong to their owners. Graadje is not affiliated with these manufacturers.">Merknamen zijn van hun eigenaren. Graadje is niet verbonden aan deze fabrikanten.</p><div><a href="../" data-en="Home">Startpagina</a><a href="../spaarvarken/">Knorrie</a><a href="../installeren.html" data-en="Installation guide">Installatie-uitleg</a><a href="../privacy.html">Privacy</a><a href="https://github.com/Plonqi/graadje" data-en="Graadje on GitHub">Graadje op GitHub</a></div></div></footer>
 <script>
 {
-// id, naam en 1 als hij kan klappen
-const MERKEN={
-Samsung:[["s26-ultra","Galaxy S26 Ultra"],["s26-plus","Galaxy S26+"],["s26","Galaxy S26"],["s26-fe","Galaxy S26 FE"],["z-fold8-ultra","Galaxy Z Fold8 Ultra",1],["z-fold8","Galaxy Z Fold8",1],["z-flip8","Galaxy Z Flip8",1],["z-fold7","Galaxy Z Fold7",1],["z-flip7","Galaxy Z Flip7",1],["z-flip7-fe","Galaxy Z Flip7 FE",1],["s25-ultra","Galaxy S25 Ultra"],["s25-plus","Galaxy S25+"],["s25","Galaxy S25"],["s24-ultra","Galaxy S24 Ultra"],["s24-plus","Galaxy S24+"],["s24","Galaxy S24"],["s23-ultra","Galaxy S23 Ultra"],["s23","Galaxy S23"],["a57","Galaxy A57"],["a56","Galaxy A56"],["a55","Galaxy A55"],["a16","Galaxy A16"]],
-Google:[["pixel-10-pro-xl","Pixel 10 Pro XL"],["pixel-10-pro","Pixel 10 Pro"],["pixel-10","Pixel 10"],["pixel-10-pro-fold","Pixel 10 Pro Fold",1],["pixel-10a","Pixel 10a"],["pixel-9-pro-xl","Pixel 9 Pro XL"],["pixel-9-pro","Pixel 9 Pro"],["pixel-9","Pixel 9"],["pixel-9a","Pixel 9a"],["pixel-8-pro","Pixel 8 Pro"],["pixel-8","Pixel 8"]],
-Apple:[["iphone-18-pro-max","iPhone 18 Pro Max"],["iphone-18-pro","iPhone 18 Pro"],["iphone-duo","iPhone Duo",1],["iphone-17-pro-max","iPhone 17 Pro Max"],["iphone-17-pro","iPhone 17 Pro"],["iphone-air","iPhone Air"],["iphone-17","iPhone 17"],["iphone-17e","iPhone 17e"],["iphone-16-pro-max","iPhone 16 Pro Max"],["iphone-16-pro","iPhone 16 Pro"],["iphone-16-plus","iPhone 16 Plus"],["iphone-16","iPhone 16"],["iphone-16e","iPhone 16e"],["iphone-15-pro-max","iPhone 15 Pro Max"],["iphone-15-pro","iPhone 15 Pro"],["iphone-15-plus","iPhone 15 Plus"],["iphone-15","iPhone 15"],["iphone-14-pro-max","iPhone 14 Pro Max"],["iphone-14-pro","iPhone 14 Pro"],["iphone-14-plus","iPhone 14 Plus"],["iphone-14","iPhone 14"]],
-OnePlus:[["oneplus-15","OnePlus 15"],["oneplus-15r","OnePlus 15R"],["oneplus-13","OnePlus 13"],["oneplus-13r","OnePlus 13R"],["oneplus-12","OnePlus 12"],["oneplus-nord-5","OnePlus Nord 5"],["oneplus-nord-ce5","OnePlus Nord CE5"]],
-Oppo:[["find-x10-pro-max","Find X10 Pro Max"],["find-x10","Find X10"],["find-x9-ultra","Find X9 Ultra"],["find-x9-pro","Find X9 Pro"],["find-x9","Find X9"]],
-Xiaomi:[["xiaomi-15","Xiaomi 15"],["xiaomi-14","Xiaomi 14"]],
-Nothing:[["nothing-3a","Nothing Phone (3a)"]],
-Fairphone:[["fairphone-6","Fairphone (Gen. 6)"],["fairphone-5","Fairphone 5"]]
-};
+// Een voorproefje: deze drie zitten in kijker.min.js. Hou de lijst gelijk aan TOESTELLEN in bron/bouw.mjs.
+const TOESTELLEN={'s26-ultra':'Galaxy S26 Ultra','z-fold8':'Galaxy Z Fold8','pixel-10-pro':'Pixel 10 Pro'};
 const BLADEN={blauw:['Blauwe mat','Blue mat'],eiken:['Eikenhout','Oak'],marmer:['Marmer','Marble'],snijmat:['Snijmat','Cutting mat'],leisteen:['Leisteen','Slate'],leer:['Leer','Leather']};
 const DELEN={soc:['Processor','Processor','Rekent alles uit wat je telefoon doet.','Does all the calculating your phone needs.'],memory:['Geheugen','Memory','Onthoudt waar je open apps mee bezig zijn.','Remembers what your open apps are doing.'],modem:['Modem','Modem','Regelt 4G, 5G en wifi.','Handles 4G, 5G and wifi.'],camera:['Camera’s','Cameras','Elke lens heeft een eigen sensor eronder.','Each lens has its own sensor underneath.'],battery:['Batterij','Battery','Het grootste onderdeel van bijna elke telefoon.','The largest part of almost every phone.'],speaker:['Luidspreker','Speaker','Zit meestal onderin, naast de laadpoort.','Usually sits at the bottom, next to the charging port.'],port:['Laadpoort','Charging port','Voor opladen en gegevens.','For charging and data.']};
 const $=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const nu={id:'s26-ultra',kleur:0,blad:'blauw',binnen:true,merk:'Samsung',deel:null};
+const nu={id:'s26-ultra',kleur:0,blad:'blauw',binnen:true,deel:null};
 let stage=null,K=null;
-const naam=id=>Object.values(MERKEN).flat().find(m=>m[0]===id)[1];
+const naam=id=>TOESTELLEN[id];
 
-$('model').innerHTML=Object.entries(MERKEN).map(([m,l])=>`<optgroup label="${m}">${l.map(([i,n])=>`<option value="${i}">${n}</option>`).join('')}</optgroup>`).join('');
-$('merken').innerHTML=Object.keys(MERKEN).map(m=>`<button class="k" data-m="${m}">${m}</button>`).join('');
+$('model').innerHTML=Object.entries(TOESTELLEN).map(([i,n])=>`<option value="${i}">${n}</option>`).join('');
 $('namen').innerHTML=Object.keys(DELEN).map(d=>`<button data-d="${d}" hidden></button>`).join('');
 
-const rek=()=>{
-  for(const b of $('merken').children)b.setAttribute('aria-pressed',b.dataset.m===nu.merk);
-  $('rek').scrollLeft=0;
-  $('rek').innerHTML=MERKEN[nu.merk].map(([i,n])=>`<button data-i="${i}"><img src="modellen/${i}.webp" alt="" loading="lazy"><span>${n}</span></button>`).join('');
-};
 const teksten=()=>{
   for(const b of $('namen').children)b.textContent=tekst(...DELEN[b.dataset.d]);
   $('bladen').innerHTML=Object.entries(BLADEN).map(([i,n])=>`<button class="stip" data-b="${i}" aria-pressed="${i===nu.blad}" aria-label="${tekst(...n)}" title="${tekst(...n)}"><i style="background-image:url(mat/${i}.webp)"></i></button>`).join('');
@@ -240,12 +209,24 @@ $('klap').addEventListener('click',()=>{stage.setFold(!stage.unfolded);knoppen()
 $('namen').addEventListener('click',e=>{const d=e.target.dataset.d;if(d)wijs(d===nu.deel?null:d)});
 $('kleuren').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=+b.dataset.k;kies(nu.id,k);$('kleuren').children[k].focus({preventScroll:true})});
 $('bladen').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;nu.blad=b.dataset.b;for(const x of $('bladen').children)x.setAttribute('aria-pressed',x===b);leg()});
-$('merken').addEventListener('click',e=>{const m=e.target.dataset.m;if(m){nu.merk=m;rek()}});
-$('rek').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;kies(b.dataset.i);$('werk').scrollIntoView()});
+$('rek').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;pak();strooi(b,.4,18);kijk(false);kies(b.dataset.i);$('werk').scrollIntoView({behavior:calm?'auto':'smooth'});setTimeout(()=>kijk(true),1100)});
 // Het muiswiel scrolt de pagina; zoomen gaat met ctrl erbij of door te knijpen op een touchpad
 $('podium').parentNode.addEventListener('wheel',e=>{if(!e.ctrlKey)e.stopPropagation()},true);
 document.addEventListener('taal',teksten);
-rek();$('model').value=nu.id;teksten();
+$('model').value=nu.id;teksten();
+
+// Zolang niemand hem aanraakt, wiegt de telefoon heen en weer en gaat hij om de beurt open en dicht.
+let vrij=!calm;const pak=()=>{vrij=false};
+for(const e of ['pointerdown','keydown'])$('podium').addEventListener(e,pak,true);$('paneel').addEventListener('pointerdown',pak);$('paneel').addEventListener('change',pak);
+let inBeeld=false;new IntersectionObserver(([e])=>{inBeeld=e.isIntersecting}).observe($('podium'));
+let tel=0;setInterval(()=>{
+  if(!vrij||!stage||!inBeeld||document.hidden)return;tel++;
+  if(tel%7===0)kijk(!nu.binnen);
+  stage.to.yaw=-.34+(tel%2?.34:-.3);stage.to.pitch=.1+(tel%3-1)*.07;stage.kick();
+},1500);
+// Merknamen lopen voorbij, +68 telt op
+document.querySelector('.lint>div').textContent='Samsung  •  Google  •  Apple  •  OnePlus  •  Oppo  •  Xiaomi  •  Nothing  •  Fairphone  •  '.repeat(2);
+if(!calm)new IntersectionObserver(([e],o)=>{if(!e.isIntersecting)return;o.disconnect();const t0=performance.now(),f=t=>{const u=Math.min(1,Math.max(0,(t-t0)/1400));$('meer68').textContent='+'+Math.round(68*(1-(1-u)**3));if(u<1)requestAnimationFrame(f)};requestAnimationFrame(f)},{threshold:.5}).observe($('meer68'));
 
 // De 3D-telefoon komt pas na de rest van de pagina
 const start=()=>{const s=document.createElement('script');s.src='kijker.min.js';s.onload=()=>{
@@ -255,7 +236,7 @@ const start=()=>{const s=document.createElement('script');s.src='kijker.min.js';
     stage=new K.Stage($('telefoon'),{reducedMotion:calm,ground:K.groundById('blauw'),onFrame:plaats,onPick:d=>{if(!d||DELEN[d])wijs(d===nu.deel?null:d)}});
     stage.heatTex.image.data.fill(0);stage.heatTex.needsUpdate=true;stage.heatTex2.image.data.fill(0);stage.heatTex2.needsUpdate=true; // geen warmte op deze pagina
     stage.margin={top:16,bottom:16,left:0,right:0};
-    const ph=K.phoneById(nu.id);stage.setPhone(ph,ph.colors[nu.kleur]);stage.setView(nu.binnen?'inside':'outside',true);
+    const ph=K.phoneById(nu.id);stage.setPhone(ph,ph.colors[nu.kleur]);nu.binnen=calm;stage.setView(calm?'inside':'outside',true);if(!calm)setTimeout(()=>{if(vrij)kijk(true)},700);
     $('foto').hidden=true;
   }catch{stage=null;$('telefoon').hidden=true;for(const i of ['buiten','binnen','om'])$(i).hidden=true}
   knoppen();leg();new ResizeObserver(leg).observe($('werk'));

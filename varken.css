@@ -1,0 +1,126 @@
+/* De levende Knorrie, hoort bij varken.js. De kleuren en gezichten komen uit de app. */
+@property --pig-1 { syntax: '<color>'; inherits: true; initial-value: #fff0f6; }
+@property --pig-2 { syntax: '<color>'; inherits: true; initial-value: #ffc6df; }
+@property --pig-3 { syntax: '<color>'; inherits: true; initial-value: #f98fbe; }
+@property --pig-4 { syntax: '<color>'; inherits: true; initial-value: #d4558f; }
+@property --pig-hoof { syntax: '<color>'; inherits: true; initial-value: #b8447e; }
+@property --pig-cheek { syntax: '<color>'; inherits: true; initial-value: #ff4f86; }
+.piggy-svg {
+  --pig-1: #fff0f6; --pig-2: #ffc6df; --pig-3: #f98fbe; --pig-4: #d4558f;
+  --pig-hoof: #b8447e; --pig-cheek: #ff4f86;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  transition: --pig-1 0.9s ease 0.4s, --pig-2 0.9s ease 0.4s, --pig-3 0.9s ease 0.4s, --pig-4 0.9s ease 0.4s, --pig-hoof 0.9s ease 0.4s, --pig-cheek 0.9s ease 0.4s;
+}
+.piggy-svg[data-mood="broke"] { --pig-1: #f3eef3; --pig-2: #dccbd7; --pig-3: #bb9fb2; --pig-4: #86697e; --pig-hoof: #705769; --pig-cheek: #c0708f; }
+.piggy-svg[data-mood="low"] { --pig-1: #fdf0f4; --pig-2: #f5cbdb; --pig-3: #e39fbc; --pig-4: #b96a8e; --pig-hoof: #9a5275; --pig-cheek: #ef7199; }
+.piggy-svg[data-mood="rich"] { --pig-1: #fff5fa; --pig-2: #ffbadc; --pig-3: #ff78b8; --pig-4: #cb2f86; --pig-hoof: #a92670; --pig-cheek: #ff2f74; }
+.piggy-svg[data-mood="gold"] { --pig-1: #fffce6; --pig-2: #ffe684; --pig-3: #f9b934; --pig-4: #b9660c; --pig-hoof: #92500a; --pig-cheek: #ff6b4a; }
+.pg1 { stop-color: var(--pig-1); }
+.pg2 { stop-color: var(--pig-2); }
+.pg3 { stop-color: var(--pig-3); }
+.pg4 { stop-color: var(--pig-4); }
+.pgc { stop-color: var(--pig-cheek); }
+.pg-hoof { fill: var(--pig-hoof); }
+.pg-line { stroke: var(--pig-4); }
+
+/* Doorlopende beweging (de reacties zelf lopen via de veren in PigRig) */
+.pig-breathe { transform-origin: 130px 205px; animation: pigBreathe 3.4s ease-in-out infinite; }
+@keyframes pigBreathe { 50% { transform: scale(1.014, 0.982); } }
+.pig-rig[data-expr="sleep"] .pig-breathe { animation: pigSnooze 4.6s ease-in-out infinite; }
+@keyframes pigSnooze { 0%, 100% { transform: scale(1.03, 0.95); } 50% { transform: scale(1.0, 1.01); } }
+.pig-tail { transform-origin: 206px 152px; animation: tailWag 2.6s ease-in-out infinite; }
+.pig-rig.is-excited .pig-tail { animation-duration: 0.28s; }
+.pig-rig[data-mood="broke"] .pig-tail { animation: none; transform: rotate(38deg); }
+@keyframes tailWag { 0%, 100% { transform: rotate(-7deg); } 50% { transform: rotate(11deg); } }
+.pig-sniff { transform-box: fill-box; transform-origin: center; }
+.pig-rig.is-sniffing .pig-sniff { animation: pigSniff 0.24s ease-in-out 4; }
+@keyframes pigSniff { 50% { transform: translateY(-2.5px) scale(1.05, 0.93); } }
+.pig-sheen { opacity: 0; }
+.pig-rig[data-mood="gold"] .pig-sheen { opacity: 1; animation: pigSheen 5.5s ease-in-out infinite; }
+@keyframes pigSheen { 0%, 55% { transform: skewX(-18deg) translateX(0); } 100% { transform: skewX(-18deg) translateX(430px); } }
+.pig-slot-glow { opacity: 0; }
+.pig-rig.is-fed .pig-slot-glow { animation: slotGlow 0.6s ease-out; }
+@keyframes slotGlow { 0% { opacity: 1; } 100% { opacity: 0; } }
+.pig-pile { transition: transform 1s cubic-bezier(.34,1.45,.64,1) 0.5s; }
+
+/* Attributen per stemming */
+.only-broke, .only-poor { opacity: 0; transition: opacity 0.6s ease 0.4s; }
+.pig-rig[data-mood="broke"] .only-broke,
+.pig-rig[data-mood="broke"] .only-poor,
+.pig-rig[data-mood="low"] .only-poor { opacity: 1; }
+.pig-rig[data-mood="broke"] .pig-tear { animation: tearDrop 3.6s ease-in infinite; }
+.pig-rig:not([data-expr="sad"]) .pig-tear { display: none; }
+@keyframes tearDrop { 0% { transform: translateY(-4px); opacity: 0; } 18% { opacity: 1; } 55% { transform: translateY(4px); opacity: 1; } 85%, 100% { transform: translate(5px, 46px); opacity: 0; } }
+.pig-crown {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  transform: translateY(-70px) rotate(-30deg) scale(0.4);
+  opacity: 0;
+  transition: transform 0.8s cubic-bezier(.34,1.45,.64,1) 0.6s, opacity 0.25s ease 0.6s;
+}
+.pig-rig[data-mood="rich"] .pig-crown,
+.pig-rig[data-mood="gold"] .pig-crown { transform: none; opacity: 1; }
+.pig-shades { transform: translateY(-80px) rotate(-8deg); opacity: 0; transform-origin: 130px 100px; transition: transform 0.6s cubic-bezier(.34,1.45,.64,1), opacity 0.2s ease; }
+.pig-rig.has-shades .pig-shades { transform: none; opacity: 1; }
+
+/* Gezichtsuitdrukkingen */
+.eye-happy, .eye-sleep, .eye-love, .m { display: none; }
+.eye-open { transform-box: fill-box; transform-origin: center; transition: transform 0.09s ease; }
+.pig-rig.is-blinking .eye-open { transform: scaleY(0.07); }
+.pig-rig[data-expr="wow"] .eye-open { transform: scale(1.16); }
+.pig-rig[data-expr="happy"] .eye-open, .pig-rig[data-expr="sleep"] .eye-open, .pig-rig[data-expr="love"] .eye-open { display: none; }
+.pig-rig[data-expr="happy"] .eye-happy, .pig-rig[data-expr="sleep"] .eye-sleep { display: inline; }
+.pig-rig[data-expr="love"] .eye-love { display: inline; transform-origin: 130px 100px; animation: loveBeat 0.55s ease-in-out infinite; }
+@keyframes loveBeat { 50% { transform: scale(1.06, 1.12); } }
+.pig-rig[data-expr="idle"] .m-idle, .pig-rig[data-expr="sleep"] .m-idle, .pig-rig[data-expr="meh"] .m-meh,
+.pig-rig[data-expr="sad"] .m-sad, .pig-rig[data-expr="wow"] .m-wow, .pig-rig[data-expr="chew"] .m-chew,
+.pig-rig[data-expr="happy"] .m-open, .pig-rig[data-expr="love"] .m-open { display: inline; }
+.m-open, .m-chew { transform-box: fill-box; transform-origin: 50% 0; }
+.pig-rig[data-expr="chew"] .m-chew { animation: pigChew 0.26s ease-in-out infinite; }
+@keyframes pigChew { 50% { transform: translateY(3px) scaleX(0.6); } }
+.pig-rig.is-talking[data-expr="idle"] .m-idle, .pig-rig.is-talking[data-expr="meh"] .m-meh { display: none; }
+.pig-rig.is-talking[data-expr="idle"] .m-open, .pig-rig.is-talking[data-expr="meh"] .m-open { display: inline; }
+.pig-rig.is-talking .m-open { animation: pigTalk 0.3s ease-in-out infinite; }
+@keyframes pigTalk { 0%, 100% { transform: scale(0.9, 0.4); } 50% { transform: scale(1, 0.95); } }
+.brow-l, .brow-r { transform-box: fill-box; transform-origin: center; transition: transform 0.35s cubic-bezier(.34,1.45,.64,1); }
+.pig-rig[data-expr="sad"] .brow-l, .pig-rig[data-expr="meh"] .brow-l { transform: translateY(1px) rotate(-20deg); }
+.pig-rig[data-expr="sad"] .brow-r, .pig-rig[data-expr="meh"] .brow-r { transform: translateY(1px) rotate(20deg); }
+.pig-rig[data-expr="wow"] .brow-l, .pig-rig[data-expr="wow"] .brow-r, .pig-rig[data-expr="happy"] .brow-l, .pig-rig[data-expr="happy"] .brow-r { transform: translateY(-5px); }
+
+.piggy-svg[data-mood="galaxy"] { --pig-1: #f3dcff; --pig-2: #b98aff; --pig-3: #6a35dc; --pig-4: #260a72; --pig-hoof: #1c0859; --pig-cheek: #ff5ac8; }
+.only-galaxy { opacity: 0; transition: opacity 0.9s ease 0.3s; }
+.pig-rig[data-mood="galaxy"] .only-galaxy { opacity: 1; }
+.pig-rig:not([data-mood="galaxy"]) .pig-star { display: none; }
+.pig-star { transform-box: fill-box; transform-origin: center; animation: sceneTwinkle 2.8s ease-in-out infinite; }
+.pig-star:nth-of-type(2n) { animation-delay: -1.3s; }
+.pig-star:nth-of-type(3n) { animation-delay: -2.1s; }
+.pig-rig[data-mood="galaxy"] .pig-crown { transform: none; opacity: 1; }
+.pig-rig[data-mood="galaxy"] .pig-breathe { animation: pigHover 3.6s ease-in-out infinite; }
+@keyframes pigHover { 0%, 100% { transform: translateY(-1px); } 50% { transform: translateY(-9px); } }
+.pig-rig[data-mood="galaxy"] .pig-tail .pg-line { stroke: #a271ff; }
+.pig-rig[data-mood="galaxy"] .eye-open ellipse { stroke: #f6eaff; stroke-width: 2.4; }
+.pig-rig[data-mood="galaxy"] .eye-happy, .pig-rig[data-mood="galaxy"] .eye-sleep { stroke: #17044a; }
+.pig-rig[data-mood="galaxy"] .pig-sheen { opacity: 0.55; animation: pigSheen 5.5s ease-in-out infinite; }
+/* Alleen op de site */
+.varken{position:relative;aspect-ratio:260/220;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.varken svg{display:block;pointer-events:none}
+.piggy-svg.rust *{animation-play-state:paused!important}
+.p-root{transform-origin:130px 205px}
+.p-face,.p-eyes,.p-snout{transition:transform .25s ease-out}
+.p-face{transform:translate(calc(var(--kx,0)*6px),calc(var(--ky,0)*4px))}
+.p-eyes{transform:translate(calc(var(--kx,0)*2.5px),calc(var(--ky,0)*2px))}
+.p-snout{transform:translate(calc(var(--kx,0)*3px),calc(var(--ky,0)*2px))}
+.p-arml{transform-origin:58px 142px;transform:rotate(24deg);animation:armpje 3.4s ease-in-out infinite}
+.p-armr{transform-origin:202px 142px;transform:rotate(-24deg);animation:armpje2 3.4s ease-in-out infinite}
+@keyframes armpje{50%{transform:rotate(15deg)}}
+@keyframes armpje2{50%{transform:rotate(-15deg)}}
+.is-zwaai .p-armr{animation:zwaai .42s ease-in-out infinite alternate}
+@keyframes zwaai{from{transform:rotate(-150deg)}to{transform:rotate(-115deg)}}
+.p-earl{transform-origin:80px 66px;animation:oor 4.3s ease-in-out infinite}
+.p-earr{transform-origin:180px 66px;animation:oor 4.3s ease-in-out -.2s infinite reverse}
+@keyframes oor{0%,84%,100%{transform:none}88%{transform:rotate(-9deg)}92%{transform:rotate(5deg)}96%{transform:rotate(-3deg)}}
+.munt{position:absolute;left:calc(50% - 5%);top:19%;width:10%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff6c2,#fcd34d 45%,#d97706);box-shadow:inset 0 0 0 2px #b4530988;pointer-events:none}
+@media(prefers-reduced-motion:reduce){.varken *{animation:none!important;transition:none!important}}

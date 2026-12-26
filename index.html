@@ -11,6 +11,8 @@
 <meta name="theme-color" content="#2ba3e3">
 <link rel="icon" href="knorrie-logo.png">
 <link rel="stylesheet" href="/menu.css">
+<link rel="stylesheet" href="/varken.css">
+<link rel="stylesheet" href="/leven.css">
 <style>
 @font-face{font-family:Jakarta;src:url(letter.woff2);font-weight:200 800;font-display:swap}
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0c1a24);--ink:light-dark(#0b2030,#eef6fb);--soft:light-dark(#3f5666,#b4c6d3);--line:light-dark(#d5e0e8,#294050);
@@ -35,56 +37,55 @@ a{color:inherit}:focus-visible{outline:3px solid currentColor;outline-offset:3px
 .duo p{max-width:23em;margin:12px 0 20px}
 .duo .t{position:relative;z-index:2}
 .mat{background:linear-gradient(var(--dim),var(--dim)),var(--mat) url(mat.webp) center/cover;color:var(--matink)}
-.tel{position:absolute;left:50%;top:clamp(290px,43%,360px);width:clamp(230px,24vw,350px);max-width:none;transform:translateX(-50%) rotate(9deg);transform-origin:50% 0;filter:drop-shadow(-22px 26px 18px #02304f80)}
+.tel{position:absolute;left:50%;top:clamp(290px,43%,360px);width:clamp(230px,24vw,350px);max-width:none;translate:-50% 0;rotate:7deg;transform-origin:50% 0;animation:omhoog 1.1s cubic-bezier(.2,1.2,.4,1) both}
+@keyframes omhoog{from{transform:translateY(70%) rotate(24deg)}}
+.rl img{width:100%}.rl canvas{position:absolute;inset:0}.speelt img{visibility:hidden}
 .wei{background:var(--wei);color:var(--weiink)}
 .scene{position:absolute;inset:0;width:100%;height:100%}
 .s-d{display:none}
 .duo .wei::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(light-dark(#0000,#1b2560) 26%,#1b256000 60%)}.duo .vark{z-index:2}
 :root[data-theme=dark] .s-d{display:block}:root[data-theme=dark] .s-l{display:none}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .s-d{display:block}:root:not([data-theme=light]) .s-l{display:none}}
-.duo .vark{position:absolute;left:50%;bottom:5%;width:min(74%,430px);transform:translateX(-50%)}
+.duo .vark{position:absolute;left:50%;bottom:6%;width:min(72%,430px);translate:-50% 0;animation:plof .9s cubic-bezier(.3,1.5,.5,1) .15s both}
+.vark img{width:100%}@keyframes plof{from{transform:translateY(-130%) rotate(-20deg)}60%{transform:translateY(0) scale(1.1,.85)}to{transform:none}}
 
 section{padding-block:clamp(56px,8vw,110px)}
 .gr{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(32px,6vw,90px);align-items:center}
-.lead{margin:18px 0 28px;max-width:34em}
+.lead{margin:16px 0 28px;max-width:26em;font-size:20px}
+.groot{min-height:58px;padding-inline:30px;font-size:18px}
 .schuif{position:relative;width:min(100%,370px);margin:auto}
-.schuif img{width:100%;filter:drop-shadow(0 18px 16px #02304f66)}
-.schuif .bui{position:absolute;inset:0;clip-path:inset(-40px -40px -60px var(--x,50%))}
+.schuif::before{content:"";position:absolute;inset:4% 5%;border-radius:40px;box-shadow:0 20px 34px 14px #02304f59}.schuif img{position:relative;width:100%}
+.schuif .bui{position:absolute;inset:0;clip-path:inset(0 0 0 var(--x,50%))}
 .schuif i{position:absolute;top:-10px;bottom:-10px;left:var(--x,50%);width:4px;margin-left:-2px;border-radius:9px;background:#fff;box-shadow:0 0 0 1px #02304f55;pointer-events:none}
 .schuif i::after{content:"";position:absolute;top:50%;left:50%;width:44px;height:44px;margin:-22px;border-radius:50%;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2303192a' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 7-5 5 5 5M15 7l5 5-5 5'/%3E%3C/svg%3E") center/26px no-repeat;box-shadow:0 3px 10px #02304f66}
 .schuif input{position:absolute;inset:0 -14px;width:calc(100% + 28px);height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
 .schuif:has(:focus-visible) i::after{outline:3px solid #03192a;outline-offset:2px}
-.feit{display:grid;gap:18px;padding:0;list-style:none}
-.feit p{margin-top:3px}
-.rek{margin-top:clamp(56px,7vw,90px)}
-.scroll{display:flex;gap:clamp(18px,2.6vw,36px);align-items:flex-end;overflow-x:auto;scroll-snap-type:x proximity;padding:22px max(5vw,16px) 26px;scroll-padding-inline:max(5vw,16px);max-width:1240px;margin:auto}
-figure{margin:0;flex:1 0 126px;scroll-snap-align:start}figure.w{flex:2.05 0 258px}
-figure img{width:100%;filter:drop-shadow(0 10px 9px #02304f66)}
+.drietal{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr) minmax(0,1.3fr);gap:clamp(24px,5vw,70px);align-items:center;margin-top:clamp(56px,7vw,90px)}
+figure{margin:0}.drietal .rl{position:relative}
+.meerin b{display:block;font-size:clamp(72px,10vw,132px);line-height:1;font-weight:800;letter-spacing:-.05em;font-variant-numeric:tabular-nums}.meerin p{font-size:19px;font-weight:600;line-height:1.4}
 figcaption{margin-top:14px;font-weight:600;font-size:15px}
 
 #knorrie{position:relative;background:var(--wei);color:var(--weiink)}
 .pot{position:relative;border-radius:32px;overflow:hidden;aspect-ratio:1/1.02;isolation:isolate;box-shadow:0 24px 50px -26px #0b332480}
-.pot img{position:absolute;left:50%;bottom:19%;width:64%;transform:translateX(-50%)}
-.pot img.hop{animation:hop .45s}
-@keyframes hop{35%{transform:translateX(-50%) translateY(-5%) scale(1.04)}}
+.pv{position:absolute;left:19%;bottom:21%;width:62%}.pv img{width:100%}
 .saldo{position:absolute;inset:auto 0 0;text-align:center;padding:0 12px 3%;font-weight:800;font-size:clamp(34px,5vw,48px);line-height:1.1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.saldo.tik #bedrag{display:inline-block;animation:tik .4s cubic-bezier(.3,1.9,.5,1)}@keyframes tik{40%{transform:scale(1.28) rotate(-3deg)}}
 .saldo small{display:block;font-size:15px;font-weight:600;letter-spacing:0;line-height:1.4}
 .knop{justify-content:center;margin-top:16px}
 .knop .btn{padding-inline:18px}
 
-.stap{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,4vw,48px);padding:0;list-style:none;margin-top:32px}
-.stap li{border-top:3px solid var(--ink);padding-top:16px}.stap p,.sam{color:var(--soft)}.stap p{margin-top:6px}
-.sam{margin:32px 0 28px;max-width:42em}
 footer{border-top:1px solid var(--line);color:var(--soft);font-size:15px}
 footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px 40px;padding-block:28px}footer p{max-width:46em}footer a{display:inline-block;padding:8px 0;margin-right:18px}
-@media(max-width:760px){.gr{grid-template-columns:minmax(0,1fr)}.stap{grid-template-columns:1fr}}
+@media(max-width:760px){.drietal{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}.drietal .w{grid-column:1/-1}.gr{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){
 .duo{grid-template-columns:minmax(0,1fr);grid-template-rows:1fr 1fr;height:auto}.duo>div{min-height:max(320px,calc(50svh - 40px));padding-block:26px;display:flex;align-items:center}
 .duo .wei::before{background:linear-gradient(90deg,light-dark(#0000,#1b2560) 40%,#1b256000 75%)}.duo .t{width:52%}.duo h2{font-size:36px}.duo p{font-size:16px;line-height:1.45;margin:8px 0 16px}
-.tel{left:83%;top:26px;width:180px}.duo .vark{left:auto;right:-14px;bottom:8%;width:47%;transform:none}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.pot img.hop{animation:none}}
+.tel{left:81%;top:22px;width:176px}.duo .vark{left:auto;right:4px;bottom:9%;width:42%;translate:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 <script src="taal.js"></script>
+<script src="varken.js"></script>
+<script src="leven.js"></script>
 </head>
 <body>
 <svg class="scene-defs" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">
@@ -160,26 +161,20 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px 40
 <header class="menu"><div><h1><a class="thuis" href="/" data-en="Apps by Plonqi">Apps van Plonqi</a></h1><nav aria-label="Menu"><a href="/spaarvarken/">Knorrie</a><a href="/telefoon/">Graadje</a><a href="/installeren.html" data-en="Install">Installeren</a><a href="/privacy.html">Privacy</a></nav></div></header>
 <main>
 <div class="duo">
-  <div class="wei"><svg class="scene s-l" aria-hidden="true"><use href="#scene-light"/></svg><svg class="scene s-d" aria-hidden="true"><use href="#scene-dark"/></svg>
-    <img class="vark" src="varken-rijk.webp" alt="Knorrie, een roze spaarvarken met een kroontje en een buik vol munten" data-en-alt="Knorrie, a pink piggy bank with a crown and a belly full of coins">
-    <div class="t"><h2>Knorrie</h2><p data-en="A piggy bank that gets happy when you save.">Een spaarvarken dat blij wordt van je geld.</p><a class="btn" href="#knorrie" data-en="Meet Knorrie">Maak kennis</a></div></div>
-  <div class="mat"><img class="tel" src="telefoon.webp" alt="Een opengemaakte telefoon met camera's, printplaat en batterij in beeld" data-en-alt="An opened phone showing its cameras, circuit board and battery">
-    <div class="t"><h2>Graadje</h2><p data-en="Open up your phone without a screwdriver.">Maak je telefoon open zonder schroevendraaier.</p><a class="btn" href="#graadje" data-en="Look inside">Kijk erin</a></div></div>
+  <div class="wei"><svg class="scene s-l" aria-hidden="true"><use href="#scene-light"/></svg><svg class="scene s-d" aria-hidden="true" data-lucht><use href="#scene-dark"/></svg>
+    <div class="vark reis-knorrie" id="held"><img src="varken-rijk.webp" alt="Knorrie, een roze spaarvarken met een kroontje en een buik vol munten" data-en-alt="Knorrie, a pink piggy bank with a crown and a belly full of coins"></div>
+    <div class="t"><h2>Knorrie</h2><p data-en="A piggy bank that gets happy when you save.">Een spaarvarken dat blij wordt van je geld.</p><a class="btn groot" href="/spaarvarken/" data-reis="knorrie" data-en="Explore">Verkennen</a></div></div>
+  <div class="mat"><div class="tel rl reis-telefoon"><img src="reeks/s26-ultra/25.webp" alt="Een opengemaakte telefoon met camera's, printplaat en batterij in beeld" data-en-alt="An opened phone showing its cameras, circuit board and battery"><canvas data-reeks="reeks/s26-ultra" data-aantal="26" width="440" height="847" aria-hidden="true"></canvas></div>
+    <div class="t"><h2>Graadje</h2><p data-en="Open up your phone without a screwdriver.">Maak je telefoon open zonder schroevendraaier.</p><a class="btn groot" href="/telefoon/" data-reis="telefoon" data-en="Explore">Verkennen</a></div></div>
 </div>
 
 <section id="knorrie">
   <div class="in gr">
-    <div><h2 data-en="The more you save, the happier Knorrie gets">Hoe meer je spaart, hoe blijer Knorrie</h2>
-      <p class="lead" data-en="Keep track of how much money you have, without remembering it or writing it down. Knorrie starts out empty and sad, and perks up with every coin.">Houd bij hoeveel geld je hebt, zonder het te onthouden of op te schrijven. Knorrie begint leeg en verdrietig, en knapt op van elke munt.</p>
-      <ul class="feit">
-        <li><h3 data-en="Save for something fun">Sparen voor iets leuks</h3><p data-en="Set several goals at once. Add a date and Knorrie tells you how much to save each week.">Zet meer doelen tegelijk neer. Met een datum erbij zegt Knorrie hoeveel je per week moet sparen.</p></li>
-        <li><h3 data-en="On your home screen">Op je startscherm</h3><p data-en="The Android app has two widgets and a reminder on your pocket money day.">De Android-app heeft twee widgets en een herinnering op je zakgelddag.</p></li>
-        <li><h3 data-en="Your savings stay with you">Je spaargeld blijft bij jou</h3><p data-en="They are kept on your own device. Want them on two devices? Then they are encrypted before they are sent.">Het staat op je eigen toestel. Wil je het op twee toestellen, dan gaat het versleuteld over.</p></li>
-      </ul>
-      <div class="rij" style="margin-top:28px"><a class="btn" href="https://plonqi.github.io/Knorrie/">Open Knorrie</a><a class="btn b" href="https://plonqi.github.io/Knorrie/Knorrie.apk" data-en="Download for Android">Download voor Android</a><a class="meer" href="spaarvarken/" data-en="More about Knorrie">Meer over Knorrie</a></div>
-    </div>
-    <div><div class="pot"><svg class="scene s-l" aria-hidden="true"><use href="#scene-light"/></svg><svg class="scene s-d" aria-hidden="true"><use href="#scene-dark"/></svg>
-        <img id="vark" src="varken-beetje.webp" alt=""><div class="saldo" aria-live="polite"><small id="hoe"></small><span id="bedrag"></span></div></div>
+    <div><h2 data-en="Feed him!">Voer hem maar!</h2>
+      <p class="lead" data-en="The more you save, the happier he gets.">Hoe meer je spaart, hoe blijer hij wordt.</p>
+      <div class="rij"><a class="btn" href="/spaarvarken/" data-reis="knorrie" data-en="Play on with Knorrie">Speel verder met Knorrie</a></div></div>
+    <div><div class="pot"><svg class="scene s-l" aria-hidden="true"><use href="#scene-light"/></svg><svg class="scene s-d" aria-hidden="true" data-lucht><use href="#scene-dark"/></svg>
+        <div class="pv" id="vark" data-eet="nee"><img src="varken-beetje.webp" alt=""></div><div class="saldo" aria-live="polite"><small id="hoe"></small><span id="bedrag"></span></div></div>
       <div class="rij knop" id="munten"><button class="btn" id="m1" data-c="1">+ € 1</button><button class="btn" id="m10" data-c="10">+ € 10</button><button class="btn" id="m50" data-c="50">+ € 50</button><button class="btn b" id="m0" data-c="0" data-en="Empty it">Maak leeg</button></div>
     </div>
   </div>
@@ -189,46 +184,60 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px 40
   <div class="in gr">
     <div class="schuif"><img src="binnen.webp" alt="Het binnenwerk van een Galaxy S26 Ultra" data-en-alt="The inside of a Galaxy S26 Ultra"><img class="bui" src="buiten.webp" alt="De achterkant van een Galaxy S26 Ultra" data-en-alt="The back of a Galaxy S26 Ultra"><i></i>
       <input id="schuif" type="range" min="0" max="100" value="50" aria-label="Schuif de achterkant van de telefoon weg" data-en-aria-label="Slide the back of the phone away"></div>
-    <div><h2 data-en="This is what your phone looks like inside">Zo ziet je telefoon er vanbinnen uit</h2>
-      <p class="lead" data-en="Graadje recognises your phone and shows it in 3D. Turn it around, zoom in and take off the back.">Graadje herkent je toestel en zet het in 3D op je scherm. Draai het rond, zoom in en haal de achterkant eraf.</p>
-      <ul class="feit">
-        <li><h3 data-en="71 models, each recreated in detail">71 modellen, stuk voor stuk nagetekend</h3><p data-en="From Samsung, Google, Apple, OnePlus, Oppo, Xiaomi, Nothing and Fairphone.">Van Samsung, Google, Apple, OnePlus, Oppo, Xiaomi, Nothing en Fairphone.</p></li>
-        <li><h3 data-en="In your colour, on your surface">In jouw kleur, op jouw werkblad</h3><p data-en="Put your phone on a repair mat, oak, marble, a cutting mat, slate or leather.">Leg je telefoon op een reparatiemat, eikenhout, marmer, een snijmat, leisteen of leer.</p></li>
-        <li><h3 data-en="Foldables really unfold">Vouwtelefoons klappen echt open</h3><p data-en="With the inner screen and both halves of the inside.">Met het binnenscherm en beide helften van het binnenwerk.</p></li>
-      </ul>
-      <p class="lead" data-en="Also handy: you can see how warm your battery is. The app itself is in Dutch.">Handig erbij: je ziet ook hoe warm je batterij is.</p>
-      <div class="rij"><a class="btn" href="https://raw.githubusercontent.com/Plonqi/graadje/main/uitgave/Graadje.apk">Download Graadje</a><a class="meer" href="telefoon/" data-en="More about Graadje">Meer over Graadje</a></div>
-    </div>
+    <div><h2 data-en="Take the back off!">Schuif de achterkant eraf!</h2>
+      <p class="lead" data-en="In Graadje you take your own phone apart in 3D.">In Graadje haal je je eigen telefoon uit elkaar, in 3D.</p>
+      <div class="rij"><a class="btn" href="/telefoon/" data-reis="telefoon" data-en="Play on with Graadje">Speel verder met Graadje</a></div></div>
   </div>
-  <div class="rek"><div class="scroll" tabindex="0" role="group" aria-label="Binnenwerk van zes telefoons" data-en-aria-label="The inside of six phones" id="rek"></div></div>
+  <div class="in drietal">
+    <figure class="w"><div class="rl vouw"><img src="reeks/z-fold8/21.webp" alt="Een Galaxy Z Fold8 klapt open en je ziet beide helften van het binnenwerk" data-en-alt="A Galaxy Z Fold8 unfolds and shows both halves of its inside" loading="lazy"><canvas data-reeks="reeks/z-fold8" data-aantal="22" width="640" height="581" aria-hidden="true"></canvas></div><figcaption>Galaxy Z Fold8</figcaption></figure>
+    <figure><div class="rl"><img src="reeks/pixel-10-pro/21.webp" alt="Een Pixel 10 Pro gaat open" data-en-alt="A Pixel 10 Pro opens up" loading="lazy"><canvas data-reeks="reeks/pixel-10-pro" data-aantal="22" width="340" height="675" aria-hidden="true"></canvas></div><figcaption>Pixel 10 Pro</figcaption></figure>
+    <div class="meerin"><b id="meer68">+68</b><p data-en="more phones are waiting in the app. Is yours one of them?">andere telefoons liggen klaar in de app. Zit die van jou erbij?</p></div>
+  </div>
 </section>
 
 <section id="installeren"><div class="in">
-  <h2 data-en="Install on Android">Installeren op Android</h2>
-  <ol class="stap">
-    <li><h3 data-en="Download the app">Download de app</h3><p data-en="Do this on your phone. You need Android 8 or newer.">Doe dat op je telefoon. Je hebt Android 8 of nieuwer nodig.</p></li>
-    <li><h3 data-en="Open the file">Open het bestand</h3><p data-en="Android asks whether your browser may install apps. Allow it.">Android vraagt of je browser apps mag installeren. Sta dat toe.</p></li>
-    <li><h3 data-en="Tap Install">Tik op Installeren</h3><p data-en="When there is a new version, the app will tell you.">Is er later een nieuwe versie, dan zie je dat in de app.</p></li>
-  </ol>
-  <p class="sam" data-en="Using a Samsung and it won't install? Turn off Auto Blocker for a moment under Settings, Security and privacy. Turn it back on afterwards. Knorrie also works without installing, right in your browser.">Heb je een Samsung en lukt het niet? Zet Automatische blokkering even uit bij Instellingen, Beveiliging en privacy. Zet hem daarna weer aan. Knorrie werkt ook zonder installeren, gewoon in je browser.</p>
-  <div class="rij"><a class="btn" href="https://plonqi.github.io/Knorrie/Knorrie.apk">Knorrie</a><a class="btn" href="https://raw.githubusercontent.com/Plonqi/graadje/main/uitgave/Graadje.apk">Graadje</a><a class="meer" href="installeren.html" data-en="Full instructions">Uitgebreide uitleg</a></div>
+  <h2 data-en="Put them on your phone">Zet ze op je telefoon</h2>
+  <p class="lead" data-en="Download, open, install. Done.">Downloaden, openen, installeren. Klaar.</p>
+  <div class="rij"><a class="btn" href="https://plonqi.github.io/Knorrie/Knorrie.apk">Knorrie</a><a class="btn" href="https://raw.githubusercontent.com/Plonqi/graadje/main/uitgave/Graadje.apk">Graadje</a><a class="meer" href="installeren.html" data-en="How does that work?">Hoe werkt dat?</a></div>
 </div></section>
 </main>
 <footer><div class="in"><p data-en="Brand names belong to their owners. Graadje is not affiliated with these manufacturers.">Merknamen zijn van hun eigenaren. Graadje is niet verbonden aan deze fabrikanten.</p><div><a href="privacy.html">Privacy</a><a href="https://github.com/Plonqi/Knorrie" data-en="Knorrie on GitHub">Knorrie op GitHub</a><a href="https://github.com/Plonqi/graadje" data-en="Graadje on GitHub">Graadje op GitHub</a></div></div></footer>
 <script>
 {
-const $=i=>document.getElementById(i);
-$('rek').innerHTML=[['iphone-16','iPhone 16'],['pixel-10-pro','Pixel 10 Pro'],['z-fold8','Galaxy Z Fold8',1],['fairphone-6','Fairphone (Gen. 6)'],['nothing-3a','Nothing (3a)'],['find-x10','Oppo Find X10']]
-  .map(([f,n,w])=>`<figure${w?' class="w"':''}><img src="${f}.webp" alt="Binnenwerk van de ${n}" data-en-alt="Inside the ${n}"><figcaption>${n}</figcaption></figure>`).join('');
+const $=i=>document.getElementById(i),stil=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const held=Varken($('held'),{stand:'rich'});
+document.addEventListener('reis',e=>{if(e.detail==='knorrie'){held.spring();regen()}});
+
+// De achterkant schuift vanzelf heen en weer, tot je hem zelf pakt.
 const s=$('schuif'),zet=()=>s.parentNode.style.setProperty('--x',s.value+'%');
-s.addEventListener('input',zet);zet();
+let zelf=stil,zien=false;
+const veeg=t=>{if(zelf||!zien)return;s.value=50+44*Math.sin(t/1300);s.parentNode.style.setProperty('--x',(50+44*Math.sin(t/1300)).toFixed(2)+'%');requestAnimationFrame(veeg)};
+s.step='any';s.addEventListener('input',zet);for(const e of ['pointerdown','keydown'])s.addEventListener(e,()=>{zelf=true});zet();
+new IntersectionObserver(([e])=>{const was=zien;zien=e.isIntersecting;if(zien&&!was)requestAnimationFrame(veeg)}).observe(s);
+
 // Dezelfde grenzen als in de app.
-const stand=b=>b<=0?['leeg',tekst('Nog helemaal leeg','Completely empty')]:b<5?['beetje',tekst('Het begin is er','Off to a start')]:b<50?['goed',tekst('Dat gaat goed','Going well')]:b<100?['rijk',tekst('Knorrie draagt een kroon','Knorrie is wearing a crown')]:['goud',tekst('Knorrie is van goud','Knorrie is made of gold')];
-for(const n of ['leeg','beetje','goed','rijk','goud'])new Image().src=`varken-${n}.webp`;
-let b=3;
-const toon=()=>{const [f,t]=stand(b);$('vark').src=`varken-${f}.webp`;$('hoe').textContent=t;$('bedrag').textContent=tekst('€ ','€')+b.toLocaleString(tekst('nl-NL','en-GB'))};
-$('munten').addEventListener('click',e=>{const k=e.target.closest('button');if(!k)return;b=+k.dataset.c?Math.min(b+ +k.dataset.c,9999):0;toon();const v=$('vark');v.classList.remove('hop');void v.offsetWidth;v.classList.add('hop')});
-toon();
+const stand=b=>b<=0?['broke',tekst('Nog helemaal leeg','Completely empty')]:b<5?['low',tekst('Het begin is er','Off to a start')]:b<50?['ok',tekst('Dat gaat goed','Going well')]:b<100?['rich',tekst('Knorrie draagt een kroon','Knorrie is wearing a crown')]:['gold',tekst('Knorrie is van goud','Knorrie is made of gold')];
+const v=Varken($('vark'),{stand:'low'}),saldo=$('bedrag').parentNode;
+let b=3,laat=3,loopt=0;
+const schrijf=n=>{$('bedrag').textContent=tekst('€ ','€')+Math.round(n).toLocaleString(tekst('nl-NL','en-GB'))};
+const toon=()=>{
+  $('hoe').textContent=stand(b)[1];
+  if(stil){laat=b;schrijf(b);return}
+  const van=laat,t0=performance.now();cancelAnimationFrame(loopt);
+  const tel=t=>{const u=Math.min(1,Math.max(0,(t-t0)/700));laat=van+(b-van)*(1-(1-u)**3);schrijf(laat);if(u<1)loopt=requestAnimationFrame(tel)};loopt=requestAnimationFrame(tel);
+  saldo.classList.remove('tik');void saldo.offsetWidth;saldo.classList.add('tik');
+};
+$('munten').addEventListener('click',e=>{
+  const k=e.target.closest('button');if(!k)return;
+  const c=+k.dataset.c,was=stand(b)[0];b=c?Math.min(b+c,9999):0;const nu=stand(b)[0];
+  if(c)v.eet(c===1?1:c===10?4:9);else v.schrik();
+  if(nu!==was)setTimeout(()=>{v.zet(stand(b)[0]);if(c){v.spring();strooi(v.vak,.3,22);if(stand(b)[0]==='gold')regen()}},c&&!stil?(c===10?850:1250):350);
+  toon();
+});
+schrijf(b);$('hoe').textContent=stand(b)[1];
+
+// +68 telt op zodra je hem ziet
+if(!stil)new IntersectionObserver(([e],o)=>{if(!e.isIntersecting)return;o.disconnect();const t0=performance.now(),tel=t=>{const u=Math.min(1,Math.max(0,(t-t0)/1400));$('meer68').textContent='+'+Math.round(68*(1-(1-u)**3));if(u<1)requestAnimationFrame(tel)};requestAnimationFrame(tel)},{threshold:.5}).observe($('meer68'));
 }
 </script>
 </body>

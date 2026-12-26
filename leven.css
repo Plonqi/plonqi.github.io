@@ -1,0 +1,78 @@
+/* Beweging voor alle pagina's, hoort bij leven.js. Uitleg staat in README.md. */
+@view-transition{navigation:auto}
+::view-transition-old(root){animation:weg .22s ease-in both}
+::view-transition-new(root){animation:erin .42s cubic-bezier(.2,.9,.3,1) both}
+@keyframes weg{to{opacity:0;transform:translateY(-18px)}}
+@keyframes erin{from{opacity:0;transform:translateY(34px)}}
+.reis-knorrie{view-transition-name:knorrie}.reis-telefoon{view-transition-name:telefoon}
+::view-transition-group(knorrie),::view-transition-group(telefoon){animation-duration:.75s;animation-timing-function:cubic-bezier(.3,1.35,.4,1);z-index:3}
+::view-transition-old(knorrie),::view-transition-new(knorrie),::view-transition-old(telefoon),::view-transition-new(telefoon){height:100%;object-fit:contain}
+.komt .vark,.komt .duo .tel{animation:none}
+.menu{view-transition-name:menu;position:relative;z-index:5}
+
+/* Een munt rolt mee onder het menu terwijl je scrolt */
+.rol{display:none}
+@supports(animation-timeline:scroll()){
+.rol{display:block;position:fixed;z-index:20;left:0;bottom:0;width:24px;height:24px;border-radius:50%;pointer-events:none;background:radial-gradient(circle at 35% 30%,#fff6c2,#fcd34d 45%,#d97706);box-shadow:inset 0 0 0 3px #b4530966,0 3px 8px #0004;animation:rol linear both;animation-timeline:scroll(root)}
+.rol::after{content:"";position:absolute;inset:6px 10px;border-radius:2px;background:#b45309}
+@keyframes rol{to{transform:translateX(calc(100vw - 24px)) rotate(1440deg)}}}
+
+.wacht{opacity:0}
+.woord{display:inline-block}
+.menu nav a{position:relative}
+.menu nav a::after{content:"";position:absolute;left:10px;right:10px;bottom:7px;height:2px;border-radius:2px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .3s cubic-bezier(.3,1.3,.5,1)}
+.menu nav a:hover::after,.menu nav a[aria-current]::after{transform:none}
+.menu nav a:hover,.menu nav a[aria-current]{text-decoration:none}
+
+.btn{position:relative;overflow:hidden;transition:transform .35s cubic-bezier(.3,1.9,.5,1)}
+.btn:hover{transform:translateY(-3px) scale(1.04)}.btn:active{transform:scale(.93);transition-duration:.08s}
+.btn::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,#fff0 35%,#ffffff70 50%,#fff0 65%);transform:translateX(-110%);animation:glans 5.5s ease-in-out infinite}
+@keyframes glans{0%,70%{transform:translateX(-110%)}100%{transform:translateX(110%)}}
+
+/* Lucht: wolken en vlinders overdag, sterren en vuurvliegjes 's nachts */
+.lucht{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.lucht .wolk{position:absolute;left:-190px;width:150px;height:44px;border-radius:99px;background:#fff;opacity:.9;animation:drijf linear infinite}
+.lucht .wolk::before,.lucht .wolk::after{content:"";position:absolute;border-radius:50%;background:#fff}
+.lucht .wolk::before{width:66px;height:66px;left:26px;bottom:8px}.lucht .wolk::after{width:48px;height:48px;right:26px;bottom:10px}
+@keyframes drijf{to{transform:translateX(calc(100vw + 220px))}}
+.vlinder{position:absolute;width:26px;height:22px;animation:fladder 15s ease-in-out infinite}
+.vlinder::before,.vlinder::after{content:"";position:absolute;top:0;width:13px;height:20px;background:var(--k,#ff7eb6);animation:vleugel .22s ease-in-out infinite alternate}
+.vlinder::before{left:0;border-radius:90% 30% 40% 80%;transform-origin:right}.vlinder::after{right:0;border-radius:30% 90% 80% 40%;transform-origin:left}
+@keyframes vleugel{to{transform:scaleX(.25)}}
+@keyframes fladder{0%,100%{transform:translate(0,0) rotate(12deg)}20%{transform:translate(90px,-60px) rotate(-14deg)}45%{transform:translate(190px,30px) rotate(16deg)}65%{transform:translate(110px,90px) rotate(-20deg)}85%{transform:translate(-40px,40px) rotate(8deg)}}
+.ster{position:absolute;width:var(--g,3px);height:var(--g,3px);border-radius:50%;background:#fff;animation:twinkel 2.6s ease-in-out infinite}
+@keyframes twinkel{50%{opacity:.1;transform:scale(.4)}}
+.vuur{position:absolute;width:7px;height:7px;border-radius:50%;background:#fff3a0;box-shadow:0 0 12px 4px #ffe66a99;animation:zweef 9s ease-in-out infinite,twinkel 2.2s ease-in-out infinite}
+@keyframes zweef{33%{translate:46px -52px}66%{translate:-34px -84px}}
+.komeet{position:absolute;top:12%;left:-30%;width:110px;height:2px;border-radius:2px;background:linear-gradient(90deg,#fff0,#fff);animation:komeet 8s ease-in infinite}
+@keyframes komeet{0%,82%{transform:rotate(16deg) translateX(0);opacity:0}84%{opacity:1}100%{transform:rotate(16deg) translateX(900px);opacity:0}}
+.val{position:absolute;top:-40px;width:var(--g);height:var(--g);border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff6c2,#fcd34d 45%,#d97706);box-shadow:inset 0 0 0 2px #b4530977;animation:val linear infinite}
+@keyframes val{to{transform:translateY(115vh) rotateY(1080deg) rotate(200deg)}}
+.regen{position:fixed;inset:0;z-index:55;overflow:hidden;pointer-events:none}
+.bel{position:absolute;bottom:-40px;width:var(--g);height:var(--g);border-radius:50%;border:2px solid #ffffffb0;background:radial-gradient(circle at 32% 30%,#fffc 0 12%,#fff3 40%);animation:stijg linear infinite}
+@keyframes stijg{50%{translate:18px 0}to{transform:translateY(-105vh)}}
+.meeuw{position:absolute;left:-60px;width:44px;height:16px;animation:drijf linear infinite}
+.meeuw::before,.meeuw::after{content:"";position:absolute;top:0;width:23px;height:12px;border-top:3px solid #5b2a55;border-radius:60% 60% 0 0;animation:klapper .5s ease-in-out infinite alternate}
+.meeuw::before{left:0;transform-origin:100% 50%}.meeuw::after{right:0;transform-origin:0 50%;animation-name:klapper2}
+@keyframes klapper{from{transform:rotate(22deg)}to{transform:rotate(-14deg)}}@keyframes klapper2{from{transform:rotate(-22deg)}to{transform:rotate(14deg)}}
+.nacht{display:none}
+:root[data-theme=dark] .nacht{display:block}:root[data-theme=dark] .dag{display:none}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .nacht{display:block}:root:not([data-theme=light]) .dag{display:none}}
+.pauze *{animation-play-state:paused!important}
+
+.deeltje{position:fixed;z-index:60;left:0;top:0;pointer-events:none;width:16px;height:16px}
+canvas[data-reeks]{display:block;width:100%;height:auto}
+
+/* Knorrie wandelt over de rand van de voettekst */
+.wandel{position:relative;height:92px;overflow:hidden}
+.wandel::after{content:"";position:absolute;inset:auto 0 0;height:14px;background:light-dark(#8fe3b0,#2c3a7a);border-radius:50% 50% 0 0/100% 100% 0 0}
+.wandel>div{position:absolute;bottom:7px;left:0;width:96px;animation:loop 34s linear infinite}
+.wandel>div>div{animation:stap .5s ease-in-out infinite alternate;transform-origin:50% 100%}
+@keyframes loop{0%{transform:translateX(-110px)}48%{transform:translateX(calc(100vw + 10px))}50%{transform:translateX(calc(100vw + 10px)) scaleX(-1)}98%{transform:translateX(-110px) scaleX(-1)}100%{transform:translateX(-110px)}}
+@keyframes stap{from{transform:rotate(-5deg)}to{transform:translateY(-6px) rotate(5deg)}}
+
+.zweeft{animation:zweeft 5s ease-in-out infinite}
+@keyframes zweeft{50%{translate:0 -14px}}
+@media(max-width:760px){.rol{display:none}}
+@media print{.wacht{opacity:1}.rol,.wandel{display:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rol,.wandel,.lucht{display:none}@view-transition{navigation:none}}

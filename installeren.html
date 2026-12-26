@@ -8,6 +8,8 @@
 <meta name="theme-color" content="#2ba3e3">
 <link rel="icon" href="knorrie-logo.png">
 <link rel="stylesheet" href="/menu.css">
+<link rel="stylesheet" href="/varken.css">
+<link rel="stylesheet" href="/leven.css">
 <style>
 @font-face{font-family:Jakarta;src:url(letter.woff2);font-weight:200 800;font-display:swap}
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0c1a24);--ink:light-dark(#0b2030,#eef6fb);--soft:light-dark(#3f5666,#b4c6d3);--line:light-dark(#d5e0e8,#294050);
@@ -47,16 +49,40 @@ dt{font-weight:700}dd{max-width:40em}
 .stap h3{padding-top:8px}.stap p{grid-column:2;margin-top:4px}
 footer{border-top:1px solid var(--line);color:var(--soft);font-size:15px}
 footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px 40px;padding-block:28px}footer p{max-width:46em}footer a{display:inline-block;padding:8px 0;margin-right:18px}
+
+.metvarken{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:24px clamp(24px,5vw,72px);align-items:center}
+/* De telefoon die voordoet hoe het moet; data-s is de stap */
+.doe{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px);gap:32px clamp(28px,6vw,90px);align-items:center;margin-top:32px}
+.stap li{position:relative;padding:14px;margin-inline:-14px;border-radius:24px;cursor:pointer;transition:background .4s}
+.stap li.aan{background:var(--wei);color:var(--weiink)}.stap li.aan::before{animation:tik .6s cubic-bezier(.3,1.9,.5,1)}
+@keyframes tik{40%{transform:scale(1.35) rotate(-10deg)}}
+.tel{position:relative;width:min(100%,280px);aspect-ratio:9/17;margin:auto;border:10px solid #0d1714;border-radius:46px;background:linear-gradient(#8fdcff,#c9f2da 70%,#8fe3b0);overflow:hidden;color:#0b2030;box-shadow:0 30px 50px -26px #000a}
+.tel>div{position:absolute;inset:0;padding:34px 20px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center;opacity:0;transform:translateY(30px) scale(.94);transition:opacity .4s,transform .6s cubic-bezier(.3,1.5,.5,1)}
+.tel[data-s="0"]>.s0,.tel[data-s="1"]>.s1,.tel[data-s="2"]>.s2,.tel[data-s="3"]>.s3{opacity:1;transform:none}
+.tel img{width:96px;height:96px;object-fit:contain}
+.tel i{font-style:normal;font-weight:700;padding:12px 20px;border-radius:99px;background:#03192a;color:#fff}
+.tel .kaart{display:flex;align-items:center;gap:12px;width:100%;padding:14px;border-radius:22px;background:#fff;font-weight:700;font-size:15px;text-align:left;line-height:1.3;overflow-wrap:anywhere}.tel .kaart img{width:44px;height:44px}
+.tel .bar{width:100%;height:12px;border-radius:9px;background:#fff9;overflow:hidden}.tel .bar::after{content:"";display:block;height:100%;border-radius:9px;background:#0b6b45;transform-origin:0 0}
+.tel[data-s="0"] .bar::after{animation:laad 2.4s .5s ease-in-out both}@keyframes laad{from{transform:scaleX(0)}}
+.tel .knop{width:76px;height:44px;border-radius:99px;background:#9fb1bd;padding:5px;transition:background .3s 1s}.tel .knop::after{content:"";display:block;width:34px;height:34px;border-radius:50%;background:#fff;transition:transform .4s 1s cubic-bezier(.3,1.7,.5,1)}
+.tel[data-s="2"] .knop{background:#0b6b45}.tel[data-s="2"] .knop::after{transform:translateX(32px)}
+.tel .s1{justify-content:flex-start}.tel[data-s="1"] .kaart{animation:valt .8s .2s cubic-bezier(.3,1.6,.5,1) both}@keyframes valt{from{transform:translateY(-150px)}}
+.tel[data-s="3"] img{animation:plop .8s .2s cubic-bezier(.3,1.9,.5,1) both}.tel[data-s="3"] img+img{animation-delay:.5s}@keyframes plop{from{transform:scale(0) rotate(-40deg)}}
+.tel .apps{display:flex;gap:22px}.tel .apps img{width:84px;height:84px}
+@media(max-width:760px){.metvarken,.doe{grid-template-columns:minmax(0,1fr)}.metvarken .varken{width:200px;margin:auto}.doe .tel{grid-row:1;width:230px}}
 @media(max-width:760px){.duo,.twee{grid-template-columns:minmax(0,1fr)}.duo>div,.duo>div:first-child,.duo>div:last-child{padding-inline:max(5vw,16px)}dl>div{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 <script src="taal.js"></script>
+<script src="varken.js"></script>
+<script src="leven.js"></script>
 </head>
 <body>
 <header class="menu"><div><a class="thuis" href="/" data-en="Apps by Plonqi">Apps van Plonqi</a><nav aria-label="Menu"><a href="/spaarvarken/">Knorrie</a><a href="/telefoon/">Graadje</a><a href="/installeren.html" aria-current="page" data-en="Install">Installeren</a><a href="/privacy.html">Privacy</a></nav></div></header>
 <main>
-<div class="in intro"><h1 data-en="Put Knorrie and Graadje on your phone">Zet Knorrie en Graadje op je telefoon</h1>
+<div class="in intro metvarken"><div><h1 data-en="Put Knorrie and Graadje on your phone">Zet Knorrie en Graadje op je telefoon</h1>
 <p data-en="You need a phone with Android 8 or newer. The apps are not in the Play Store. You download a file (an APK) and install it yourself.">Je hebt een telefoon met Android 8 of nieuwer nodig. De apps staan niet in de Play Store. Je downloadt een bestand (een APK) en installeert dat zelf.</p></div>
+<div id="hulp" class="reis-knorrie"></div></div>
 
 <div class="duo">
 <div class="wei"><div class="kop"><img src="knorrie-logo.png" alt=""><h2>Knorrie</h2></div>
@@ -68,15 +94,24 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px 40
 </div>
 
 <section id="stappen"><div class="in"><h2 data-en="How to install the app">Zo installeer je de app</h2>
-<div class="twee">
-<ol class="stap">
+<div class="doe">
+<ol class="stap" id="stap">
 <li><h3 data-en="Download the file">Download het bestand</h3><p data-en="Open this page on your phone and tap the app you want above.">Open deze pagina op je telefoon en tik hierboven op de app die je wilt.</p></li>
 <li><h3 data-en="Open the file">Open het bestand</h3><p data-en="Tap the notification that the download is done, or find the file in your downloads.">Tik op de melding dat het downloaden klaar is, of zoek het bestand bij je downloads.</p></li>
 <li><h3 data-en="Give your browser permission">Geef je browser toestemming</h3><p data-en="The first time, Android asks whether your browser may install apps. Turn that on and go back.">De eerste keer vraagt Android of je browser apps mag installeren. Zet dat aan en ga terug.</p></li>
 <li><h3 data-en="Tap Install">Tik op Installeren</h3><p data-en="The app then appears among your other apps. You can turn the browser permission off again.">Daarna staat de app tussen je andere apps. De toestemming voor je browser kun je weer uitzetten.</p></li>
 </ol>
+<div class="tel" data-s="0" id="tel" aria-hidden="true">
+<div class="s0"><img src="knorrie-logo.png" alt=""><i>Download</i><div class="bar"></div></div>
+<div class="s1"><div class="kaart"><img src="knorrie-logo.png" alt=""><span>Knorrie.apk<br><span data-en="Tap to open">Tik om te openen</span></span></div></div>
+<div class="s2"><b data-en="Allow your browser to install apps?">Mag je browser apps installeren?</b><div class="knop"></div></div>
+<div class="s3"><div class="apps"><img src="knorrie-logo.png" alt=""><img src="graadje-logo.webp" alt=""></div><b data-en="Done!">Klaar!</b></div>
+</div>
+</div>
+<div class="twee">
 <div><h3 data-en="Not working on a Samsung?">Lukt het niet op een Samsung?</h3><p class="lead"><span data-en="Then">Dan houdt</span> <b data-en="Auto Blocker">Automatische blokkering</b> <span data-en="is probably stopping the app. Turn it off for a moment under Settings, Security and privacy. Turn it back on after installing.">de app waarschijnlijk tegen. Zet die even uit bij Instellingen, Beveiliging en privacy. Zet hem na het installeren weer aan.</span></p>
-<h3 style="margin-top:32px" data-en="Already saving in your browser?">Spaar je al in je browser?</h3><p class="lead"><span data-en="Your savings do not move to the app by themselves. In the browser, go to Settings and tap">Je spaargeld gaat niet vanzelf mee naar de app. Tik in de browser bij Instellingen op</span> <b data-en="Sync">Synchroniseer</b> <span data-en="and enter the five-letter code in the app. Without internet, use">en vul de code van vijf letters in de app in. Zonder internet kan het met</span> <b data-en="Copy sync code">Kopieer sync-code</b> <span data-en="and">en</span> <b data-en="Paste sync code">Plak sync-code</b>.</p></div>
+</div>
+<div><h3 data-en="Already saving in your browser?">Spaar je al in je browser?</h3><p class="lead"><span data-en="Your savings do not move to the app by themselves. In the browser, go to Settings and tap">Je spaargeld gaat niet vanzelf mee naar de app. Tik in de browser bij Instellingen op</span> <b data-en="Sync">Synchroniseer</b> <span data-en="and enter your code in the app. Without internet, use">en vul je code in de app in. Zonder internet kan het met</span> <b data-en="Copy sync code">Kopieer sync-code</b> <span data-en="and">en</span> <b data-en="Paste sync code">Plak sync-code</b>.</p></div>
 </div></div></section>
 
 <section id="bijwerken" class="wei"><div class="in"><h2 data-en="Installing a new version">Een nieuwe versie installeren</h2>
@@ -94,5 +129,12 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px 40
 <p class="lead"><span data-en="You can read what the apps store under">Wat de apps bewaren, lees je bij</span> <a href="privacy.html">Privacy</a>.</p></div></section>
 </main>
 <footer><div class="in"><p data-en="Brand names belong to their owners. Graadje is not affiliated with these manufacturers.">Merknamen zijn van hun eigenaren. Graadje is niet verbonden aan deze fabrikanten.</p><div><a href="https://github.com/Plonqi/Knorrie" data-en="Knorrie on GitHub">Knorrie op GitHub</a><a href="https://github.com/Plonqi/graadje" data-en="Graadje on GitHub">Graadje op GitHub</a></div></div></footer>
+<script>
+{const stil=matchMedia('(prefers-reduced-motion: reduce)').matches,h=Varken(document.getElementById('hulp'),{stand:'ok'}),tel=document.getElementById('tel'),li=[...document.getElementById('stap').children];
+let nu=0,klok=0,zelf=true;
+const naar=i=>{nu=i;tel.dataset.s=i;li.forEach((l,j)=>l.classList.toggle('aan',j===i));if(i===3&&!stil)setTimeout(()=>strooi(tel,.45,20),500)};
+li.forEach((l,i)=>l.addEventListener('click',()=>{zelf=false;clearInterval(klok);naar(i)}));naar(0);
+if(!stil){h.zwaai();new IntersectionObserver(([e])=>{clearInterval(klok);if(e.isIntersecting&&zelf)klok=setInterval(()=>naar((nu+1)%4),3400)},{threshold:.4}).observe(tel)}}
+</script>
 </body>
 </html>

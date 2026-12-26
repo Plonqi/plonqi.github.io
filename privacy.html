@@ -8,6 +8,8 @@
 <meta name="theme-color" content="#2ba3e3">
 <link rel="icon" href="knorrie-logo.png">
 <link rel="stylesheet" href="/menu.css">
+<link rel="stylesheet" href="/varken.css">
+<link rel="stylesheet" href="/leven.css">
 <style>
 @font-face{font-family:Jakarta;src:url(letter.woff2);font-weight:200 800;font-display:swap}
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0c1a24);--ink:light-dark(#0b2030,#eef6fb);--soft:light-dark(#3f5666,#b4c6d3);--line:light-dark(#d5e0e8,#294050);
@@ -47,16 +49,28 @@ dt{font-weight:700}dd{max-width:40em}
 .stap h3{padding-top:8px}.stap p{grid-column:2;margin-top:4px}
 footer{border-top:1px solid var(--line);color:var(--soft);font-size:15px}
 footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px 40px;padding-block:28px}footer p{max-width:46em}footer a{display:inline-block;padding:8px 0;margin-right:18px}
+
+.metvarken{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:24px clamp(24px,5vw,72px);align-items:center}
+/* Knorrie met het slot dat dichtklapt */
+#kluis{position:relative;width:100%;padding:0;border:0;background:none;cursor:pointer;color:inherit}
+#slot{position:absolute;right:-2%;bottom:-4%;width:42%;filter:drop-shadow(0 8px 10px #0005)}
+#slot .beugel{transform-origin:46px 50px;transition:transform .5s cubic-bezier(.3,1.9,.5,1)}
+#kluis.open #slot .beugel{transform:translateY(-12px) rotate(-26deg)}
+#kluis:not(.open) #slot{animation:klik .55s .2s cubic-bezier(.3,1.8,.5,1)}@keyframes klik{35%{transform:scale(1.18) rotate(7deg)}}
+@media(max-width:760px){.metvarken{grid-template-columns:minmax(0,1fr)}#kluis{width:210px;margin:auto}}
 @media(max-width:760px){.duo,.twee{grid-template-columns:minmax(0,1fr)}.duo>div,.duo>div:first-child,.duo>div:last-child{padding-inline:max(5vw,16px)}dl>div{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 <script src="taal.js"></script>
+<script src="varken.js"></script>
+<script src="leven.js"></script>
 </head>
 <body>
 <header class="menu"><div><a class="thuis" href="/" data-en="Apps by Plonqi">Apps van Plonqi</a><nav aria-label="Menu"><a href="/spaarvarken/">Knorrie</a><a href="/telefoon/">Graadje</a><a href="/installeren.html" data-en="Install">Installeren</a><a href="/privacy.html" aria-current="page">Privacy</a></nav></div></header>
 <main>
-<div class="in intro"><h1 data-en="Your data stays on your own device">Je gegevens staan op je eigen toestel</h1>
+<div class="in intro metvarken"><div><h1 data-en="Your data stays on your own device">Je gegevens staan op je eigen toestel</h1>
 <p data-en="Knorrie and Graadje need no account and contain no ads. Below you can read, for each app, what is stored and when something goes over the internet.">Voor Knorrie en Graadje heb je geen account nodig en er zit geen reclame in. Hieronder staat per app wat er wordt bewaard en wanneer er iets over internet gaat.</p></div>
+<button id="kluis" aria-label="Doe het slot open of dicht" data-en-aria-label="Open or close the lock"><span id="dier" class="reis-knorrie" style="display:block"></span><svg id="slot" viewBox="0 0 100 120" aria-hidden="true"><path class="beugel" d="M26 56V36a24 24 0 0 1 48 0v20" fill="none" stroke="#8fa3b3" stroke-width="11" stroke-linecap="round"/><rect x="10" y="50" width="80" height="62" rx="18" fill="#fcd34d"/><rect x="10" y="50" width="80" height="62" rx="18" fill="none" stroke="#b45309" stroke-opacity=".35" stroke-width="4"/><circle cx="50" cy="77" r="8" fill="#6b3a04"/><path d="M50 80v15" stroke="#6b3a04" stroke-width="7" stroke-linecap="round"/></svg></button></div>
 
 <div class="duo">
 <div class="wei"><div class="kop"><img src="knorrie-logo.png" alt=""><h2>Knorrie</h2></div>
@@ -134,5 +148,11 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px 40
 </dl></div></section>
 </main>
 <footer><div class="in"><p data-en="Brand names belong to their owners. Graadje is not affiliated with these manufacturers.">Merknamen zijn van hun eigenaren. Graadje is niet verbonden aan deze fabrikanten.</p><div><a href="https://github.com/Plonqi/Knorrie" data-en="Knorrie on GitHub">Knorrie op GitHub</a><a href="https://github.com/Plonqi/graadje" data-en="Graadje on GitHub">Graadje op GitHub</a></div></div></footer>
+<script>
+{const stil=matchMedia('(prefers-reduced-motion: reduce)').matches,k=document.getElementById('kluis'),v=Varken(document.getElementById('dier'),{stand:'rich'});
+const zet=open=>{k.classList.toggle('open',open);open?v.schrik():v.spring()};
+k.addEventListener('click',()=>zet(!k.classList.contains('open')));
+if(!stil){k.classList.add('open');setTimeout(()=>zet(false),1300)}}
+</script>
 </body>
 </html>
