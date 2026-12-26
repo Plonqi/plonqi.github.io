@@ -8,7 +8,7 @@ Er staan met opzet maar drie toestellen op de pagina: het is een voorproefje, vo
 
     node bron/bouw.mjs ../../graadje
 
-Welke toestellen erin zitten, staat in `bron/bouw.mjs`. Hou `TOESTELLEN` in `index.html` daaraan gelijk, zet in `modellen/` een plaatje per toestel en pas het aantal "+68" aan (hier en op de startpagina). Het versienummer bij de downloadknop leest de pagina zelf uit `uitgave/versie.json`.
+Welke toestellen erin zitten, staat in `bron/bouw.mjs`. Hou `TOESTELLEN` in `index.html` daaraan gelijk, en zet in `modellen/` een plaatje per toestel. Op de site staat met opzet geen exact aantal toestellen maar "50+" (hier en op de startpagina). Het versienummer bij de downloadknop leest de pagina zelf uit `uitgave/versie.json`.
 
 ## Het glas
 

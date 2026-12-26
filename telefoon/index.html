@@ -3,11 +3,10 @@
 <head>
 <meta charset="utf-8">
 <title>Graadje</title>
-<meta name="claude:search" content="Pagina over de Android-app Graadje. Je kiest een van 71 telefoons, draait hem rond in 3D, haalt de achterkant eraf en bekijkt het binnenwerk met de namen van de onderdelen. Blauwe reparatiemat met gereedschap, in het Nederlands en Engels. Ook wel: landingspagina, telefoon van binnen, teardown, 3D-model.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Haal je telefoon uit elkaar zonder schroevendraaier. Graadje toont 71 telefoons in 3D, van buiten en van binnen." data-en-content="Take your phone apart without a screwdriver. Graadje shows 71 phones in 3D, inside and out.">
+<meta name="description" content="Haal je telefoon uit elkaar zonder schroevendraaier. Graadje toont 50+ telefoons in 3D, van buiten en van binnen." data-en-content="Take your phone apart without a screwdriver. Graadje shows 50+ phones in 3D, inside and out.">
 <meta property="og:title" content="Graadje">
-<meta property="og:description" content="Haal je telefoon uit elkaar zonder schroevendraaier. 71 telefoons in 3D, van buiten en van binnen." data-en-content="Take your phone apart without a screwdriver. 71 phones in 3D, inside and out.">
+<meta property="og:description" content="Haal je telefoon uit elkaar zonder schroevendraaier. 50+ telefoons in 3D, van buiten en van binnen." data-en-content="Take your phone apart without a screwdriver. 50+ phones in 3D, inside and out.">
 <meta property="og:image" content="https://plonqi.github.io/telefoon/open.webp">
 <meta name="theme-color" content="#ffd55c" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#6b4a06" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="graadje-logo.webp">
@@ -136,7 +135,7 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px 40
 
 <section id="app"><div class="in gr">
   <div class="app"><img src="app-binnenin.webp" width="720" height="1560" loading="lazy" alt="De app met een opengemaakte Fairphone op eikenhout" data-en-alt="The app with an opened Fairphone on oak"><img src="app-buiten.webp" width="720" height="1560" loading="lazy" alt="De app met een Galaxy Z Fold8 op marmer" data-en-alt="The app with a Galaxy Z Fold8 on marble"></div>
-  <div class="meerin"><b id="meer68">+68</b><h2 data-en="more in the app">andere in de app</h2>
+  <div class="meerin"><b id="meer">50+</b><h2 data-en="phones in the app">telefoons in de app</h2>
     <p class="lead" data-en="Graadje finds your own phone by itself.">Graadje pakt vanzelf je eigen telefoon erbij.</p>
     <div class="lint" aria-label="Samsung, Google, Apple, OnePlus, Oppo, Xiaomi, Nothing, Fairphone"><div aria-hidden="true"></div></div>
     <a class="btn geen-ios" href="https://raw.githubusercontent.com/Plonqi/graadje/main/uitgave/Graadje.apk" data-en="Download Graadje">Download Graadje</a>
@@ -219,9 +218,9 @@ let tel=0;setInterval(()=>{
   if(tel%7===0)kijk(!nu.binnen);
   stage.to.yaw=-.34+(tel%2?.34:-.3);stage.to.pitch=.1+(tel%3-1)*.07;stage.kick();
 },1500);
-// Merknamen lopen voorbij, +68 telt op
+// Merknamen lopen voorbij, 50+ telt op
 document.querySelector('.lint>div').textContent='Samsung  •  Google  •  Apple  •  OnePlus  •  Oppo  •  Xiaomi  •  Nothing  •  Fairphone  •  '.repeat(2);
-if(!calm)new IntersectionObserver(([e],o)=>{if(!e.isIntersecting)return;o.disconnect();const t0=performance.now(),f=t=>{const u=Math.min(1,Math.max(0,(t-t0)/1400));$('meer68').textContent='+'+Math.round(68*(1-(1-u)**3));if(u<1)requestAnimationFrame(f)};requestAnimationFrame(f)},{threshold:.5}).observe($('meer68'));
+if(!calm)new IntersectionObserver(([e],o)=>{if(!e.isIntersecting)return;o.disconnect();const t0=performance.now(),f=t=>{const u=Math.min(1,Math.max(0,(t-t0)/1400));$('meer').textContent=Math.round(50*(1-(1-u)**3))+'+';if(u<1)requestAnimationFrame(f)};requestAnimationFrame(f)},{threshold:.5}).observe($('meer'));
 
 // Dezelfde soorten glas als in de app: het paneel, de knoppen en de schuivende druppel
 const vloei=()=>{

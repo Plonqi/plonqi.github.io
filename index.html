@@ -191,7 +191,7 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px 40
   <div class="in drietal">
     <figure class="w"><div class="rl vouw"><img src="reeks/z-fold8/21.webp" alt="Een Galaxy Z Fold8 klapt open en je ziet beide helften van het binnenwerk" data-en-alt="A Galaxy Z Fold8 unfolds and shows both halves of its inside" loading="lazy"><canvas data-reeks="reeks/z-fold8" data-aantal="22" width="640" height="581" aria-hidden="true"></canvas></div><figcaption>Galaxy Z Fold8</figcaption></figure>
     <figure><div class="rl"><img src="reeks/pixel-10-pro/21.webp" alt="Een Pixel 10 Pro gaat open" data-en-alt="A Pixel 10 Pro opens up" loading="lazy"><canvas data-reeks="reeks/pixel-10-pro" data-aantal="22" width="340" height="675" aria-hidden="true"></canvas></div><figcaption>Pixel 10 Pro</figcaption></figure>
-    <div class="meerin"><b id="meer68">+68</b><p data-en="more phones are waiting in the app. Is yours one of them?">andere telefoons liggen klaar in de app. Zit die van jou erbij?</p></div>
+    <div class="meerin"><b id="meer">50+</b><p data-en="phones are waiting in the app. Is yours one of them?">telefoons liggen klaar in de app. Zit die van jou erbij?</p></div>
   </div>
 </section>
 
@@ -237,8 +237,8 @@ $('munten').addEventListener('click',e=>{
 });
 schrijf(b);$('hoe').textContent=stand(b)[1];
 
-// +68 telt op zodra je hem ziet
-if(!stil)new IntersectionObserver(([e],o)=>{if(!e.isIntersecting)return;o.disconnect();const t0=performance.now(),tel=t=>{const u=Math.min(1,Math.max(0,(t-t0)/1400));$('meer68').textContent='+'+Math.round(68*(1-(1-u)**3));if(u<1)requestAnimationFrame(tel)};requestAnimationFrame(tel)},{threshold:.5}).observe($('meer68'));
+// 50+ telt op zodra je hem ziet
+if(!stil)new IntersectionObserver(([e],o)=>{if(!e.isIntersecting)return;o.disconnect();const t0=performance.now(),tel=t=>{const u=Math.min(1,Math.max(0,(t-t0)/1400));$('meer').textContent=Math.round(50*(1-(1-u)**3))+'+';if(u<1)requestAnimationFrame(tel)};requestAnimationFrame(tel)},{threshold:.5}).observe($('meer'));
 }
 </script>
 </body>
