@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<title>Apps van Plonqi</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Graadje laat zien hoe je telefoon er vanbinnen uitziet. Knorrie is je digitale spaarvarken.">
+<meta property="og:title" content="Apps van Plonqi">
+<meta property="og:description" content="Graadje laat zien hoe je telefoon er vanbinnen uitziet. Knorrie is je digitale spaarvarken.">
+<meta property="og:image" content="https://plonqi.github.io/varken-rijk.webp">
+<link rel="icon" href="knorrie-logo.png">
+<style>
+@font-face{font-family:Jakarta;src:url(letter.woff2);font-weight:200 800;font-display:swap}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c1a24);--ink:light-dark(#0b2030,#eef6fb);--soft:light-dark(#3f5666,#b4c6d3);--line:light-dark(#d5e0e8,#294050);
+--mat:light-dark(#2ba3e3,#0d4a72);--matink:light-dark(#03192a,#f0f8fd);--dim:light-dark(#0000,#052238b8);--wei:light-dark(#c9f2da,#1b2560);--weiink:light-dark(#0b3324,#eef0ff);
+--btn:light-dark(#03192a,#fff);--btnink:light-dark(#fff,#03192a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.55 Jakarta,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ol,ul{margin:0}img{display:block;max-width:100%}
+h2{font-size:clamp(34px,5vw,52px);line-height:1.05;letter-spacing:-.03em;font-weight:800;text-wrap:balance}
+h3{font-size:20px;line-height:1.25;font-weight:700}
+a{color:inherit}:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.in{max-width:1240px;margin:auto;padding-inline:max(5vw,16px)}
+header .in{display:flex;align-items:center;justify-content:space-between;gap:8px 20px;min-height:64px;flex-wrap:wrap}
+h1{font-size:20px;font-weight:800;letter-spacing:-.02em}
+nav{display:flex;gap:4px;margin-inline:-10px}nav a{padding:10px;text-decoration:none;font-weight:600;font-size:16px}nav a:hover{text-decoration:underline}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:10px 22px;border:0;border-radius:99px;background:var(--btn);color:var(--btnink);font:700 16px/1.2 Jakarta,system-ui,sans-serif;text-decoration:none;cursor:pointer}
+.btn:hover{opacity:.86}.btn.b{background:light-dark(#ffffffb8,#ffffff24);color:inherit}
+.rij{display:flex;flex-wrap:wrap;gap:10px}
+
+.duo{display:grid;grid-template-columns:1fr 1fr;height:clamp(560px,calc(100svh - 64px),860px)}
+.duo>div{position:relative;overflow:hidden;padding:clamp(24px,4vw,56px) max(4vw,16px)}
+.duo p{max-width:23em;margin:12px 0 20px}
+.duo .t{position:relative;z-index:2}
+.mat{background:linear-gradient(var(--dim),var(--dim)),var(--mat) url(mat.webp) center/cover;color:var(--matink)}
+.tel{position:absolute;left:50%;top:clamp(290px,43%,360px);width:clamp(230px,24vw,350px);max-width:none;transform:translateX(-50%) rotate(9deg);transform-origin:50% 0;filter:drop-shadow(-22px 26px 18px #02304f80)}
+.wei{background:var(--wei);color:var(--weiink)}
+.scene{position:absolute;inset:0;width:100%;height:100%}
+.s-d{display:none}
+.duo .wei::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(light-dark(#0000,#1b2560) 26%,#1b256000 60%)}.duo .vark{z-index:2}
+:root[data-theme=dark] .s-d{display:block}:root[data-theme=dark] .s-l{display:none}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .s-d{display:block}:root:not([data-theme=light]) .s-l{display:none}}
+.duo .vark{position:absolute;left:50%;bottom:5%;width:min(74%,430px);transform:translateX(-50%)}
+
+section{padding-block:clamp(56px,8vw,110px)}
+.gr{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(32px,6vw,90px);align-items:center}
+.lead{margin:18px 0 28px;max-width:34em}
+.schuif{position:relative;width:min(100%,370px);margin:auto}
+.schuif img{width:100%;filter:drop-shadow(0 18px 16px #02304f66)}
+.schuif .bui{position:absolute;inset:0;clip-path:inset(-40px -40px -60px var(--x,50%))}
+.schuif i{position:absolute;top:-10px;bottom:-10px;left:var(--x,50%);width:4px;margin-left:-2px;border-radius:9px;background:#fff;box-shadow:0 0 0 1px #02304f55;pointer-events:none}
+.schuif i::after{content:"";position:absolute;top:50%;left:50%;width:44px;height:44px;margin:-22px;border-radius:50%;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2303192a' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 7-5 5 5 5M15 7l5 5-5 5'/%3E%3C/svg%3E") center/26px no-repeat;box-shadow:0 3px 10px #02304f66}
+.schuif input{position:absolute;inset:0 -14px;width:calc(100% + 28px);height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
+.schuif:has(:focus-visible) i::after{outline:3px solid #03192a;outline-offset:2px}
+.feit{display:grid;gap:18px;padding:0;list-style:none}
+.feit p{margin-top:3px}
+.rek{margin-top:clamp(56px,7vw,90px)}
+.scroll{display:flex;gap:clamp(18px,2.6vw,36px);align-items:flex-end;overflow-x:auto;scroll-snap-type:x proximity;padding:22px max(5vw,16px) 26px;scroll-padding-inline:max(5vw,16px);max-width:1240px;margin:auto}
+figure{margin:0;flex:1 0 126px;scroll-snap-align:start}figure.w{flex:2.05 0 258px}
+figure img{width:100%;filter:drop-shadow(0 10px 9px #02304f66)}
+figcaption{margin-top:14px;font-weight:600;font-size:15px}
+
+#knorrie{position:relative;background:var(--wei);color:var(--weiink)}
+.pot{position:relative;border-radius:32px;overflow:hidden;aspect-ratio:1/1.02;isolation:isolate;box-shadow:0 24px 50px -26px #0b332480}
+.pot img{position:absolute;left:50%;bottom:19%;width:64%;transform:translateX(-50%)}
+.pot img.hop{animation:hop .45s}
+@keyframes hop{35%{transform:translateX(-50%) translateY(-5%) scale(1.04)}}
+.saldo{position:absolute;inset:auto 0 0;text-align:center;padding:0 12px 3%;font-weight:800;font-size:clamp(34px,5vw,48px);line-height:1.1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.saldo small{display:block;font-size:15px;font-weight:600;letter-spacing:0;line-height:1.4}
+.knop{justify-content:center;margin-top:16px}
+.knop .btn{padding-inline:18px}
+
+.stap{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,4vw,48px);padding:0;list-style:none;margin-top:32px}
+.stap li{border-top:3px solid var(--ink);padding-top:16px}.stap p,.sam{color:var(--soft)}.stap p{margin-top:6px}
+.sam{margin:32px 0 28px;max-width:42em}
+footer{border-top:1px solid var(--line);color:var(--soft);font-size:15px}
+footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px 40px;padding-block:28px}footer p{max-width:46em}footer a{display:inline-block;padding:8px 0;margin-right:18px}
+@media(max-width:760px){.gr{grid-template-columns:minmax(0,1fr)}.stap{grid-template-columns:1fr}}
+@media(max-width:600px){
+.duo{grid-template-columns:minmax(0,1fr);grid-template-rows:1fr 1fr;height:auto}.duo>div{min-height:max(320px,calc(50svh - 40px));padding-block:26px;display:flex;align-items:center}
+.duo .wei::before{background:linear-gradient(90deg,light-dark(#0000,#1b2560) 40%,#1b256000 75%)}.duo .t{width:52%}.duo h2{font-size:36px}.duo p{font-size:16px;line-height:1.45;margin:8px 0 16px}
+.tel{left:83%;top:26px;width:180px}.duo .vark{left:auto;right:-14px;bottom:8%;width:47%;transform:none}
+header .in{padding-block:8px 2px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.pot img.hop{animation:none}}
+</style>
+</head>
+<body>
+<svg class="scene-defs" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">
+    <defs>
+      <linearGradient id="scL1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fd3ff"></stop><stop offset=".45" stop-color="#bfecff"></stop><stop offset="1" stop-color="#f4fff6"></stop></linearGradient>
+      <linearGradient id="scL2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6fdc9f"></stop><stop offset="1" stop-color="#c9f7d6"></stop></linearGradient>
+      <radialGradient id="scL3"><stop offset="0" stop-color="#fffbe0"></stop><stop offset=".3" stop-color="#fff3b8" stop-opacity=".85"></stop><stop offset="1" stop-color="#fff3b8" stop-opacity="0"></stop></radialGradient>
+      <linearGradient id="scD1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a0f33"></stop><stop offset=".45" stop-color="#1f2168"></stop><stop offset=".8" stop-color="#4a3a9c"></stop><stop offset="1" stop-color="#7f5cc4"></stop></linearGradient>
+      <radialGradient id="scD2" cx=".38" cy=".32" r=".8"><stop offset="0" stop-color="#fffef2"></stop><stop offset=".6" stop-color="#f7ebc6"></stop><stop offset="1" stop-color="#d8c9a8"></stop></radialGradient>
+      <radialGradient id="scD3"><stop offset=".45" stop-color="#fdf3cf" stop-opacity=".5"></stop><stop offset="1" stop-color="#b9a8ff" stop-opacity="0"></stop></radialGradient>
+      <linearGradient id="scD4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5eead4" stop-opacity="0"></stop><stop offset=".5" stop-color="#5eead4" stop-opacity=".42"></stop><stop offset="1" stop-color="#818cf8" stop-opacity="0"></stop></linearGradient>
+      <linearGradient id="scD5" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3f96"></stop><stop offset="1" stop-color="#1c2352"></stop></linearGradient>
+      <linearGradient id="scO1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b6fbef"></stop><stop offset=".28" stop-color="#5fdde3"></stop><stop offset=".65" stop-color="#22a7d8"></stop><stop offset="1" stop-color="#1a7fc4"></stop></linearGradient>
+      <linearGradient id="scO2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".5"></stop><stop offset="1" stop-color="#fff" stop-opacity="0"></stop></linearGradient>
+      <linearGradient id="scO3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffedbf"></stop><stop offset="1" stop-color="#f7d79c"></stop></linearGradient>
+      <linearGradient id="scS1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a3fb5"></stop><stop offset=".3" stop-color="#b04ab8"></stop><stop offset=".55" stop-color="#f0628f"></stop><stop offset=".78" stop-color="#ff935f"></stop><stop offset="1" stop-color="#ffd27a"></stop></linearGradient>
+      <linearGradient id="scS2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff8d6"></stop><stop offset=".5" stop-color="#ffdd6e"></stop><stop offset="1" stop-color="#ff9d4d"></stop></linearGradient>
+      <radialGradient id="scS3"><stop offset=".4" stop-color="#ffe9a0" stop-opacity=".7"></stop><stop offset="1" stop-color="#ff8a5c" stop-opacity="0"></stop></radialGradient>
+      <linearGradient id="scS4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb26b"></stop><stop offset=".5" stop-color="#e0608f"></stop><stop offset="1" stop-color="#8a45ad"></stop></linearGradient>
+      <linearGradient id="scS5" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3a273"></stop><stop offset="1" stop-color="#ffdcae"></stop></linearGradient>
+      <linearGradient id="scG1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d0326"></stop><stop offset=".4" stop-color="#2c0b63"></stop><stop offset=".74" stop-color="#7422a6"></stop><stop offset="1" stop-color="#e0569f"></stop></linearGradient>
+      <radialGradient id="scG2"><stop offset="0" stop-color="#fffbe8"></stop><stop offset=".14" stop-color="#ffe3b0" stop-opacity=".95"></stop><stop offset=".42" stop-color="#ff7ad0" stop-opacity=".5"></stop><stop offset="1" stop-color="#7a3cff" stop-opacity="0"></stop></radialGradient>
+      <radialGradient id="scG3"><stop offset="0" stop-color="#35d6ff" stop-opacity=".5"></stop><stop offset="1" stop-color="#35d6ff" stop-opacity="0"></stop></radialGradient>
+      <radialGradient id="scG4"><stop offset="0" stop-color="#ff4fc0" stop-opacity=".5"></stop><stop offset="1" stop-color="#ff4fc0" stop-opacity="0"></stop></radialGradient>
+      <linearGradient id="scG5" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7d3cc4"></stop><stop offset="1" stop-color="#3a1580"></stop></linearGradient>
+      <linearGradient id="scG6" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe0a0"></stop><stop offset=".5" stop-color="#ff7f96"></stop><stop offset="1" stop-color="#8a3ddb"></stop></linearGradient>
+      <radialGradient id="scGaA"><stop offset="0" stop-color="#ffd9a8" stop-opacity="0.6"></stop><stop offset="1" stop-color="#ffd9a8" stop-opacity="0"></stop></radialGradient>
+      <radialGradient id="scGaB"><stop offset="0" stop-color="#ff74d2" stop-opacity="0.55"></stop><stop offset="1" stop-color="#ff74d2" stop-opacity="0"></stop></radialGradient>
+      <radialGradient id="scGaC"><stop offset="0" stop-color="#6f9bff" stop-opacity="0.5"></stop><stop offset="1" stop-color="#6f9bff" stop-opacity="0"></stop></radialGradient>
+      <g id="scCloud"><path d="M18 40a16 16 0 0 1-1-32 24 24 0 0 1 44-5 18 18 0 0 1 27 10 14 14 0 0 1 2 27z" fill="#fff"></path><path d="M18 40a16 16 0 0 1-14-9c18 6 60 5 97-1a14 14 0 0 1-11 10z" fill="#cfeeff"></path></g>
+      <g id="scPine"><path d="M0 0L13 24H7L17 42H9L21 62H-21L-9 42H-17L-7 24H-13Z"></path></g>
+      <g id="scFlower"><g fill="#fff"><circle cy="-4.200" r="3"></circle><circle cx="4" cy="-1.300" r="3"></circle><circle cx="2.500" cy="3.400" r="3"></circle><circle cx="-2.500" cy="3.400" r="3"></circle><circle cx="-4" cy="-1.300" r="3"></circle></g><circle r="2.600" fill="#ffc83d"></circle></g>
+
+      <!-- Fris Licht: ochtendweide met regenboog -->
+      <symbol id="scene-light" viewBox="0 10 400 300" preserveAspectRatio="xMidYMax slice">
+        <rect y="-200" width="400" height="500" fill="#7fd3ff"></rect><rect width="400" height="300" fill="url(#scL1)"></rect>
+        <circle cx="52" cy="58" r="78" fill="url(#scL3)"></circle><circle cx="52" cy="58" r="22" fill="#fff6c9"></circle>
+        <g fill="none" stroke-width="8.500" opacity=".72"><path d="M34 236a166 166 0 0 1 332 0" stroke="#ff9fb4"></path><path d="M42 236a158 158 0 0 1 316 0" stroke="#ffc48c"></path><path d="M50 236a150 150 0 0 1 300 0" stroke="#ffeb94"></path><path d="M58 236a142 142 0 0 1 284 0" stroke="#a9efb4"></path><path d="M66 236a134 134 0 0 1 268 0" stroke="#95d9ff"></path><path d="M74 236a126 126 0 0 1 252 0" stroke="#c6b5ff"></path></g>
+        <use href="#scCloud" transform="translate(-22 168) scale(1.150)"></use><use href="#scCloud" transform="translate(308 172) scale(1.100)"></use>
+        <path d="M0 214C50 186 104 190 160 214S290 176 400 208V330H0Z" fill="#b4f0cc"></path>
+        <path d="M0 236C70 206 130 226 200 232S330 200 400 226V330H0Z" fill="#8fe6b4"></path>
+        <g><path d="M356 226v-16" stroke="#8a6a4a" stroke-width="4"></path><circle cx="356" cy="198" r="15" fill="#4fcb8c"></circle><circle cx="351" cy="193" r="7" fill="#7be0a8"></circle><path d="M380 230v-12" stroke="#8a6a4a" stroke-width="3.500"></path><circle cx="380" cy="208" r="11" fill="#5fd49a"></circle></g>
+        <path d="M0 252C80 234 130 246 200 246S320 234 400 248V330H0Z" fill="url(#scL2)"></path>
+        <use href="#scFlower" x="34" y="262"></use><use href="#scFlower" transform="translate(66 274) scale(.8)"></use><use href="#scFlower" transform="translate(88 259) scale(.65)"></use><use href="#scFlower" x="352" y="264"></use><use href="#scFlower" transform="translate(318 259) scale(.7)"></use><use href="#scFlower" transform="translate(380 275) scale(.85)"></use>
+        <g fill="#ff8fb1"><circle cx="18" cy="272" r="3"></circle><circle cx="112" cy="268" r="2.500"></circle><circle cx="296" cy="270" r="2.800"></circle><circle cx="336" cy="275" r="2.400"></circle></g>
+      </symbol>
+
+      <!-- Zacht Donker: maannacht in de bergen -->
+      <symbol id="scene-dark" viewBox="0 10 400 300" preserveAspectRatio="xMidYMax slice">
+        <rect y="-200" width="400" height="500" fill="#0a0f33"></rect><rect width="400" height="300" fill="url(#scD1)"></rect>
+        <path d="M-10 60C40 10 80 70 130 34S230 10 270 40 370 20 410 50V170H-10Z" fill="url(#scD4)"></path>
+        <g fill="#fff"><circle cx="24" cy="26" r="1.200"></circle><circle cx="62" cy="62" r="1.500"></circle><circle cx="96" cy="20" r="1"></circle><circle cx="38" cy="108" r="1.300"></circle><circle cx="82" cy="122" r="1"></circle><circle cx="140" cy="28" r="1.300"></circle><circle cx="262" cy="24" r="1.100"></circle><circle cx="312" cy="44" r="1.500"></circle><circle cx="352" cy="22" r="1.200"></circle><circle cx="380" cy="78" r="1.300"></circle><circle cx="330" cy="104" r="1"></circle><circle cx="366" cy="128" r="1.200"></circle><circle cx="18" cy="150" r="1"></circle><circle cx="300" cy="78" r=".9"></circle></g>
+        <circle cx="200" cy="138" r="160" fill="url(#scD3)"></circle><circle cx="200" cy="138" r="98" fill="url(#scD2)"></circle>
+        <g fill="#cbbb98" opacity=".42"><circle cx="138" cy="92" r="13"></circle><circle cx="262" cy="86" r="9"></circle><circle cx="276" cy="126" r="14"></circle><circle cx="118" cy="136" r="8"></circle><circle cx="196" cy="54" r="8"></circle></g>
+        <path d="M0 214L46 158 78 194 112 164 146 204 172 190 200 212 230 192 256 206 292 160 326 196 356 156 400 206V330H0Z" fill="#37328a"></path>
+        <path d="M46 158L60 174 50 171 44 178 36 170ZM356 156L370 172 360 170 352 176 345 170ZM112 164L124 178 114 175 106 180 102 173ZM292 160L303 173 294 171 287 177 281 172Z" fill="#c9c6ff" opacity=".8"></path>
+        <path d="M0 236C70 212 130 230 200 230S330 210 400 232V330H0Z" fill="#272a72"></path>
+        <g fill="#161a4d"><use href="#scPine" transform="translate(22 186)"></use><use href="#scPine" transform="translate(54 200) scale(.8)"></use><use href="#scPine" transform="translate(382 184)"></use><use href="#scPine" transform="translate(84 212) scale(.55)"></use></g>
+        <g><path d="M322 226h36v22h-36z" fill="#1b1e55"></path><path d="M316 228l24-18 24 18z" fill="#12153f"></path><path d="M334 233h12v11h-12z" fill="#ffd36b"></path><circle cx="340" cy="238" r="16" fill="#ffd36b" opacity=".18"></circle></g>
+        <path d="M0 254C80 238 130 248 200 248S320 238 400 250V330H0Z" fill="url(#scD5)"></path><path d="M0 254C80 238 130 248 200 248S320 238 400 250" fill="none" stroke="#a5b0ff" stroke-opacity=".55" stroke-width="1.500"></path>
+      </symbol>
+
+      <!-- Oceaan Mint: op de zeebodem -->
+      
+
+      <!-- Zonsondergang: strand met grote zon -->
+      
+    </defs>
+
+      <!-- Galaxy: op een maantje voor een draaiend sterrenstelsel -->
+      
+  </svg>
+<header><div class="in"><h1>Apps van Plonqi</h1><nav aria-label="Menu"><a href="#graadje">Graadje</a><a href="#knorrie">Knorrie</a><a href="#installeren">Installeren</a></nav></div></header>
+<main>
+<div class="duo">
+  <div class="mat"><img class="tel" src="telefoon.webp" alt="Een opengemaakte telefoon met camera's, printplaat en batterij in beeld">
+    <div class="t"><h2>Graadje</h2><p>Maak je telefoon open zonder schroevendraaier.</p><a class="btn" href="#graadje">Kijk erin</a></div></div>
+  <div class="wei"><svg class="scene s-l" aria-hidden="true"><use href="#scene-light"/></svg><svg class="scene s-d" aria-hidden="true"><use href="#scene-dark"/></svg>
+    <img class="vark" src="varken-rijk.webp" alt="Knorrie, een roze spaarvarken met een kroontje en een buik vol munten">
+    <div class="t"><h2>Knorrie</h2><p>Een spaarvarken dat blij wordt van je geld.</p><a class="btn" href="#knorrie">Maak kennis</a></div></div>
+</div>
+
+<section id="graadje" class="mat">
+  <div class="in gr">
+    <div class="schuif"><img src="binnen.webp" alt="Het binnenwerk van een Galaxy S26 Ultra"><img class="bui" src="buiten.webp" alt="De achterkant van een Galaxy S26 Ultra"><i></i>
+      <input id="schuif" type="range" min="0" max="100" value="50" aria-label="Schuif de achterkant van de telefoon weg"></div>
+    <div><h2>Zo ziet je telefoon er vanbinnen uit</h2>
+      <p class="lead">Graadje herkent je toestel en zet het in 3D op je scherm. Draai het rond, zoom in en haal de achterkant eraf.</p>
+      <ul class="feit">
+        <li><h3>71 modellen, stuk voor stuk nagetekend</h3><p>Van Samsung, Google, Apple, OnePlus, Oppo, Xiaomi, Nothing en Fairphone.</p></li>
+        <li><h3>In jouw kleur, op jouw werkblad</h3><p>Leg je telefoon op een reparatiemat, eikenhout, marmer, een snijmat, leisteen of leer.</p></li>
+        <li><h3>Vouwtelefoons klappen echt open</h3><p>Met het binnenscherm en beide helften van het binnenwerk.</p></li>
+      </ul>
+      <p class="lead">Handig erbij: je ziet ook hoe warm je batterij is.</p>
+      <div class="rij"><a class="btn" href="https://raw.githubusercontent.com/Plonqi/graadje/main/uitgave/Graadje.apk">Download Graadje</a></div>
+    </div>
+  </div>
+  <div class="rek"><div class="scroll" tabindex="0" role="group" aria-label="Binnenwerk van zes telefoons" id="rek"></div></div>
+</section>
+
+<section id="knorrie">
+  <div class="in gr">
+    <div><h2>Hoe meer je spaart, hoe blijer Knorrie</h2>
+      <p class="lead">Houd bij hoeveel geld je hebt, zonder het te onthouden of op te schrijven. Knorrie begint leeg en verdrietig, en knapt op van elke munt.</p>
+      <ul class="feit">
+        <li><h3>Sparen voor iets leuks</h3><p>Zet meer doelen tegelijk neer. Met een datum erbij zegt Knorrie hoeveel je per week moet sparen.</p></li>
+        <li><h3>Op je startscherm</h3><p>De Android-app heeft twee widgets en een herinnering op je zakgelddag.</p></li>
+        <li><h3>Je spaargeld blijft bij jou</h3><p>Het staat op je eigen toestel. Wil je het op twee toestellen, dan gaat het versleuteld over.</p></li>
+      </ul>
+      <div class="rij" style="margin-top:28px"><a class="btn" href="https://plonqi.github.io/Knorrie/">Open Knorrie</a><a class="btn b" href="https://plonqi.github.io/Knorrie/Knorrie.apk">Download voor Android</a></div>
+    </div>
+    <div><div class="pot"><svg class="scene s-l" aria-hidden="true"><use href="#scene-light"/></svg><svg class="scene s-d" aria-hidden="true"><use href="#scene-dark"/></svg>
+        <img id="vark" src="varken-beetje.webp" alt=""><div class="saldo" aria-live="polite"><small id="hoe"></small><span id="bedrag"></span></div></div>
+      <div class="rij knop" id="munten"><button class="btn" id="m1" data-c="1">+ € 1</button><button class="btn" id="m10" data-c="10">+ € 10</button><button class="btn" id="m50" data-c="50">+ € 50</button><button class="btn b" id="m0" data-c="0">Maak leeg</button></div>
+    </div>
+  </div>
+</section>
+
+<section id="installeren"><div class="in">
+  <h2>Installeren op Android</h2>
+  <ol class="stap">
+    <li><h3>Download de app</h3><p>Doe dat op je telefoon. Je hebt Android 8 of nieuwer nodig.</p></li>
+    <li><h3>Open het bestand</h3><p>Android vraagt of je browser apps mag installeren. Sta dat toe.</p></li>
+    <li><h3>Tik op Installeren</h3><p>Is er later een nieuwe versie, dan zie je dat in de app.</p></li>
+  </ol>
+  <p class="sam">Heb je een Samsung en lukt het niet? Zet Automatische blokkering even uit bij Instellingen, Beveiliging en privacy. Zet hem daarna weer aan. Knorrie werkt ook zonder installeren, gewoon in je browser.</p>
+  <div class="rij"><a class="btn" href="https://raw.githubusercontent.com/Plonqi/graadje/main/uitgave/Graadje.apk">Graadje</a><a class="btn" href="https://plonqi.github.io/Knorrie/Knorrie.apk">Knorrie</a></div>
+</div></section>
+</main>
+<footer><div class="in"><p>Merknamen zijn van hun eigenaren. Graadje is niet verbonden aan deze fabrikanten.</p><div><a href="https://github.com/Plonqi/graadje">Graadje op GitHub</a><a href="https://github.com/Plonqi/Knorrie">Knorrie op GitHub</a></div></div></footer>
+<script>
+{
+const $=i=>document.getElementById(i);
+$('rek').innerHTML=[['iphone-16','iPhone 16'],['pixel-10-pro','Pixel 10 Pro'],['z-fold8','Galaxy Z Fold8',1],['fairphone-6','Fairphone (Gen. 6)'],['nothing-3a','Nothing (3a)'],['find-x10','Oppo Find X10']]
+  .map(([f,n,w])=>`<figure${w?' class="w"':''}><img src="${f}.webp" alt="Binnenwerk van de ${n}"><figcaption>${n}</figcaption></figure>`).join('');
+const s=$('schuif'),zet=()=>s.parentNode.style.setProperty('--x',s.value+'%');
+s.addEventListener('input',zet);zet();
+// Dezelfde grenzen als in de app.
+const stand=b=>b<=0?['leeg','Nog helemaal leeg']:b<5?['beetje','Het begin is er']:b<50?['goed','Dat gaat goed']:b<100?['rijk','Knorrie draagt een kroon']:['goud','Knorrie is van goud'];
+for(const n of ['leeg','beetje','goed','rijk','goud'])new Image().src=`varken-${n}.webp`;
+let b=3;
+const toon=()=>{const [f,t]=stand(b);$('vark').src=`varken-${f}.webp`;$('hoe').textContent=t;$('bedrag').textContent='€ '+b.toLocaleString('nl-NL')};
+$('munten').addEventListener('click',e=>{const k=e.target.closest('button');if(!k)return;b=+k.dataset.c?Math.min(b+ +k.dataset.c,9999):0;toon();const v=$('vark');v.classList.remove('hop');void v.offsetWidth;v.classList.add('hop')});
+toon();
+}
+</script>
+</body>
+</html>
