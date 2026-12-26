@@ -1,0 +1,13 @@
+/* Het menu bovenaan elke pagina. Uitleg staat in README.md. */
+.menu{background:light-dark(#fff,#0c1a24);color:light-dark(#0b2030,#eef6fb);font:600 16px/1.55 Jakarta,system-ui,sans-serif}
+.menu>div{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 20px;max-width:1240px;min-height:64px;margin:auto;padding-inline:max(5vw,16px)}
+.menu h1{margin:0;font:inherit;letter-spacing:0}
+.menu a{color:inherit;text-decoration:none;text-underline-offset:5px}
+.menu .thuis{display:block;padding-block:8px;font-size:20px;font-weight:800;letter-spacing:-.02em}
+.menu nav{display:flex;gap:4px;margin-inline:-10px}
+.menu nav a{padding:10px}
+.menu a:hover,.menu [aria-current]{text-decoration:underline}
+@media(max-width:600px){
+.menu>div{padding-block:6px 2px}
+.menu nav{gap:0;margin-inline:-8px}
+.menu nav a{padding:10px 8px;font-size:15px}}

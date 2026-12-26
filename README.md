@@ -24,3 +24,7 @@ Elke pagina werkt in beide talen via `taal.js`. Het Nederlands staat gewoon in d
 - Maakt een script teksten? Gebruik `tekst('Hallo', 'Hello')`.
 - De taal gaat vanzelf, zonder knop: die van de browser, Nederlands of anders Engels. Een link met `?taal=en` of `?taal=nl` gaat voor, handig om te delen of te testen.
 - Nieuwe tekst? Schrijf hem altijd in beide talen.
+
+## Het menu
+
+Elke pagina heeft hetzelfde menu bovenaan. Het uiterlijk staat in `menu.css`, de regel `<header class="menu">` in elke pagina zelf. Verander je het menu, doe dat dan op alle pagina's. De pagina waar je bent, krijgt `aria-current="page"`.

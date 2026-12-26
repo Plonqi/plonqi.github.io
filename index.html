@@ -10,6 +10,7 @@
 <meta property="og:image" content="https://plonqi.github.io/varken-rijk.webp">
 <meta name="theme-color" content="#2ba3e3">
 <link rel="icon" href="knorrie-logo.png">
+<link rel="stylesheet" href="/menu.css">
 <style>
 @font-face{font-family:Jakarta;src:url(letter.woff2);font-weight:200 800;font-display:swap}
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0c1a24);--ink:light-dark(#0b2030,#eef6fb);--soft:light-dark(#3f5666,#b4c6d3);--line:light-dark(#d5e0e8,#294050);
@@ -24,9 +25,6 @@ h2{font-size:clamp(34px,5vw,52px);line-height:1.05;letter-spacing:-.03em;font-we
 h3{font-size:20px;line-height:1.25;font-weight:700}
 a{color:inherit}:focus-visible{outline:3px solid currentColor;outline-offset:3px}
 .in{max-width:1240px;margin:auto;padding-inline:max(5vw,16px)}
-header .in{display:flex;align-items:center;justify-content:space-between;gap:8px 20px;min-height:64px;flex-wrap:wrap}
-h1{font-size:20px;font-weight:800;letter-spacing:-.02em}
-nav{display:flex;gap:4px;margin-inline:-10px}nav a{padding:10px;text-decoration:none;font-weight:600;font-size:16px}nav a:hover{text-decoration:underline}
 .btn{display:inline-flex;align-items:center;min-height:48px;padding:10px 22px;border:0;border-radius:99px;background:var(--btn);color:var(--btnink);font:700 16px/1.2 Jakarta,system-ui,sans-serif;text-decoration:none;cursor:pointer}
 .btn:hover{opacity:.86}.btn.b{background:light-dark(#ffffffb8,#ffffff24);color:inherit}
 .meer{align-self:center;padding:12px 8px 12px 0;font-weight:600}
@@ -83,8 +81,7 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px 40
 @media(max-width:600px){
 .duo{grid-template-columns:minmax(0,1fr);grid-template-rows:1fr 1fr;height:auto}.duo>div{min-height:max(320px,calc(50svh - 40px));padding-block:26px;display:flex;align-items:center}
 .duo .wei::before{background:linear-gradient(90deg,light-dark(#0000,#1b2560) 40%,#1b256000 75%)}.duo .t{width:52%}.duo h2{font-size:36px}.duo p{font-size:16px;line-height:1.45;margin:8px 0 16px}
-.tel{left:83%;top:26px;width:180px}.duo .vark{left:auto;right:-14px;bottom:8%;width:47%;transform:none}
-header .in{padding-block:8px 2px}}
+.tel{left:83%;top:26px;width:180px}.duo .vark{left:auto;right:-14px;bottom:8%;width:47%;transform:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.pot img.hop{animation:none}}
 </style>
 <script src="taal.js"></script>
@@ -160,7 +157,7 @@ header .in{padding-block:8px 2px}}
       <!-- Galaxy: op een maantje voor een draaiend sterrenstelsel -->
       
   </svg>
-<header><div class="in"><h1 data-en="Apps by Plonqi">Apps van Plonqi</h1><nav aria-label="Menu"><a href="#knorrie">Knorrie</a><a href="#graadje">Graadje</a><a href="#installeren" data-en="Install">Installeren</a></nav></div></header>
+<header class="menu"><div><h1><a class="thuis" href="/" data-en="Apps by Plonqi">Apps van Plonqi</a></h1><nav aria-label="Menu"><a href="/spaarvarken/">Knorrie</a><a href="/telefoon/">Graadje</a><a href="/installeren.html" data-en="Install">Installeren</a><a href="/privacy.html">Privacy</a></nav></div></header>
 <main>
 <div class="duo">
   <div class="wei"><svg class="scene s-l" aria-hidden="true"><use href="#scene-light"/></svg><svg class="scene s-d" aria-hidden="true"><use href="#scene-dark"/></svg>
