@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<title data-en="Install Knorrie and Graadje">Knorrie en Graadje installeren</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Zo zet je Knorrie en Graadje op je Android-telefoon en houd je ze bij." data-en-content="How to put Knorrie and Graadje on your Android phone and keep them up to date.">
+<meta name="theme-color" content="#2ba3e3">
+<link rel="icon" href="knorrie-logo.png">
+<style>
+@font-face{font-family:Jakarta;src:url(letter.woff2);font-weight:200 800;font-display:swap}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c1a24);--ink:light-dark(#0b2030,#eef6fb);--soft:light-dark(#3f5666,#b4c6d3);--line:light-dark(#d5e0e8,#294050);
+--mat:light-dark(#2ba3e3,#0d4a72);--matink:light-dark(#03192a,#f0f8fd);--dim:light-dark(#0000,#052238b8);--wei:light-dark(#c9f2da,#1b2560);--weiink:light-dark(#0b3324,#eef0ff);
+--btn:light-dark(#03192a,#fff);--btnink:light-dark(#fff,#03192a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.55 Jakarta,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ol,ul,dl,dd{margin:0}img{display:block;max-width:100%}
+h1{font-size:clamp(36px,5.4vw,56px);line-height:1.05;letter-spacing:-.03em;font-weight:800;text-wrap:balance}
+h2{font-size:clamp(30px,4vw,42px);line-height:1.08;letter-spacing:-.03em;font-weight:800;text-wrap:balance}
+h3{font-size:20px;line-height:1.3;font-weight:700}
+a{color:inherit}:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.in{max-width:1240px;margin:auto;padding-inline:max(5vw,16px)}
+header .in{display:flex;align-items:center;justify-content:space-between;gap:8px 20px;min-height:64px;flex-wrap:wrap}
+.thuis{font-size:20px;font-weight:800;letter-spacing:-.02em;text-decoration:none;padding-block:8px}
+nav{display:flex;flex-wrap:wrap;gap:4px;margin-inline:-10px}nav a{padding:10px;text-decoration:none;font-weight:600;font-size:16px}
+nav a:hover,nav [aria-current]{text-decoration:underline;text-underline-offset:5px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:10px 22px;border-radius:99px;background:var(--btn);color:var(--btnink);font-weight:700;font-size:16px;line-height:1.2;text-decoration:none}
+.btn:hover{opacity:.86}.btn.b{background:light-dark(#ffffffb8,#ffffff24);color:inherit}
+.rij{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.mat{background:linear-gradient(var(--dim),var(--dim)),var(--mat) url(mat.webp) center/cover;color:var(--matink)}
+.effen{background:light-dark(#2ba3e3,#08304c);color:var(--matink)}
+.wei{background:var(--wei);color:var(--weiink)}
+.duo{display:grid;grid-template-columns:1fr 1fr}
+.duo>div{padding:clamp(36px,5vw,72px) max(5vw,16px)}
+.duo>div:first-child{padding-left:max(5vw,16px,calc((100vw - 1240px)/2 + 5vw))}.duo>div:last-child{padding-right:max(5vw,16px,calc((100vw - 1240px)/2 + 5vw))}
+.kop{display:flex;align-items:center;gap:16px;margin-bottom:20px}.kop img{width:84px;height:84px;object-fit:contain}
+.intro{padding-block:clamp(36px,6vw,76px)}.intro p{margin-top:18px;max-width:38em;font-size:19px}
+section{padding-block:clamp(48px,7vw,88px)}
+.lijst{display:grid;gap:22px;padding:0;list-style:none}.lijst p{margin-top:4px;max-width:36em}
+.twee{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);margin-top:32px}
+.rust{color:var(--soft)}
+.lead{margin-top:14px;max-width:38em}
+dl{margin-top:24px}dl>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:4px 32px;padding-block:16px;border-top:1px solid color-mix(in srgb,currentColor 28%,transparent)}
+dt{font-weight:700}dd{max-width:40em}
+.stap{padding:0;list-style:none;counter-reset:s;display:grid;gap:22px}
+.stap li{counter-increment:s;display:grid;grid-template-columns:44px minmax(0,1fr);gap:0 16px}
+.stap li::before{content:counter(s);grid-row:1/4;width:44px;height:44px;border-radius:50%;background:var(--btn);color:var(--btnink);display:grid;place-items:center;font-weight:800;font-size:19px}
+.stap h3{padding-top:8px}.stap p{grid-column:2;margin-top:4px}
+footer{border-top:1px solid var(--line);color:var(--soft);font-size:15px}
+footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px 40px;padding-block:28px}footer p{max-width:46em}footer a{display:inline-block;padding:8px 0;margin-right:18px}
+@media(max-width:760px){.duo,.twee{grid-template-columns:minmax(0,1fr)}.duo>div,.duo>div:first-child,.duo>div:last-child{padding-inline:max(5vw,16px)}dl>div{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+<script src="taal.js"></script>
+</head>
+<body>
+<header><div class="in"><a class="thuis" href="./" data-en="Apps by Plonqi">Apps van Plonqi</a><nav aria-label="Menu"><a href="./#knorrie">Knorrie</a><a href="./#graadje">Graadje</a><a href="installeren.html" aria-current="page" data-en="Install">Installeren</a><a href="privacy.html">Privacy</a></nav></div></header>
+<main>
+<div class="in intro"><h1 data-en="Put Knorrie and Graadje on your phone">Zet Knorrie en Graadje op je telefoon</h1>
+<p data-en="You need a phone with Android 8 or newer. The apps are not in the Play Store. You download a file (an APK) and install it yourself.">Je hebt een telefoon met Android 8 of nieuwer nodig. De apps staan niet in de Play Store. Je downloadt een bestand (een APK) en installeert dat zelf.</p></div>
+
+<div class="duo">
+<div class="wei"><div class="kop"><img src="knorrie-logo.png" alt=""><h2>Knorrie</h2></div>
+<p data-en="Knorrie also works without installing, right in your browser. The app adds widgets and a reminder.">Knorrie werkt ook zonder installeren, gewoon in je browser. In de app krijg je er widgets en een herinnering bij.</p>
+<div class="rij"><a class="btn" href="https://plonqi.github.io/Knorrie/Knorrie.apk" data-en="Download Knorrie">Download Knorrie</a><a class="btn b" href="https://plonqi.github.io/Knorrie/" data-en="Open in your browser">Open in je browser</a></div></div>
+<div class="mat"><div class="kop"><img src="graadje-logo.webp" alt=""><h2>Graadje</h2></div>
+<p data-en="Graadje only works as an Android app, and the app is in Dutch. You can look at an iPhone in it, but not measure one.">Graadje werkt alleen als app op Android. Een iPhone kun je in de app wel bekijken, maar niet meten.</p>
+<div class="rij"><a class="btn" href="https://raw.githubusercontent.com/Plonqi/graadje/main/uitgave/Graadje.apk" data-en="Download Graadje">Download Graadje</a></div></div>
+</div>
+
+<section id="stappen"><div class="in"><h2 data-en="How to install the app">Zo installeer je de app</h2>
+<div class="twee">
+<ol class="stap">
+<li><h3 data-en="Download the file">Download het bestand</h3><p data-en="Open this page on your phone and tap the app you want above.">Open deze pagina op je telefoon en tik hierboven op de app die je wilt.</p></li>
+<li><h3 data-en="Open the file">Open het bestand</h3><p data-en="Tap the notification that the download is done, or find the file in your downloads.">Tik op de melding dat het downloaden klaar is, of zoek het bestand bij je downloads.</p></li>
+<li><h3 data-en="Give your browser permission">Geef je browser toestemming</h3><p data-en="The first time, Android asks whether your browser may install apps. Turn that on and go back.">De eerste keer vraagt Android of je browser apps mag installeren. Zet dat aan en ga terug.</p></li>
+<li><h3 data-en="Tap Install">Tik op Installeren</h3><p data-en="The app then appears among your other apps. You can turn the browser permission off again.">Daarna staat de app tussen je andere apps. De toestemming voor je browser kun je weer uitzetten.</p></li>
+</ol>
+<div><h3 data-en="Not working on a Samsung?">Lukt het niet op een Samsung?</h3><p class="lead"><span data-en="Then">Dan houdt</span> <b data-en="Auto Blocker">Automatische blokkering</b> <span data-en="is probably stopping the app. Turn it off for a moment under Settings, Security and privacy. Turn it back on after installing.">de app waarschijnlijk tegen. Zet die even uit bij Instellingen, Beveiliging en privacy. Zet hem na het installeren weer aan.</span></p>
+<h3 style="margin-top:32px" data-en="Already saving in your browser?">Spaar je al in je browser?</h3><p class="lead"><span data-en="Your savings do not move to the app by themselves. In the browser, go to Settings and tap">Je spaargeld gaat niet vanzelf mee naar de app. Tik in de browser bij Instellingen op</span> <b data-en="Sync">Synchroniseer</b> <span data-en="and enter the five-letter code in the app. Without internet, use">en vul de code van vijf letters in de app in. Zonder internet kan het met</span> <b data-en="Copy sync code">Kopieer sync-code</b> <span data-en="and">en</span> <b data-en="Paste sync code">Plak sync-code</b>.</p></div>
+</div></div></section>
+
+<section id="bijwerken" class="wei"><div class="in"><h2 data-en="Installing a new version">Een nieuwe versie installeren</h2>
+<div class="twee">
+<div><h3>Knorrie</h3><p class="lead"><span data-en="The app looks for a new version by itself and downloads it, also over mobile data. Then tap">De app zoekt zelf naar een nieuwe versie en haalt die op, ook over mobiel internet. Tik daarna op</span> <b data-en="Install">Installeren</b><span data-en=". You can also check yourself in Settings.">. Zelf kijken kan bij Instellingen.</span></p></div>
+<div><h3>Graadje</h3><p class="lead"><span data-en="On Wi-Fi the app checks once a day. If there is something new, a dot appears on the gear icon. In its settings, tap">Op wifi kijkt de app één keer per dag. Is er iets nieuws, dan staat er een stipje op het tandwiel. Tik bij Instellingen op</span> <b data-en="Bijwerken (Update)">Bijwerken</b><span data-en=". With version 2.7 or older, you download the update through your browser.">. Heb je versie 2.7 of ouder, dan download je de update via je browser.</span></p></div>
+</div>
+<p class="lead"><span data-en="The first time, Android asks whether the app may install its own updates. The app closes after updating; just open it again. Everything you saved stays. On a Samsung, turn off">De eerste keer vraagt Android of de app zijn eigen updates mag installeren. Na het bijwerken sluit de app; open hem dan opnieuw. Wat je hebt bewaard, blijft staan. Heb je een Samsung, zet dan ook nu</span> <b data-en="Auto Blocker">Automatische blokkering</b> <span data-en="for a moment here too.">even uit.</span></p></div></section>
+
+<section id="verwijderen"><div class="in"><h2 data-en="Before you remove an app">Voordat je een app verwijdert</h2>
+<div class="twee">
+<div><h3>Knorrie</h3><p class="lead"><span data-en="Your savings disappear from your phone along with the app. First turn on syncing and write down your code, or keep the long code from">Met de app verdwijnt ook je spaargeld van je telefoon. Zet eerst synchroniseren aan en schrijf je code op, of bewaar de lange code van</span> <b data-en="Copy sync code">Kopieer sync-code</b> <span data-en="in a safe place.">op een veilige plek.</span></p></div>
+<div><h3>Graadje</h3><p class="lead" data-en="Your readings and settings disappear too. There is no copy.">Je metingen en instellingen verdwijnen mee. Er is geen kopie van.</p></div>
+</div>
+<p class="lead"><span data-en="You can read what the apps store under">Wat de apps bewaren, lees je bij</span> <a href="privacy.html">Privacy</a>.</p></div></section>
+</main>
+<footer><div class="in"><p data-en="Brand names belong to their owners. Graadje is not affiliated with these manufacturers.">Merknamen zijn van hun eigenaren. Graadje is niet verbonden aan deze fabrikanten.</p><div><a href="https://github.com/Plonqi/Knorrie" data-en="Knorrie on GitHub">Knorrie op GitHub</a><a href="https://github.com/Plonqi/graadje" data-en="Graadje on GitHub">Graadje op GitHub</a></div></div></footer>
+</body>
+</html>

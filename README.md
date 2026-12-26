@@ -4,6 +4,8 @@ De startpagina met de twee apps van Plonqi: [Graadje](https://github.com/Plonqi/
 
 Alles staat in `index.html`, met de plaatjes ernaast. Wat op `main` staat, komt meteen op https://plonqi.github.io/.
 
+De privacypagina is `privacy.html` en de installatie-uitleg is `installeren.html`. Verandert er in een app iets aan gegevens, rechten of internetverkeer? Pas dan ook `privacy.html` aan.
+
 ## Nederlands en Engels
 
 Elke pagina werkt in beide talen via `taal.js`. Het Nederlands staat gewoon in de pagina, het Engels ernaast in een `data-en`:

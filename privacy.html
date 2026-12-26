@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<title data-en="Privacy in Knorrie and Graadje">Privacy bij Knorrie en Graadje</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Welke gegevens Knorrie en Graadje gebruiken, waar ze staan en wat er over internet gaat." data-en-content="What data Knorrie and Graadje use, where it is kept and what goes over the internet.">
+<meta name="theme-color" content="#2ba3e3">
+<link rel="icon" href="knorrie-logo.png">
+<style>
+@font-face{font-family:Jakarta;src:url(letter.woff2);font-weight:200 800;font-display:swap}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c1a24);--ink:light-dark(#0b2030,#eef6fb);--soft:light-dark(#3f5666,#b4c6d3);--line:light-dark(#d5e0e8,#294050);
+--mat:light-dark(#2ba3e3,#0d4a72);--matink:light-dark(#03192a,#f0f8fd);--dim:light-dark(#0000,#052238b8);--wei:light-dark(#c9f2da,#1b2560);--weiink:light-dark(#0b3324,#eef0ff);
+--btn:light-dark(#03192a,#fff);--btnink:light-dark(#fff,#03192a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.55 Jakarta,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ol,ul,dl,dd{margin:0}img{display:block;max-width:100%}
+h1{font-size:clamp(36px,5.4vw,56px);line-height:1.05;letter-spacing:-.03em;font-weight:800;text-wrap:balance}
+h2{font-size:clamp(30px,4vw,42px);line-height:1.08;letter-spacing:-.03em;font-weight:800;text-wrap:balance}
+h3{font-size:20px;line-height:1.3;font-weight:700}
+a{color:inherit}:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.in{max-width:1240px;margin:auto;padding-inline:max(5vw,16px)}
+header .in{display:flex;align-items:center;justify-content:space-between;gap:8px 20px;min-height:64px;flex-wrap:wrap}
+.thuis{font-size:20px;font-weight:800;letter-spacing:-.02em;text-decoration:none;padding-block:8px}
+nav{display:flex;flex-wrap:wrap;gap:4px;margin-inline:-10px}nav a{padding:10px;text-decoration:none;font-weight:600;font-size:16px}
+nav a:hover,nav [aria-current]{text-decoration:underline;text-underline-offset:5px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:10px 22px;border-radius:99px;background:var(--btn);color:var(--btnink);font-weight:700;font-size:16px;line-height:1.2;text-decoration:none}
+.btn:hover{opacity:.86}.btn.b{background:light-dark(#ffffffb8,#ffffff24);color:inherit}
+.rij{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.mat{background:linear-gradient(var(--dim),var(--dim)),var(--mat) url(mat.webp) center/cover;color:var(--matink)}
+.effen{background:light-dark(#2ba3e3,#08304c);color:var(--matink)}
+.wei{background:var(--wei);color:var(--weiink)}
+.duo{display:grid;grid-template-columns:1fr 1fr}
+.duo>div{padding:clamp(36px,5vw,72px) max(5vw,16px)}
+.duo>div:first-child{padding-left:max(5vw,16px,calc((100vw - 1240px)/2 + 5vw))}.duo>div:last-child{padding-right:max(5vw,16px,calc((100vw - 1240px)/2 + 5vw))}
+.kop{display:flex;align-items:center;gap:16px;margin-bottom:20px}.kop img{width:84px;height:84px;object-fit:contain}
+.intro{padding-block:clamp(36px,6vw,76px)}.intro p{margin-top:18px;max-width:38em;font-size:19px}
+section{padding-block:clamp(48px,7vw,88px)}
+.lijst{display:grid;gap:22px;padding:0;list-style:none}.lijst p{margin-top:4px;max-width:36em}
+.twee{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);margin-top:32px}
+.rust{color:var(--soft)}
+.lead{margin-top:14px;max-width:38em}
+dl{margin-top:24px}dl>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:4px 32px;padding-block:16px;border-top:1px solid color-mix(in srgb,currentColor 28%,transparent)}
+dt{font-weight:700}dd{max-width:40em}
+.stap{padding:0;list-style:none;counter-reset:s;display:grid;gap:22px}
+.stap li{counter-increment:s;display:grid;grid-template-columns:44px minmax(0,1fr);gap:0 16px}
+.stap li::before{content:counter(s);grid-row:1/4;width:44px;height:44px;border-radius:50%;background:var(--btn);color:var(--btnink);display:grid;place-items:center;font-weight:800;font-size:19px}
+.stap h3{padding-top:8px}.stap p{grid-column:2;margin-top:4px}
+footer{border-top:1px solid var(--line);color:var(--soft);font-size:15px}
+footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px 40px;padding-block:28px}footer p{max-width:46em}footer a{display:inline-block;padding:8px 0;margin-right:18px}
+@media(max-width:760px){.duo,.twee{grid-template-columns:minmax(0,1fr)}.duo>div,.duo>div:first-child,.duo>div:last-child{padding-inline:max(5vw,16px)}dl>div{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+<script src="taal.js"></script>
+</head>
+<body>
+<header><div class="in"><a class="thuis" href="./" data-en="Apps by Plonqi">Apps van Plonqi</a><nav aria-label="Menu"><a href="./#knorrie">Knorrie</a><a href="./#graadje">Graadje</a><a href="installeren.html" data-en="Install">Installeren</a><a href="privacy.html" aria-current="page">Privacy</a></nav></div></header>
+<main>
+<div class="in intro"><h1 data-en="Your data stays on your own device">Je gegevens staan op je eigen toestel</h1>
+<p data-en="Knorrie and Graadje need no account and contain no ads. Below you can read, for each app, what is stored and when something goes over the internet.">Voor Knorrie en Graadje heb je geen account nodig en er zit geen reclame in. Hieronder staat per app wat er wordt bewaard en wanneer er iets over internet gaat.</p></div>
+
+<div class="duo">
+<div class="wei"><div class="kop"><img src="knorrie-logo.png" alt=""><h2>Knorrie</h2></div>
+<ul class="lijst">
+<li><h3 data-en="Your savings stay on your device">Je spaargeld blijft op je toestel</h3><p data-en="Only when you turn on syncing does an encrypted copy go to storage in the EU.">Pas als je synchroniseren aanzet, gaat er een versleutelde kopie naar een opslagplek in de EU.</p></li>
+<li><h3 data-en="The website counts visits">De website telt bezoeken</h3><p data-en="The Android app does not.">De Android-app doet dat niet.</p></li>
+</ul></div>
+<div class="mat"><div class="kop"><img src="graadje-logo.webp" alt=""><h2>Graadje</h2></div>
+<ul class="lijst">
+<li><h3 data-en="Your readings never leave your phone">Je metingen verlaten je telefoon niet</h3><p data-en="The app only uses the internet to check for a new version and download it.">De app gebruikt internet alleen om te kijken of er een nieuwe versie is en die op te halen.</p></li>
+<li><h3 data-en="Nothing is counted">Er wordt niets geteld</h3><p data-en="The app does not track visits or usage.">De app houdt geen bezoeken of gebruik bij.</p></li>
+</ul></div>
+</div>
+
+<section id="knorrie"><div class="in"><h2>Knorrie</h2>
+<dl>
+<div><dt data-en="What Knorrie stores">Wat Knorrie bewaart</dt><dd data-en="The amounts you put in or take out, with the date and your note. Also your savings goals, your pig&#x27;s name, your own name if you enter it, and your settings.">De bedragen die je erin stopt of eruit haalt, met de datum en je notitie. Ook je spaardoelen, de naam van je varken, je eigen naam als je die invult, en je instellingen.</dd></div>
+<div><dt data-en="Where it is kept">Waar het staat</dt><dd data-en="In the app&#x27;s storage, or in your browser if you use the website. The app puts nothing in Android&#x27;s cloud backup. If you move from an old phone with Android 12 or newer to a new one, Android may take your savings along.">In de opslag van de app, of in je browser als je de website gebruikt. De app zet niets in de back-up van Android in de cloud. Zet je je oude telefoon met Android 12 of nieuwer over naar een nieuwe, dan mag Android je spaargeld wel meenemen.</dd></div>
+<div><dt data-en="Syncing">Synchroniseren</dt><dd data-en="This is off until you turn it on. Your device then encrypts your transactions, names, goals, currency and quick amounts, and sends them to storage at Cloudflare in the EU. That storage also holds an address calculated from your code, a sequence number and the time of the last change. The code itself is not sent.">Dit staat uit tot je het zelf aanzet. Je toestel versleutelt dan je transacties, namen, doelen, munteenheid en snelle bedragen, en stuurt ze naar een opslagplek bij Cloudflare in de EU. Daar staan ook een adres dat uit je code is berekend, een volgnummer en het tijdstip van de laatste wijziging. De code zelf wordt niet verstuurd.</dd></div>
+<div><dt data-en="Keep your code safe">Bewaar je code goed</dt><dd data-en="Anyone who knows your code can get to your savings. The code is only five letters long. So the encryption is no guarantee against someone who gets hold of the stored data and tries every code.">Wie je code kent, kan bij je spaargeld. De code heeft maar vijf letters. De versleuteling is daarom geen garantie tegen iemand die de opgeslagen gegevens in handen krijgt en alle codes uitprobeert.</dd></div>
+<div><dt data-en="Copy sync code">Kopieer sync-code</dt><dd data-en="This moves everything without internet. This long code is not encrypted: anyone who has it can read your savings. So do not send it to others.">Hiermee zet je alles over zonder internet. Deze lange code is niet versleuteld: wie hem heeft, kan je spaargeld lezen. Stuur hem dus niet naar anderen.</dd></div>
+<div><dt data-en="Counting visits">Bezoeken tellen</dt><dd><span data-en="Knorrie&#x27;s website uses Cloudflare Web Analytics to count visits and loading times. Amounts, names and goals are not included. According to">De website van Knorrie gebruikt Cloudflare Web Analytics om bezoeken en laadtijden te tellen. Bedragen, namen en doelen gaan niet mee. Volgens</span> <a href="https://developers.cloudflare.com/speed/observatory/rum-beacon/">Cloudflare</a> <span data-en="it uses no cookies and your IP address is not stored.">gebruikt het geen cookies en wordt je IP-adres niet bewaard.</span></dd></div>
+<div><dt data-en="The font">Het lettertype</dt><dd data-en="The website loads its font from Google, so Google sees your IP address. In the Android app the font is built in.">De website haalt zijn lettertype op bij Google. Google ziet daardoor je IP-adres. In de Android-app zit het lettertype ingebouwd.</dd></div>
+<div><dt data-en="New versions">Nieuwe versies</dt><dd data-en="The app checks plonqi.github.io for a new version: when you open it, when you return to it and every 15 minutes while it is open. It also does this over mobile data. No savings data is sent.">De app kijkt op plonqi.github.io of er een nieuwe versie is: als je hem opent, als je erin terugkomt en elk kwartier zolang hij openstaat. Dat gaat ook over mobiel internet. Er gaan geen spaargegevens mee.</dd></div>
+</dl>
+<h3 style="margin-top:44px" data-en="What the Android app may do">Wat de Android-app mag</h3>
+<dl>
+<div><dt data-en="Internet and network status">Internet en netwerkstatus</dt><dd data-en="Download new versions, and sync if you turn that on.">Nieuwe versies ophalen, en synchroniseren als je dat aanzet.</dd></div>
+<div><dt data-en="Notifications">Meldingen</dt><dd data-en="The reminder on your pocket money day. From Android 13, the app only asks for this when you turn on the reminder.">De herinnering op je zakgelddag. Vanaf Android 13 vraagt de app dit pas als je de herinnering aanzet.</dd></div>
+<div><dt data-en="Alarms and startup">Wekker en opstarten</dt><dd data-en="Make the reminder arrive on time, even after your phone restarts.">De herinnering op tijd laten komen, ook nadat je telefoon opnieuw is gestart.</dd></div>
+<div><dt data-en="Install apps">Apps installeren</dt><dd data-en="Install a new version of Knorrie. Android asks for your permission first.">Een nieuwe versie van Knorrie installeren. Android vraagt je eerst om toestemming.</dd></div>
+<div><dt data-en="Vibrate">Trillen</dt><dd data-en="A short buzz when you tap something.">Een kleine tril als je op iets tikt.</dd></div>
+</dl></div></section>
+
+<section id="graadje" class="effen"><div class="in"><h2>Graadje</h2>
+<dl>
+<div><dt data-en="What Graadje reads">Wat Graadje leest</dt><dd data-en="Your phone&#x27;s brand and model and the name you gave it, to pick the right 3D model. Also the battery, how busy the processor is, your screen brightness and the temperature sensors that Android makes available.">Het merk en model van je telefoon en de naam die je hem hebt gegeven, om het juiste 3D-model te kiezen. Verder de batterij, de drukte van de processor, de helderheid van je scherm en de temperatuursensoren die Android vrijgeeft.</dd></div>
+<div><dt data-en="What Graadje stores">Wat Graadje bewaart</dt><dd data-en="Your settings and the readings you choose to track. By default that is only the battery temperature. You see roughly the last week; the app clears older readings once the file gets too big.">Je instellingen en de metingen die je laat bijhouden. Standaard is dat alleen de temperatuur van de batterij. Je ziet ongeveer de laatste week; oudere metingen ruimt de app op zodra het bestand te groot wordt.</dd></div>
+<div><dt data-en="Where it is kept">Waar het staat</dt><dd data-en="Only in the app&#x27;s storage on your phone. Android backup is turned off for Graadje.">Alleen in de opslag van de app op je telefoon. De back-up van Android staat voor Graadje uit.</dd></div>
+<div><dt data-en="Measuring while the app is closed">Meten als de app dicht is</dt><dd data-en="By default the app keeps measuring every 5 minutes. In its settings you choose what it tracks. If tracking and the warning are off and you have no widget, it measures nothing while closed.">De app meet standaard elke 5 minuten door. Bij Instellingen kies je wat hij bijhoudt. Staan bijhouden en de waarschuwing uit en heb je geen widget, dan meet hij niets als hij dicht is.</dd></div>
+<div><dt data-en="New versions">Nieuwe versies</dt><dd data-en="When you open the app on Wi-Fi, it checks GitHub at most once a day. You can turn this off. The app only sends the name Graadje along, not your model or your readings.">Open je de app op wifi, dan kijkt hij hooguit één keer per dag op GitHub. Dat kun je uitzetten. De app stuurt daarbij alleen de naam Graadje mee, niet je model of je metingen.</dd></div>
+</dl>
+<h3 style="margin-top:44px" data-en="What the app may do">Wat de app mag</h3>
+<dl>
+<div><dt data-en="Internet and network status">Internet en netwerkstatus</dt><dd data-en="Check for a new version, and download it when you tap Bijwerken (Update).">Kijken of er een nieuwe versie is, en die ophalen als jij op Bijwerken drukt.</dd></div>
+<div><dt data-en="Notifications">Meldingen</dt><dd data-en="The warning when your battery gets hot. From Android 13, the app only asks for this when you turn on the warning.">De waarschuwing als je batterij heet wordt. Vanaf Android 13 vraagt de app dit pas als je de waarschuwing aanzet.</dd></div>
+<div><dt data-en="Startup">Opstarten</dt><dd data-en="Continue measuring after your phone restarts.">Verdergaan met meten nadat je telefoon opnieuw is gestart.</dd></div>
+<div><dt data-en="Install apps">Apps installeren</dt><dd data-en="Install a new version of Graadje. Android asks for your permission first.">Een nieuwe versie van Graadje installeren. Android vraagt je eerst om toestemming.</dd></div>
+<div><dt data-en="Extra sensors (DUMP)">Extra sensoren (DUMP)</dt><dd data-en="This is off. Only you can turn it on, from a computer, to read more sensors.">Dit staat uit. Je kunt het alleen zelf aanzetten vanaf een computer, om meer sensoren te lezen.</dd></div>
+</dl></div></section>
+
+<section id="anderen"><div class="in"><h2 data-en="Which companies see something">Welke bedrijven iets zien</h2>
+<p class="lead" data-en="This website does not count visits. The language follows your browser automatically.">Deze website telt geen bezoeken. De taal volgt vanzelf die van je browser.</p>
+<p class="lead" data-en="Whenever you open a website or download a file, the company hosting it sees your IP address.">Wie een website opent of een bestand ophaalt, laat altijd zijn IP-adres zien aan het bedrijf waar het staat.</p>
+<dl>
+<div><dt>GitHub</dt><dd><span data-en="Hosts this website, Knorrie on the web and the downloads of both apps.">Daar staan deze website, Knorrie op het web en de downloads van beide apps.</span> <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages" data-en="GitHub stores IP addresses">GitHub bewaart IP-adressen</a> <span data-en="of visitors to such websites for security.">van bezoekers van zulke websites voor de beveiliging.</span></dd></div>
+<div><dt>Cloudflare</dt><dd data-en="For counting visits to Knorrie&#x27;s website, and for syncing. When you sync, your IP address is used to block too many attempts in a row. It is not put in the database.">Voor het tellen van bezoeken aan de website van Knorrie, en voor synchroniseren. Bij synchroniseren wordt je IP-adres gebruikt om te veel pogingen achter elkaar tegen te houden. Het komt niet in de database.</dd></div>
+<div><dt>Google</dt><dd data-en="Only on Knorrie&#x27;s website, for the font.">Alleen op de website van Knorrie, voor het lettertype.</dd></div>
+</dl></div></section>
+
+<section id="wissen" class="wei"><div class="in"><h2 data-en="Deleting your data">Je gegevens wissen</h2>
+<div class="twee">
+<div><h3>Knorrie</h3><p class="lead"><span data-en="In Settings, choose">Kies bij Instellingen</span> <b data-en="Reset app">App resetten</b><span data-en=". This clears your transactions and settings on this device and stops syncing.">. Dat wist je transacties en instellingen op dit toestel en stopt het synchroniseren.</span></p>
+<p class="lead"><span data-en="The encrypted copy then still exists. To remove your transactions there too, first tap">De versleutelde kopie blijft dan nog staan. Wil je je transacties ook daar weg, tik dan eerst op</span> <b data-en="Clear all transactions">Alle transacties wissen</b> <span data-en="and">en op</span> <b data-en="Sync">Synchroniseer</b><span data-en=", and only then reset. This also clears them on your other devices. Names and goals stay in the copy, encrypted.">, en reset daarna pas. Dit wist ze ook op je andere toestellen. Namen en doelen blijven versleuteld in de kopie staan.</span></p>
+<p class="lead" data-en="The copy is not deleted automatically, even if you do not use it for a long time. To have it removed completely, send an email to the address below. Your code is needed to find your copy, so clear your transactions first.">De kopie wordt niet vanzelf verwijderd, ook niet als je hem lang niet gebruikt. Wil je hem helemaal weg, stuur dan een mail naar het adres onderaan. Om je kopie te vinden is je code nodig. Wis daarom eerst je transacties.</p></div>
+<div><h3>Graadje</h3><p class="lead" data-en="Remove the app, or clear Graadje&#x27;s storage in Android&#x27;s settings. Your readings are not kept anywhere else.">Verwijder de app, of wis de opslag van Graadje bij de instellingen van Android. Je metingen staan nergens anders.</p></div>
+</div></div></section>
+
+<section id="vragen"><div class="in"><h2 data-en="Questions about your privacy">Vragen over je privacy</h2>
+<dl>
+<div><dt data-en="Who makes the apps">Wie de apps maakt</dt><dd data-en="Gabriel">Gabriel</dd></div>
+<div><dt>Contact</dt><dd><a href="mailto:gabrielkunne2234@gmail.com" data-en="gabrielkunne2234@gmail.com">gabrielkunne2234@gmail.com</a></dd></div>
+<div><dt data-en="Why this is allowed">Waarom dit mag</dt><dd data-en="Syncing happens because you ask for it. Counting visits and loading the font happens because the maker wants the website to work well (legitimate interest).">Synchroniseren gebeurt omdat jij erom vraagt. Bezoeken tellen en het lettertype ophalen gebeurt omdat de maker de website goed wil laten werken (gerechtvaardigd belang).</dd></div>
+<div><dt data-en="Your rights">Je rechten</dt><dd><span data-en="You may ask what data there is about you, and ask to have it corrected or deleted. If that does not help, you can file a complaint with the">Je mag vragen welke gegevens er over je zijn, en vragen om ze te verbeteren of te verwijderen. Kom je er niet uit, dan kun je een klacht indienen bij de</span> <a href="https://www.autoriteitpersoonsgegevens.nl/" data-en="Dutch Data Protection Authority">Autoriteit Persoonsgegevens</a>.</dd></div>
+<div><dt data-en="Last changed">Laatst gewijzigd</dt><dd data-en="26 December 2026">26 december 2026</dd></div>
+</dl></div></section>
+</main>
+<footer><div class="in"><p data-en="Brand names belong to their owners. Graadje is not affiliated with these manufacturers.">Merknamen zijn van hun eigenaren. Graadje is niet verbonden aan deze fabrikanten.</p><div><a href="https://github.com/Plonqi/Knorrie" data-en="Knorrie on GitHub">Knorrie op GitHub</a><a href="https://github.com/Plonqi/graadje" data-en="Graadje on GitHub">Graadje op GitHub</a></div></div></footer>
+</body>
+</html>
