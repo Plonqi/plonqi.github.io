@@ -4,6 +4,8 @@ De startpagina met de twee apps van Plonqi: [Graadje](https://github.com/Plonqi/
 
 Alles staat in `index.html`, met de plaatjes ernaast. Wat op `main` staat, komt meteen op https://plonqi.github.io/.
 
+De pagina over Knorrie is `spaarvarken/index.html` (https://plonqi.github.io/spaarvarken/). De schermbeelden en het filmpje staan daar in twee talen: `naam-nl` en `naam-en`. De map heet niet `knorrie`, omdat de app zelf op `/Knorrie/` staat.
+
 De privacypagina is `privacy.html` en de installatie-uitleg is `installeren.html`. Verandert er in een app iets aan gegevens, rechten of internetverkeer? Pas dan ook `privacy.html` aan.
 
 ## Nederlands en Engels
