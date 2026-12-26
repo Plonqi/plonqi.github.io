@@ -11,9 +11,9 @@
 <meta property="og:image" content="https://plonqi.github.io/telefoon/open.webp">
 <meta name="theme-color" content="#2ba3e3">
 <link rel="icon" href="graadje-logo.webp">
-<link rel="stylesheet" href="/menu.css">
-<link rel="stylesheet" href="/varken.css">
-<link rel="stylesheet" href="/leven.css">
+<link rel="stylesheet" href="/menu.css?v=b77794fe">
+<link rel="stylesheet" href="/varken.css?v=d1cbddce">
+<link rel="stylesheet" href="/leven.css?v=c18b06c5">
 <style>
 @font-face{font-family:Jakarta;src:url(../letter.woff2);font-weight:200 800;font-display:swap}
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0c1a24);--ink:light-dark(#0b2030,#eef6fb);--soft:light-dark(#3f5666,#b4c6d3);--line:light-dark(#d5e0e8,#294050);
@@ -91,9 +91,9 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px 40
 .trio{grid-template-columns:1fr 1fr}.trio .w{grid-column:1/-1;grid-row:1}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
-<script src="../taal.js"></script>
-<script src="../varken.js"></script>
-<script src="../leven.js"></script>
+<script src="../taal.js?v=544b4f3b"></script>
+<script src="../varken.js?v=44136826"></script>
+<script src="../leven.js?v=0643e3f2"></script>
 </head>
 <body>
 <header class="menu"><div><a class="thuis" href="/" data-en="Apps by Plonqi">Apps van Plonqi</a><nav aria-label="Menu"><a href="/spaarvarken/">Knorrie</a><a href="/telefoon/" aria-current="page">Graadje</a><a href="/installeren.html" data-en="Install">Installeren</a><a href="/privacy.html">Privacy</a></nav></div></header>
@@ -229,7 +229,7 @@ document.querySelector('.lint>div').textContent='Samsung  •  Google  •  Appl
 if(!calm)new IntersectionObserver(([e],o)=>{if(!e.isIntersecting)return;o.disconnect();const t0=performance.now(),f=t=>{const u=Math.min(1,Math.max(0,(t-t0)/1400));$('meer68').textContent='+'+Math.round(68*(1-(1-u)**3));if(u<1)requestAnimationFrame(f)};requestAnimationFrame(f)},{threshold:.5}).observe($('meer68'));
 
 // De 3D-telefoon komt pas na de rest van de pagina
-const start=()=>{const s=document.createElement('script');s.src='kijker.min.js';s.onload=()=>{
+const start=()=>{const s=document.createElement('script');s.src='kijker.min.js?v=416aedcf';s.onload=()=>{
   K=window.Kijker;
   try{
     $('telefoon').hidden=false;
