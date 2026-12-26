@@ -22,4 +22,14 @@ const pasToe = () => {
   document.dispatchEvent(new CustomEvent('taal', { detail: taal }));
 };
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', pasToe); else pasToe();
+
+// Bezoeken tellen (Cloudflare Web Analytics), alleen op de echte site. Zelfde token als Knorrie, want het is hetzelfde adres; de token is openbaar.
+// Verandert dit, pas dan ook privacy.html aan.
+if (location.protocol === 'https:' && location.hostname === 'plonqi.github.io') {
+  const stats = document.createElement('script');
+  stats.type = 'module';
+  stats.dataset.cfBeacon = '{"token": "31cd40e26e5341d38c9eed9b45a03762"}';
+  stats.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+  document.head.appendChild(stats);
+}
 }
