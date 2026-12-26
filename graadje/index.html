@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<title>Graadje</title>
+<meta name="claude:search" content="Pagina over de Android-app Graadje. Je kiest een van 71 telefoons, draait hem rond in 3D, haalt de achterkant eraf en bekijkt het binnenwerk met de namen van de onderdelen. Blauwe reparatiemat met gereedschap, in het Nederlands en Engels. Ook wel: landingspagina, telefoon van binnen, teardown, 3D-model.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Haal je telefoon uit elkaar zonder schroevendraaier. Graadje toont 71 telefoons in 3D, van buiten en van binnen." data-en-content="Take your phone apart without a screwdriver. Graadje shows 71 phones in 3D, inside and out.">
+<meta property="og:title" content="Graadje">
+<meta property="og:description" content="Haal je telefoon uit elkaar zonder schroevendraaier. 71 telefoons in 3D, van buiten en van binnen." data-en-content="Take your phone apart without a screwdriver. 71 phones in 3D, inside and out.">
+<meta property="og:image" content="https://plonqi.github.io/graadje/open.webp">
+<meta name="theme-color" content="#2ba3e3">
+<link rel="icon" href="graadje-logo.webp">
+<style>
+@font-face{font-family:Jakarta;src:url(../letter.woff2);font-weight:200 800;font-display:swap}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c1a24);--ink:light-dark(#0b2030,#eef6fb);--soft:light-dark(#3f5666,#b4c6d3);--line:light-dark(#d5e0e8,#294050);
+--mat:light-dark(#2ba3e3,#0d4a72);--matink:light-dark(#03192a,#f0f8fd);--dim:light-dark(#0000,#052238b8);
+--btn:light-dark(#03192a,#fff);--btnink:light-dark(#fff,#03192a);--vlak:light-dark(#fffffff0,#0c1a24f0);--rand:light-dark(#0b203024,#ffffff30)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.55 Jakarta,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ol,ul{margin:0}img{display:block;max-width:100%;height:auto}
+h1{font-size:clamp(40px,6vw,64px);line-height:1;letter-spacing:-.035em;font-weight:800}
+h2{font-size:clamp(34px,5vw,52px);line-height:1.05;letter-spacing:-.03em;font-weight:800;text-wrap:balance}
+h3{font-size:20px;line-height:1.25;font-weight:700}
+a{color:inherit}button,select{font:600 16px/1.3 Jakarta,system-ui,sans-serif;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.in{max-width:1240px;margin:auto;padding-inline:max(5vw,16px)}
+header .in{display:flex;align-items:center;justify-content:space-between;gap:4px 20px;min-height:64px;flex-wrap:wrap}
+.thuis{font-size:20px;font-weight:800;letter-spacing:-.02em;text-decoration:none;padding-block:8px}
+nav{display:flex;gap:4px;margin-inline:-8px}nav a{padding:10px 8px;text-decoration:none;font:600 16px/1.55 Jakarta,system-ui,sans-serif}nav a:hover,.thuis:hover{text-decoration:underline}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:10px 22px;border-radius:99px;background:var(--btn);color:var(--btnink);font:700 16px/1.2 Jakarta,system-ui,sans-serif;text-decoration:none}
+.btn:hover{opacity:.86}
+.mat{background:linear-gradient(var(--dim),var(--dim)),var(--mat) url(../mat.webp) center/cover;color:var(--matink)}
+
+/* Werkblad met de draaibare telefoon */
+#werk{position:relative;overflow:hidden;background:var(--mat);color:var(--matink)}
+#werk.wit{color:#fff}#werk.wit #dim{background:light-dark(#0000004d,#05223880)}
+#blad,#dim{position:absolute;inset:0;width:100%;height:100%}#dim{background:var(--dim)}
+#werk .in{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:minmax(56px,1fr) auto auto minmax(40px,1fr);column-gap:clamp(24px,5vw,80px);padding-block:0;--hoog:clamp(660px,calc(100svh - 64px),880px);min-height:var(--hoog)}
+#podium{position:relative;grid-area:1/1/-1/2;height:var(--hoog);margin-inline:max(-4vw,-56px);touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+#podium:active{cursor:grabbing}
+#telefoon{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;border-radius:20px;-webkit-mask:linear-gradient(90deg,#0000,#000 9%,#000 91%,#0000),linear-gradient(#0000,#000 2%,#000 95%,#0000);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,#0000,#000 9%,#000 91%,#0000),linear-gradient(#0000,#000 2%,#000 95%,#0000);mask-composite:intersect}
+#foto{position:absolute;left:50%;top:50%;height:88%;width:auto;max-width:none;transform:translate(-50%,-50%);filter:drop-shadow(16px 22px 16px #03254a80)}
+#namen{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+#namen button{position:absolute;left:0;top:0;padding:6px 12px;border:0;border-radius:99px;background:#fffffff2;color:#03192a;font-size:14px;white-space:nowrap;pointer-events:auto;box-shadow:0 2px 8px #02203a66}
+#namen button::before{content:"";position:absolute;inset:-7px 0}
+#namen button[aria-pressed=true]{background:#03192a;color:#fff}
+#vlak{grid-area:2/2/4/3;margin:-30px -30px -14px;border-radius:32px;background:var(--vlak)}.kop{grid-area:2/2;color:var(--ink)}.kop p{margin:14px 0 22px;max-width:25em;font-size:19px;line-height:1.45}
+.haal{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}.haal small{font-size:15px;line-height:1.35}
+#paneel{grid-area:3/2;margin-top:24px;padding:20px 0 0;border-top:1px solid var(--rand);color:var(--ink);display:grid;gap:14px}
+#paneel .r{display:flex;flex-wrap:wrap;gap:8px}
+#paneel select{appearance:none;width:100%;min-height:48px;padding:8px 44px 8px 16px;border:1.5px solid var(--rand);border-radius:16px;background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237c93a3' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") right 14px center/20px no-repeat;font-weight:700;font-size:17px}
+.k{flex:1 1 auto;min-height:44px;padding:8px 14px;border:1.5px solid var(--rand);border-radius:99px;background:none}
+.k:hover{border-color:currentColor}.k[aria-pressed=true]{background:var(--btn);color:var(--btnink);border-color:#0000}
+.keus{display:flex;align-items:center;gap:4px 12px;flex-wrap:wrap}.keus>span{flex:0 0 62px;font-size:15px;color:var(--soft)}
+.keus>div{display:flex;flex-wrap:wrap}
+.stip{width:40px;height:44px;padding:0;border:0;background:none;display:grid;place-items:center}
+.stip i{width:28px;height:28px;border-radius:50%;background-size:cover;box-shadow:inset 0 0 0 1px #7f8f9b88}
+.stip[aria-pressed=true] i{outline:2.5px solid currentColor;outline-offset:2.5px}
+#zeg{font-size:15px;line-height:1.45;color:var(--soft);min-height:2.9em}
+#paneel summary{cursor:pointer;font-weight:600;font-size:15px;padding-block:6px}#paneel details p{font-size:15px;line-height:1.5;color:var(--soft);}
+
+section{padding-block:clamp(56px,8vw,110px)}
+.gr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,90px);align-items:center}
+.lead{margin:18px 0 28px;max-width:34em}
+.feit{display:grid;gap:20px;padding:0;list-style:none;max-width:34em}.feit p{margin-top:3px;color:var(--soft)}
+.open{width:min(100%,520px);margin:auto}
+#merken{display:flex;gap:8px;overflow-x:auto;margin:26px -16px 0;padding:4px 16px}
+#merken .k{flex:none;border-color:currentColor}#merken .k[aria-pressed=true]{border-color:#0000}
+#rek{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:22px 14px;margin-top:26px}
+#rek button{display:flex;flex-direction:column;justify-content:flex-end;gap:10px;padding:8px 4px;border:0;border-radius:18px;background:none;font-size:14px}
+#rek button:hover{background:#ffffff38}
+#rek img{width:88px;height:170px;margin:auto auto 0;object-fit:contain;filter:drop-shadow(0 8px 7px #02304f66)}#rek span{min-height:2.6em}
+.app{display:flex;gap:clamp(12px,2vw,24px);justify-content:center}.app img{width:calc(50% - 12px);max-width:270px;border-radius:clamp(20px,3vw,34px);box-shadow:0 0 0 1px var(--line),0 24px 40px -22px #0b203080}.app img+img{margin-top:48px;margin-bottom:-48px}
+.vol{border-top:1px solid var(--line)}
+.stap{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,4vw,48px);padding:0;list-style:none;margin-top:32px}
+.stap li{border-top:3px solid var(--ink);padding-top:16px}.stap p,.sam{color:var(--soft)}.stap p{margin-top:6px}
+.sam{margin:32px 0 28px;max-width:42em}
+footer{border-top:1px solid var(--line);color:var(--soft);font-size:15px}
+footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px 40px;padding-block:28px}footer p{max-width:46em}footer a{display:inline-block;padding:8px 0;margin-right:18px}
+@media(max-width:760px){.gr{grid-template-columns:minmax(0,1fr)}.stap{grid-template-columns:1fr}.app{padding-bottom:48px}}
+@media(max-width:900px){#vlak{margin-inline:-18px}}
+@media(max-width:639px){
+#werk .in{display:block;height:auto;padding-block:20px 20px}
+.kop{color:inherit;height:128px;display:grid;grid-template-columns:minmax(0,1fr) auto;align-content:start;align-items:center;gap:10px}.kop p{grid-row:2;grid-column:1/-1;margin:0;font-size:17px;max-width:235px}.haal small,.ruim{display:none}
+#podium{height:clamp(420px,62svh,560px);margin-inline:-16px}#vlak{display:none}#paneel{margin-top:22px;padding:16px;border:0;border-radius:26px;background:var(--vlak)}.k{padding-inline:8px;font-size:15px}
+#rek{grid-template-columns:none;grid-template-rows:auto auto;grid-auto-flow:column;grid-auto-columns:98px;gap:16px 6px;overflow-x:auto;margin-inline:-16px;padding-inline:12px}#rek img{width:72px;height:140px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+<script src="../taal.js"></script>
+</head>
+<body>
+<header><div class="in"><a class="thuis" href="../" data-en="Apps by Plonqi">Apps van Plonqi</a><nav aria-label="Menu"><a href="#toestellen" data-en="Phones">Toestellen</a><a href="#installeren" data-en="Install">Installeren</a></nav></div></header>
+<main>
+<div id="werk">
+  <canvas id="blad" aria-hidden="true"></canvas><div id="dim"></div>
+  <div class="in">
+    <div id="vlak"></div>
+    <div class="kop"><h1>Graadje</h1><p><span data-en="Take your phone apart without a screwdriver.">Haal je telefoon uit elkaar zonder schroevendraaier.</span> <span class="ruim" data-en="Try it right here.">Probeer het hier.</span></p>
+      <div class="haal"><a class="btn" href="https://raw.githubusercontent.com/Plonqi/graadje/main/uitgave/Graadje.apk" data-en="Download the app">Download de app</a><small><span data-en="For Android 8 and newer">Voor Android 8 en nieuwer</span><span id="versie"></span></small></div></div>
+    <div id="podium"><img id="foto" src="telefoon.webp" width="598" height="1266" alt="Een opengemaakte Galaxy S26 Ultra" data-en-alt="An opened Galaxy S26 Ultra"><canvas id="telefoon" tabindex="0" hidden aria-label="Telefoon in 3D. Draai hem door te slepen of met de pijltjestoetsen." data-en-aria-label="Phone in 3D. Drag or use the arrow keys to turn it."></canvas><div id="namen"></div></div>
+    <div id="paneel">
+      <select id="model" aria-label="Kies een telefoon" data-en-aria-label="Choose a phone"></select>
+      <div class="r"><button class="k" id="buiten" aria-pressed="false" data-en="Outside">Buitenkant</button><button class="k" id="binnen" aria-pressed="true" data-en="Inside">Binnenin</button><button class="k" id="om" data-en="Turn over">Draai om</button><button class="k" id="klap" hidden></button></div>
+      <div class="keus"><span data-en="Colour">Kleur</span><div id="kleuren"></div></div>
+      <div class="keus"><span data-en="Surface">Werkblad</span><div id="bladen"></div></div>
+      <p id="zeg" aria-live="polite"></p>
+      <details><summary data-en="How accurate is this model?">Hoe precies is dit model?</summary><p id="hoe"></p></details>
+    </div>
+  </div>
+</div>
+
+<section><div class="in gr">
+  <img class="open" src="open.webp" width="868" height="1452" loading="lazy" alt="Een Pixel 10 Pro in Graadje: de groene achterkant zweeft los naast het binnenwerk" data-en-alt="A Pixel 10 Pro in Graadje: the green back floats free of the inside">
+  <div><h2 data-en="Recreated from the real phone">Nagemaakt van het echte toestel</h2>
+    <p class="lead" data-en="Every phone in the app is drawn by hand, piece by piece. This is what the drawings are based on.">Elke telefoon in de app is zelf getekend, onderdeel voor onderdeel. Hier komt dat vandaan.</p>
+    <ul class="feit">
+      <li><h3 data-en="The outside is measured">De buitenkant is nagemeten</h3><p data-en="From product photos: the size, the cameras, the buttons and the colours.">Op productfoto’s: de maat, de camera’s, de knoppen en de kleuren.</p></li>
+      <li><h3 data-en="The inside is redrawn">Het binnenwerk is nagetekend</h3><p data-en="From photos in repair manuals and of opened phones. Cover plates and the wireless charger are usually left out, or you would hardly see a thing.">Van foto’s uit reparatiehandleidingen en van opengemaakte toestellen. Afdekplaten en de draadloze oplader laten we meestal weg, anders zie je bijna niets.</p></li>
+      <li><h3 data-en="Some of it is an estimate">Een deel is een inschatting</h3><p data-en="Some chips sit under a metal cover, so their exact spot is usually a guess. Serial numbers and codes are made up.">Sommige chips zitten onder een metalen kap. Waar precies, is meestal een inschatting. Serienummers en codes zijn verzonnen.</p></li>
+    </ul></div>
+</div></section>
+
+<section id="toestellen" class="mat"><div class="in">
+  <h2 data-en="Is yours one of the 71?">Zit die van jou bij de 71?</h2>
+  <p class="lead" style="margin-bottom:0" data-en="Tap a phone to put it on the workbench above. Not listed? Then the app shows a standard phone with the name of your model.">Tik op een telefoon en hij ligt hierboven op het werkblad. Staat hij er niet bij, dan toont de app een standaardtelefoon met de naam van jouw model.</p>
+  <div id="merken" role="group" aria-label="Merk" data-en-aria-label="Brand"></div>
+  <div id="rek"></div>
+</div></section>
+
+<section><div class="in gr">
+  <div><h2 data-en="On your own phone">Op je eigen telefoon</h2>
+    <p class="lead" data-en="The app recognises your phone and puts it on the workbench straight away. The app itself is in Dutch.">De app herkent je toestel en legt het meteen voor je klaar.</p>
+    <ul class="feit">
+      <li><h3 data-en="Settings on the phone itself">Instellingen op de telefoon zelf</h3><p data-en="Tap the gear and the phone on the workbench turns its screen towards you. That is where you change things.">Tik op het tandwiel en de telefoon op het werkblad draait zijn scherm naar je toe. Daarop stel je alles in.</p></li>
+      <li><h3 data-en="Also shows how warm it is">Ook te zien: hoe warm hij is</h3><p data-en="Your battery’s temperature is measured. Other parts are usually an estimate, marked with ±. You can put it in a widget or get a warning. iPhones are there to look at only.">Van je batterij is dat gemeten. De rest is meestal geschat, en dan staat er ± bij. Het kan ook in een widget of als waarschuwing. iPhones kun je alleen bekijken.</p></li>
+      <li><h3 data-en="Your readings stay on your phone">Je metingen blijven op je telefoon</h3><p data-en="The app only uses the internet to check for and download a new version. You can turn off the automatic check.">De app gebruikt internet alleen om te kijken of er een nieuwe versie is en die op te halen. Het automatisch kijken kun je uitzetten.</p></li>
+    </ul></div>
+  <div class="app"><img src="app-binnenin.webp" width="720" height="1560" loading="lazy" alt="De app met een opengemaakte Fairphone op eikenhout" data-en-alt="The app with an opened Fairphone on oak"><img src="app-buiten.webp" width="720" height="1560" loading="lazy" alt="De app met een Galaxy Z Fold8 op marmer" data-en-alt="The app with a Galaxy Z Fold8 on marble"></div>
+</div></section>
+
+<section id="installeren" class="vol"><div class="in">
+  <h2 data-en="Install on Android">Installeren op Android</h2>
+  <ol class="stap">
+    <li><h3 data-en="Download the app">Download de app</h3><p data-en="Do this on your phone. You need Android 8 or newer.">Doe dat op je telefoon. Je hebt Android 8 of nieuwer nodig.</p></li>
+    <li><h3 data-en="Open the file">Open het bestand</h3><p data-en="Android asks whether your browser may install apps. Allow it.">Android vraagt of je browser apps mag installeren. Sta dat toe.</p></li>
+    <li><h3 data-en="Tap Install">Tik op Installeren</h3><p data-en="When there is a new version, the app will tell you.">Is er later een nieuwe versie, dan zie je dat in de app.</p></li>
+  </ol>
+  <p class="sam" data-en="Using a Samsung and it won't install? Turn off Auto Blocker for a moment under Settings, Security and privacy. Turn it back on afterwards.">Heb je een Samsung en lukt het niet? Zet Automatische blokkering even uit bij Instellingen, Beveiliging en privacy. Zet hem daarna weer aan.</p>
+  <a class="btn" href="https://raw.githubusercontent.com/Plonqi/graadje/main/uitgave/Graadje.apk" data-en="Download Graadje">Download Graadje</a>
+</div></section>
+</main>
+<footer><div class="in"><p data-en="Brand names belong to their owners. Graadje is not affiliated with these manufacturers.">Merknamen zijn van hun eigenaren. Graadje is niet verbonden aan deze fabrikanten.</p><div><a href="../" data-en="Home">Startpagina</a><a href="https://github.com/Plonqi/graadje" data-en="Graadje on GitHub">Graadje op GitHub</a></div></div></footer>
+<script>
+{
+// id, naam en 1 als hij kan klappen
+const MERKEN={
+Samsung:[["s26-ultra","Galaxy S26 Ultra"],["s26-plus","Galaxy S26+"],["s26","Galaxy S26"],["s26-fe","Galaxy S26 FE"],["z-fold8-ultra","Galaxy Z Fold8 Ultra",1],["z-fold8","Galaxy Z Fold8",1],["z-flip8","Galaxy Z Flip8",1],["z-fold7","Galaxy Z Fold7",1],["z-flip7","Galaxy Z Flip7",1],["z-flip7-fe","Galaxy Z Flip7 FE",1],["s25-ultra","Galaxy S25 Ultra"],["s25-plus","Galaxy S25+"],["s25","Galaxy S25"],["s24-ultra","Galaxy S24 Ultra"],["s24-plus","Galaxy S24+"],["s24","Galaxy S24"],["s23-ultra","Galaxy S23 Ultra"],["s23","Galaxy S23"],["a57","Galaxy A57"],["a56","Galaxy A56"],["a55","Galaxy A55"],["a16","Galaxy A16"]],
+Google:[["pixel-10-pro-xl","Pixel 10 Pro XL"],["pixel-10-pro","Pixel 10 Pro"],["pixel-10","Pixel 10"],["pixel-10-pro-fold","Pixel 10 Pro Fold",1],["pixel-10a","Pixel 10a"],["pixel-9-pro-xl","Pixel 9 Pro XL"],["pixel-9-pro","Pixel 9 Pro"],["pixel-9","Pixel 9"],["pixel-9a","Pixel 9a"],["pixel-8-pro","Pixel 8 Pro"],["pixel-8","Pixel 8"]],
+Apple:[["iphone-18-pro-max","iPhone 18 Pro Max"],["iphone-18-pro","iPhone 18 Pro"],["iphone-duo","iPhone Duo",1],["iphone-17-pro-max","iPhone 17 Pro Max"],["iphone-17-pro","iPhone 17 Pro"],["iphone-air","iPhone Air"],["iphone-17","iPhone 17"],["iphone-17e","iPhone 17e"],["iphone-16-pro-max","iPhone 16 Pro Max"],["iphone-16-pro","iPhone 16 Pro"],["iphone-16-plus","iPhone 16 Plus"],["iphone-16","iPhone 16"],["iphone-16e","iPhone 16e"],["iphone-15-pro-max","iPhone 15 Pro Max"],["iphone-15-pro","iPhone 15 Pro"],["iphone-15-plus","iPhone 15 Plus"],["iphone-15","iPhone 15"],["iphone-14-pro-max","iPhone 14 Pro Max"],["iphone-14-pro","iPhone 14 Pro"],["iphone-14-plus","iPhone 14 Plus"],["iphone-14","iPhone 14"]],
+OnePlus:[["oneplus-15","OnePlus 15"],["oneplus-15r","OnePlus 15R"],["oneplus-13","OnePlus 13"],["oneplus-13r","OnePlus 13R"],["oneplus-12","OnePlus 12"],["oneplus-nord-5","OnePlus Nord 5"],["oneplus-nord-ce5","OnePlus Nord CE5"]],
+Oppo:[["find-x10-pro-max","Find X10 Pro Max"],["find-x10","Find X10"],["find-x9-ultra","Find X9 Ultra"],["find-x9-pro","Find X9 Pro"],["find-x9","Find X9"]],
+Xiaomi:[["xiaomi-15","Xiaomi 15"],["xiaomi-14","Xiaomi 14"]],
+Nothing:[["nothing-3a","Nothing Phone (3a)"]],
+Fairphone:[["fairphone-6","Fairphone (Gen. 6)"],["fairphone-5","Fairphone 5"]]
+};
+const BLADEN={blauw:['Blauwe mat','Blue mat'],eiken:['Eikenhout','Oak'],marmer:['Marmer','Marble'],snijmat:['Snijmat','Cutting mat'],leisteen:['Leisteen','Slate'],leer:['Leer','Leather']};
+const DELEN={soc:['Processor','Processor','Rekent alles uit wat je telefoon doet.','Does all the calculating your phone needs.'],memory:['Geheugen','Memory','Onthoudt waar je open apps mee bezig zijn.','Remembers what your open apps are doing.'],modem:['Modem','Modem','Regelt 4G, 5G en wifi.','Handles 4G, 5G and wifi.'],camera:['Camera’s','Cameras','Elke lens heeft een eigen sensor eronder.','Each lens has its own sensor underneath.'],battery:['Batterij','Battery','Het grootste onderdeel van bijna elke telefoon.','The largest part of almost every phone.'],speaker:['Luidspreker','Speaker','Zit meestal onderin, naast de laadpoort.','Usually sits at the bottom, next to the charging port.'],port:['Laadpoort','Charging port','Voor opladen en gegevens.','For charging and data.']};
+const $=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const nu={id:'s26-ultra',kleur:0,blad:'blauw',binnen:true,merk:'Samsung',deel:null};
+let stage=null,K=null;
+const naam=id=>Object.values(MERKEN).flat().find(m=>m[0]===id)[1];
+
+$('model').innerHTML=Object.entries(MERKEN).map(([m,l])=>`<optgroup label="${m}">${l.map(([i,n])=>`<option value="${i}">${n}</option>`).join('')}</optgroup>`).join('');
+$('merken').innerHTML=Object.keys(MERKEN).map(m=>`<button class="k" data-m="${m}">${m}</button>`).join('');
+$('namen').innerHTML=Object.keys(DELEN).map(d=>`<button data-d="${d}" hidden></button>`).join('');
+
+const rek=()=>{
+  for(const b of $('merken').children)b.setAttribute('aria-pressed',b.dataset.m===nu.merk);
+  $('rek').scrollLeft=0;
+  $('rek').innerHTML=MERKEN[nu.merk].map(([i,n])=>`<button data-i="${i}"><img src="modellen/${i}.webp" alt="" loading="lazy"><span>${n}</span></button>`).join('');
+};
+const teksten=()=>{
+  for(const b of $('namen').children)b.textContent=tekst(...DELEN[b.dataset.d]);
+  $('bladen').innerHTML=Object.entries(BLADEN).map(([i,n])=>`<button class="stip" data-b="${i}" aria-pressed="${i===nu.blad}" aria-label="${tekst(...n)}" title="${tekst(...n)}"><i style="background-image:url(mat/${i}.webp)"></i></button>`).join('');
+  knoppen();
+};
+const knoppen=()=>{
+  $('buiten').setAttribute('aria-pressed',!nu.binnen);$('binnen').setAttribute('aria-pressed',nu.binnen);
+  const ph=K?.phoneById(nu.id);
+  $('kleuren').innerHTML=(ph?.colors??[]).map((c,i)=>`<button class="stip" data-k="${i}" aria-pressed="${i===nu.kleur}" aria-label="${c.name}" title="${c.name}"><i style="background:${c.top??c.back}"></i></button>`).join('');
+  $('klap').hidden=!stage?.phone?.fold;$('klap').textContent=stage?.unfolded?tekst('Dichtklappen','Fold'):tekst('Openklappen','Unfold');
+  const d=DELEN[nu.deel];
+  $('zeg').textContent=d?`${tekst(d[0],d[1])}: ${tekst(d[2],d[3]).replace(/^./,c=>c.toLowerCase())}`:!K?tekst('De draaibare telefoon wordt geladen.','Loading the phone you can turn.'):!stage?tekst('Je browser kan geen 3D tonen. In de app werkt het wel.','Your browser can’t show 3D.'):nu.binnen?tekst('Sleep om te draaien. Tik op een naam voor uitleg.','Drag to turn. Tap a name to learn more.'):tekst('Sleep om te draaien.','Drag to turn.');
+  $('hoe').textContent=K?tekst(K.how(ph),`The ${ph.name} is measured from product photos, and the inside is redrawn from photos in repair manuals or of an opened phone. Some covers are left out. Where the chips sit under their covers is usually an estimate.`):'';
+};
+
+// Namen bij de onderdelen; ze duwen elkaar opzij als ze te dicht op elkaar zitten
+const plaats=()=>{
+  if(!stage?.phone)return;
+  const W=$('podium').clientWidth,H=$('podium').clientHeight,zien=nu.binnen&&stage.partness>.25&&stage.now.open>.6,l=[];
+  for(const b of $('namen').children){
+    const p=zien&&stage.where(b.dataset.d);b.hidden=!p;if(!p)continue;
+    b.setAttribute('aria-pressed',b.dataset.d===nu.deel);l.push({b,x:p.x,y:p.y,w:b.offsetWidth,h:b.offsetHeight});
+  }
+  for(let n=0;n<30;n++){let stil=true;
+    for(let i=0;i<l.length;i++)for(let j=i+1;j<l.length;j++){
+      const a=l[i],c=l[j],ox=(a.w+c.w)/2+6-Math.abs(c.x-a.x),oy=(a.h+c.h)/2+6-Math.abs(c.y-a.y);
+      if(ox<=0||oy<=0)continue;stil=false;
+      if(oy<=ox){const s=(c.y<a.y?-1:1)*oy/2;a.y-=s;c.y+=s}else{const s=(c.x<a.x?-1:1)*ox/2;a.x-=s;c.x+=s}
+    }
+    for(const q of l){q.x=Math.min(W-6-q.w/2,Math.max(6+q.w/2,q.x));q.y=Math.min(H-6-q.h/2,Math.max(6+q.h/2,q.y))}
+    if(stil)break}
+  for(const {b,x,y,w,h} of l)b.style.transform=`translate(${(x-w/2).toFixed(1)}px,${(y-h/2).toFixed(1)}px)`;
+};
+
+let gelegd='';
+const leg=()=>{ // het werkblad achter de telefoon
+  if(!K)return;
+  const w=$('werk').clientWidth,h=$('werk').clientHeight,p=$('podium').getBoundingClientRect(),o=$('werk').getBoundingClientRect(),top=p.top-o.top,foot=p.bottom-o.top;
+  const key=[w,h,nu.blad,Math.round(top)].join();if(key===gelegd)return;gelegd=key;
+  const ph=stage?.phone?.size??{W:78,H:163},hoog=stage?.scale()??p.height*.9,g=K.groundById(nu.blad);
+  K.paintMat($('blad'),w,h,{ground:g,top,foot,phone:{x:p.left-o.left+p.width/2,y:top+p.height/2,w:hoog*ph.W/ph.H,h:hoog}},()=>key===gelegd)
+    .then(ok=>{if(!ok)return;$('werk').style.background=g.color;$('werk').classList.toggle('wit',['snijmat','leisteen','leer'].includes(nu.blad));stage?.setGround(g)}).catch(()=>{gelegd=''});
+};
+const kies=(id,kleur=0)=>{
+  const ander=id!==nu.id;nu.id=id;nu.kleur=kleur;$('model').value=id;
+  if(ander)nu.deel=null;
+  if(stage){const ph=K.phoneById(id);stage.setPhone(ph,ph.colors[kleur],{keepPose:!ander});stage.select(nu.deel);stage.setView(nu.binnen?'inside':'outside')}
+  else if(K){$('foto').src=`modellen/${id}.webp`;$('foto').alt=naam(id)}
+  knoppen();
+};
+const wijs=d=>{nu.deel=d;stage?.select(d);knoppen();plaats()};
+const kijk=b=>{nu.binnen=b;if(!b)wijs(null);stage?.setView(b?'inside':'outside');knoppen()};
+
+$('model').addEventListener('change',e=>kies(e.target.value));
+$('buiten').addEventListener('click',()=>kijk(false));$('binnen').addEventListener('click',()=>kijk(true));
+$('om').addEventListener('click',()=>stage?.flip());
+$('klap').addEventListener('click',()=>{stage.setFold(!stage.unfolded);knoppen()});
+$('namen').addEventListener('click',e=>{const d=e.target.dataset.d;if(d)wijs(d===nu.deel?null:d)});
+$('kleuren').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=+b.dataset.k;kies(nu.id,k);$('kleuren').children[k].focus({preventScroll:true})});
+$('bladen').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;nu.blad=b.dataset.b;for(const x of $('bladen').children)x.setAttribute('aria-pressed',x===b);leg()});
+$('merken').addEventListener('click',e=>{const m=e.target.dataset.m;if(m){nu.merk=m;rek()}});
+$('rek').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;kies(b.dataset.i);$('werk').scrollIntoView()});
+// Het muiswiel scrolt de pagina; zoomen gaat met ctrl erbij of door te knijpen op een touchpad
+$('podium').parentNode.addEventListener('wheel',e=>{if(!e.ctrlKey)e.stopPropagation()},true);
+document.addEventListener('taal',teksten);
+rek();$('model').value=nu.id;teksten();
+
+// De 3D-telefoon komt pas na de rest van de pagina
+const start=()=>{const s=document.createElement('script');s.src='kijker.min.js';s.onload=()=>{
+  K=window.Kijker;
+  try{
+    $('telefoon').hidden=false;
+    stage=new K.Stage($('telefoon'),{reducedMotion:calm,ground:K.groundById('blauw'),onFrame:plaats,onPick:d=>{if(!d||DELEN[d])wijs(d===nu.deel?null:d)}});
+    stage.heatTex.image.data.fill(0);stage.heatTex.needsUpdate=true;stage.heatTex2.image.data.fill(0);stage.heatTex2.needsUpdate=true; // geen warmte op deze pagina
+    stage.margin={top:16,bottom:16,left:0,right:0};
+    const ph=K.phoneById(nu.id);stage.setPhone(ph,ph.colors[nu.kleur]);stage.setView(nu.binnen?'inside':'outside',true);
+    $('foto').hidden=true;
+  }catch{stage=null;$('telefoon').hidden=true;for(const i of ['buiten','binnen','om'])$(i).hidden=true}
+  knoppen();leg();new ResizeObserver(leg).observe($('werk'));
+};document.body.append(s)};
+if(document.readyState==='complete')start();else addEventListener('load',start);
+
+// Het versienummer staat bij de app zelf
+fetch('https://raw.githubusercontent.com/Plonqi/graadje/main/uitgave/versie.json').then(r=>r.json()).then(v=>{if(/^[\d.]+$/.test(v.versie)){const zet=()=>{$('versie').textContent=tekst(', versie ',', version ')+v.versie};zet();document.addEventListener('taal',zet)}}).catch(()=>{});
+}
+</script>
+</body>
+</html>
