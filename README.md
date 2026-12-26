@@ -10,7 +10,6 @@ Elke pagina werkt in beide talen via `taal.js`. Het Nederlands staat gewoon in d
 
 ```html
 <script src="/taal.js"></script>            <!-- in de head -->
-<button type="button" data-taalknop hidden></button>   <!-- de taalknop, in het menu -->
 
 <h2 data-en="Hello">Hallo</h2>
 <img src="x.webp" alt="Een varken" data-en-alt="A pig">
@@ -18,6 +17,6 @@ Elke pagina werkt in beide talen via `taal.js`. Het Nederlands staat gewoon in d
 
 - `data-en` vervangt alle tekst in het element. Zet hem dus op het binnenste element en niet op iets met een link of `<b>` erin; splits zo'n zin met `<span>`.
 - Attributen: `data-en-alt`, `data-en-aria-label`, `data-en-content`, `data-en-href` en `data-en-title`. De `<title>` krijgt een gewone `data-en`.
-- Maakt een script teksten? Gebruik `tekst('Hallo', 'Hello')` en teken opnieuw bij `document.addEventListener('taal', ...)`.
-- De taal is die van een link met `?taal=en` of `?taal=nl`, anders de laatste keuze (die geldt voor de hele site), anders die van de browser: Nederlands of anders Engels.
+- Maakt een script teksten? Gebruik `tekst('Hallo', 'Hello')`.
+- De taal gaat vanzelf, zonder knop: die van de browser, Nederlands of anders Engels. Een link met `?taal=en` of `?taal=nl` gaat voor, handig om te delen of te testen.
 - Nieuwe tekst? Schrijf hem altijd in beide talen.

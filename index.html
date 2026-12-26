@@ -26,7 +26,7 @@ a{color:inherit}:focus-visible{outline:3px solid currentColor;outline-offset:3px
 .in{max-width:1240px;margin:auto;padding-inline:max(5vw,16px)}
 header .in{display:flex;align-items:center;justify-content:space-between;gap:8px 20px;min-height:64px;flex-wrap:wrap}
 h1{font-size:20px;font-weight:800;letter-spacing:-.02em}
-nav{display:flex;gap:4px;margin-inline:-10px}nav a,nav button{padding:10px;border:0;background:none;color:inherit;text-decoration:none;font:600 16px/1.55 Jakarta,system-ui,sans-serif;cursor:pointer}nav button{border-radius:99px;box-shadow:inset 0 0 0 1.5px var(--line);padding-inline:14px;margin-left:6px}nav a:hover,nav button:hover{text-decoration:underline}
+nav{display:flex;gap:4px;margin-inline:-10px}nav a{padding:10px;text-decoration:none;font-weight:600;font-size:16px}nav a:hover{text-decoration:underline}
 .btn{display:inline-flex;align-items:center;min-height:48px;padding:10px 22px;border:0;border-radius:99px;background:var(--btn);color:var(--btnink);font:700 16px/1.2 Jakarta,system-ui,sans-serif;text-decoration:none;cursor:pointer}
 .btn:hover{opacity:.86}.btn.b{background:light-dark(#ffffffb8,#ffffff24);color:inherit}
 .rij{display:flex;flex-wrap:wrap;gap:10px}
@@ -159,7 +159,7 @@ header .in{padding-block:8px 2px}}
       <!-- Galaxy: op een maantje voor een draaiend sterrenstelsel -->
       
   </svg>
-<header><div class="in"><h1 data-en="Apps by Plonqi">Apps van Plonqi</h1><nav aria-label="Menu"><a href="#knorrie">Knorrie</a><a href="#graadje">Graadje</a><a href="#installeren" data-en="Install">Installeren</a><button type="button" data-taalknop hidden></button></nav></div></header>
+<header><div class="in"><h1 data-en="Apps by Plonqi">Apps van Plonqi</h1><nav aria-label="Menu"><a href="#knorrie">Knorrie</a><a href="#graadje">Graadje</a><a href="#installeren" data-en="Install">Installeren</a></nav></div></header>
 <main>
 <div class="duo">
   <div class="wei"><svg class="scene s-l" aria-hidden="true"><use href="#scene-light"/></svg><svg class="scene s-d" aria-hidden="true"><use href="#scene-dark"/></svg>
@@ -230,7 +230,7 @@ for(const n of ['leeg','beetje','goed','rijk','goud'])new Image().src=`varken-${
 let b=3;
 const toon=()=>{const [f,t]=stand(b);$('vark').src=`varken-${f}.webp`;$('hoe').textContent=t;$('bedrag').textContent=tekst('€ ','€')+b.toLocaleString(tekst('nl-NL','en-GB'))};
 $('munten').addEventListener('click',e=>{const k=e.target.closest('button');if(!k)return;b=+k.dataset.c?Math.min(b+ +k.dataset.c,9999):0;toon();const v=$('vark');v.classList.remove('hop');void v.offsetWidth;v.classList.add('hop')});
-document.addEventListener('taal',toon);toon();
+toon();
 }
 </script>
 </body>
