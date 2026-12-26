@@ -6,5 +6,6 @@ import { GROUNDS, groundById } from 'graadje/src/grounds.js';
 import { paintMat } from 'graadje/src/mat.js';
 import { glass, watchGlass } from 'graadje/src/glass.js';
 import { how } from 'graadje/src/how.js';
+import { Zweef } from './zweef.js';
 
-window.Kijker = { Stage, PHONES, phoneById, GROUNDS, groundById, paintMat, glass, watchGlass, how };
+window.Kijker = { Stage, PHONES, phoneById, GROUNDS, groundById, paintMat, glass, watchGlass, how, Zweef };

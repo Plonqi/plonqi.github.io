@@ -69,6 +69,12 @@ box-shadow:0 0 0 .5px #101c3821,0 1px 2px #101c3814,0 10px 28px -6px #101c3833,i
 #zeg{font-size:15px;line-height:1.45;color:var(--soft);min-height:2.9em}
 #paneel summary{cursor:pointer;font-weight:600;font-size:15px;padding-block:6px}#paneel details p{font-size:15px;line-height:1.5;color:var(--soft);}
 
+/* De telefoon zweeft uit elkaar terwijl je scrolt; bron/zweef.js doet het 3D-werk */
+#zweef{padding:0;height:560vh;position:relative}#zweef .plak{position:sticky;top:0;height:100vh;height:100svh;min-height:480px;overflow:hidden;background:linear-gradient(var(--dim),var(--dim)),var(--mat) url(../mat.webp) center/cover;color:var(--matink)}
+#zweef canvas{position:absolute;inset:0;width:100%;height:100%}
+#zweef .kreet{position:absolute;z-index:1;left:0;right:0;top:clamp(20px,5vh,56px);padding-inline:16px;text-align:center}
+.kreet.pop{animation:pop .55s cubic-bezier(.3,1.7,.5,1)}@keyframes pop{from{transform:translateY(26px) scale(.8);opacity:0}}
+
 section{padding-block:clamp(56px,8vw,110px)}
 .gr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,90px);align-items:center}
 .lead{margin:18px 0 28px;max-width:34em}
@@ -97,7 +103,7 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px 40
 #podium{height:clamp(420px,62svh,560px);margin-inline:-16px}#vlak{display:none}#paneel{margin-top:22px;padding:16px;border:0}#onder{display:block;position:absolute!important;inset:0;border-radius:30px}.k{padding-inline:8px;font-size:15px}
 .trio b{padding:9px 13px;font-size:15px}.trio{grid-template-columns:1fr 1fr}.trio .w{grid-column:1/-1;grid-row:1;width:62%;margin-inline:auto}}
 @media(max-width:340px){.kop h1{font-size:25px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#zweef{height:100vh}}
 </style>
 <script src="../taal.js?v=e282fa52"></script>
 <script src="../varken.js?v=44136826"></script>
@@ -123,6 +129,8 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px 40
     </div>
   </div>
 </div>
+
+<section id="zweef" data-rustig><div class="plak"><h2 class="kreet" data-en="Take the back off">Achterkant eraf</h2><canvas aria-hidden="true"></canvas></div></section>
 
 <section id="toestellen" class="mat"><div class="in">
   <h2 data-en="Pick one and take it apart">Kies er een en haal hem uit elkaar</h2>
@@ -233,8 +241,24 @@ const vloei=()=>{
   $('telefoon').addEventListener('webglcontextlost',()=>aan(false));$('telefoon').addEventListener('webglcontextrestored',()=>{aan(true);stage?.kick()});
 };
 
+// De telefoon die uit elkaar zweeft: het scrollen bepaalt hoe ver hij is
+const zweven=()=>{
+  const vak=$('zweef'),plak=vak.firstElementChild,titel=plak.querySelector('.kreet'),KREET=[[0,'Achterkant eraf','Take the back off'],[.27,'Alles zweeft los','Everything floats free'],[.68,'En weer in elkaar','And back together'],[.93,'Klik!','Click!']];
+  let z=null,was=0;
+  const waar=()=>{const r=vak.getBoundingClientRect();return Math.min(1,Math.max(0,-r.top/Math.max(1,r.height-plak.clientHeight)))};
+  const zeg=p=>{const i=KREET.findLastIndex(k=>p>=k[0]);if(i===was)return;titel.textContent=tekst(KREET[i][1],KREET[i][2]);titel.classList.remove('pop');void titel.offsetWidth;titel.classList.add('pop');if(i===3&&was===2)strooi(plak,.45,26);was=i};
+  const scrol=()=>{if(!z?.zien)return;const p=waar();z.zet(p);zeg(p)};
+  const bouw=()=>{try{
+    z=new K.Zweef(plak.querySelector('canvas'),{reducedMotion:calm,ground:K.groundById('blauw')});
+    const maat=()=>{z.margin={top:plak.clientHeight*.13,bottom:plak.clientHeight*.05,left:0,right:0};z.resize()};maat();new ResizeObserver(maat).observe(plak);
+    z.zet(calm?.56:waar(),true);if(calm)titel.textContent=tekst(KREET[1][1],KREET[1][2]);else addEventListener('scroll',scrol,{passive:true});
+  }catch(e){z=null;vak.hidden=true;console.warn(e)}};
+  new IntersectionObserver(([e])=>{if(e.isIntersecting&&!z&&!vak.hidden)bouw()},{rootMargin:'120% 0px'}).observe(vak);
+  new IntersectionObserver(([e])=>{if(z){z.zien=e.isIntersecting;if(!calm)scrol()}}).observe(plak);
+};
+
 // De 3D-telefoon komt pas na de rest van de pagina
-const start=()=>{const s=document.createElement('script');s.src='kijker.min.js?v=9ea52a30';s.onload=()=>{
+const start=()=>{const s=document.createElement('script');s.src='kijker.min.js?v=cf35200a';s.onload=()=>{
   K=window.Kijker;
   try{
     $('telefoon').hidden=false;
@@ -244,7 +268,7 @@ const start=()=>{const s=document.createElement('script');s.src='kijker.min.js?v
     const ph=K.phoneById(nu.id);stage.setPhone(ph,ph.colors[nu.kleur]);nu.binnen=calm;stage.setView(calm?'inside':'outside',true);if(!calm)setTimeout(()=>{if(vrij)kijk(true)},700);
     $('foto').hidden=true;
   }catch{stage=null;$('werk').classList.remove('vloeibaar');$('telefoon').hidden=true;for(const i of ['kant','om'])$(i).hidden=true}
-  knoppen();leg();const maat=new ResizeObserver(leg);maat.observe($('werk'));maat.observe($('podium'));
+  knoppen();leg();const maat=new ResizeObserver(leg);maat.observe($('werk'));maat.observe($('podium'));zweven();
 };document.body.append(s)};
 if(document.readyState==='complete')start();else addEventListener('load',start);
 

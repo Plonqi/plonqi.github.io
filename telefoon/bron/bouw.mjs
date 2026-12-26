@@ -33,7 +33,7 @@ const glasOpDePagina = {
   },
 };
 await build({
-  entryPoints: [`${page}/bron/kijker.js`], outfile: `${page}/kijker.min.js`, alias: { graadje: app }, plugins: [alleenDeze, glasOpDePagina],
+  entryPoints: [`${page}/bron/kijker.js`], outfile: `${page}/kijker.min.js`, alias: { graadje: app }, nodePaths: [`${app}/node_modules`], plugins: [alleenDeze, glasOpDePagina],
   bundle: true, minify: true, format: 'iife', target: ['chrome80', 'safari15'], loader: { '.webp': 'dataurl' }, charset: 'utf8', legalComments: 'eof', logLevel: 'error',
 });
 await mkdir(`${page}/mat`, { recursive: true });
