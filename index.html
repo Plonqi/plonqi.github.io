@@ -29,6 +29,7 @@ h1{font-size:20px;font-weight:800;letter-spacing:-.02em}
 nav{display:flex;gap:4px;margin-inline:-10px}nav a{padding:10px;text-decoration:none;font-weight:600;font-size:16px}nav a:hover{text-decoration:underline}
 .btn{display:inline-flex;align-items:center;min-height:48px;padding:10px 22px;border:0;border-radius:99px;background:var(--btn);color:var(--btnink);font:700 16px/1.2 Jakarta,system-ui,sans-serif;text-decoration:none;cursor:pointer}
 .btn:hover{opacity:.86}.btn.b{background:light-dark(#ffffffb8,#ffffff24);color:inherit}
+.meer{align-self:center;padding:12px 8px 12px 0;font-weight:600}
 .rij{display:flex;flex-wrap:wrap;gap:10px}
 
 .duo{display:grid;grid-template-columns:1fr 1fr;height:clamp(560px,calc(100svh - 64px),860px)}
@@ -178,7 +179,7 @@ header .in{padding-block:8px 2px}}
         <li><h3 data-en="On your home screen">Op je startscherm</h3><p data-en="The Android app has two widgets and a reminder on your pocket money day.">De Android-app heeft twee widgets en een herinnering op je zakgelddag.</p></li>
         <li><h3 data-en="Your savings stay with you">Je spaargeld blijft bij jou</h3><p data-en="They are kept on your own device. Want them on two devices? Then they are encrypted before they are sent.">Het staat op je eigen toestel. Wil je het op twee toestellen, dan gaat het versleuteld over.</p></li>
       </ul>
-      <div class="rij" style="margin-top:28px"><a class="btn" href="https://plonqi.github.io/Knorrie/">Open Knorrie</a><a class="btn b" href="https://plonqi.github.io/Knorrie/Knorrie.apk" data-en="Download for Android">Download voor Android</a></div>
+      <div class="rij" style="margin-top:28px"><a class="btn" href="https://plonqi.github.io/Knorrie/">Open Knorrie</a><a class="btn b" href="https://plonqi.github.io/Knorrie/Knorrie.apk" data-en="Download for Android">Download voor Android</a><a class="meer" href="spaarvarken/" data-en="More about Knorrie">Meer over Knorrie</a></div>
     </div>
     <div><div class="pot"><svg class="scene s-l" aria-hidden="true"><use href="#scene-light"/></svg><svg class="scene s-d" aria-hidden="true"><use href="#scene-dark"/></svg>
         <img id="vark" src="varken-beetje.webp" alt=""><div class="saldo" aria-live="polite"><small id="hoe"></small><span id="bedrag"></span></div></div>
@@ -213,10 +214,10 @@ header .in{padding-block:8px 2px}}
     <li><h3 data-en="Tap Install">Tik op Installeren</h3><p data-en="When there is a new version, the app will tell you.">Is er later een nieuwe versie, dan zie je dat in de app.</p></li>
   </ol>
   <p class="sam" data-en="Using a Samsung and it won't install? Turn off Auto Blocker for a moment under Settings, Security and privacy. Turn it back on afterwards. Knorrie also works without installing, right in your browser.">Heb je een Samsung en lukt het niet? Zet Automatische blokkering even uit bij Instellingen, Beveiliging en privacy. Zet hem daarna weer aan. Knorrie werkt ook zonder installeren, gewoon in je browser.</p>
-  <div class="rij"><a class="btn" href="https://plonqi.github.io/Knorrie/Knorrie.apk">Knorrie</a><a class="btn" href="https://raw.githubusercontent.com/Plonqi/graadje/main/uitgave/Graadje.apk">Graadje</a></div>
+  <div class="rij"><a class="btn" href="https://plonqi.github.io/Knorrie/Knorrie.apk">Knorrie</a><a class="btn" href="https://raw.githubusercontent.com/Plonqi/graadje/main/uitgave/Graadje.apk">Graadje</a><a class="meer" href="installeren.html" data-en="Full instructions">Uitgebreide uitleg</a></div>
 </div></section>
 </main>
-<footer><div class="in"><p data-en="Brand names belong to their owners. Graadje is not affiliated with these manufacturers.">Merknamen zijn van hun eigenaren. Graadje is niet verbonden aan deze fabrikanten.</p><div><a href="https://github.com/Plonqi/Knorrie" data-en="Knorrie on GitHub">Knorrie op GitHub</a><a href="https://github.com/Plonqi/graadje" data-en="Graadje on GitHub">Graadje op GitHub</a></div></div></footer>
+<footer><div class="in"><p data-en="Brand names belong to their owners. Graadje is not affiliated with these manufacturers.">Merknamen zijn van hun eigenaren. Graadje is niet verbonden aan deze fabrikanten.</p><div><a href="privacy.html">Privacy</a><a href="https://github.com/Plonqi/Knorrie" data-en="Knorrie on GitHub">Knorrie op GitHub</a><a href="https://github.com/Plonqi/graadje" data-en="Graadje on GitHub">Graadje op GitHub</a></div></div></footer>
 <script>
 {
 const $=i=>document.getElementById(i);
