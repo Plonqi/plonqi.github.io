@@ -67,7 +67,7 @@ figcaption{margin-top:14px;font-weight:600;font-size:15px}
 
 #knorrie{position:relative;background:var(--wei);color:var(--weiink)}
 .pot{position:relative;border-radius:32px;overflow:hidden;aspect-ratio:1/1.02;isolation:isolate;box-shadow:0 24px 50px -26px #0b332480}
-.pv{position:absolute;left:19%;bottom:21%;width:62%}.pv img{width:100%}
+.pv{position:absolute;left:19%;bottom:21%;width:62%}.pv img{width:100%}.pv .piggy-svg{transition-duration:.35s;transition-delay:0s}
 .saldo{position:absolute;inset:auto 0 0;text-align:center;padding:0 12px 3%;font-weight:800;font-size:clamp(34px,5vw,48px);line-height:1.1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
 .saldo.tik #bedrag{display:inline-block;animation:tik .4s cubic-bezier(.3,1.9,.5,1)}@keyframes tik{40%{transform:scale(1.28) rotate(-3deg)}}
 .saldo small{display:block;font-size:15px;font-weight:600;letter-spacing:0;line-height:1.4}
@@ -222,20 +222,38 @@ const v=Varken($('vark'),{stand:'low'}),saldo=$('bedrag').parentNode;
 let b=3,laat=3,loopt=0;
 const schrijf=n=>{$('bedrag').textContent=tekst('€ ','€')+Math.round(n).toLocaleString(tekst('nl-NL','en-GB'))};
 const toon=()=>{
-  $('hoe').textContent=stand(b)[1];
   if(stil){laat=b;schrijf(b);return}
   const van=laat,t0=performance.now();cancelAnimationFrame(loopt);
   const tel=t=>{const u=Math.min(1,Math.max(0,(t-t0)/700));laat=van+(b-van)*(1-(1-u)**3);schrijf(laat);if(u<1)loopt=requestAnimationFrame(tel)};loopt=requestAnimationFrame(tel);
   saldo.classList.remove('tik');void saldo.offsetWidth;saldo.classList.add('tik');
 };
+const geef=c=>{
+  const was=stand(b)[0];b=c?Math.min(b+c,9999):0;const nu=stand(b)[0];
+  if(c)v.eet(c===1?1:c===10?4:9);else v.schrik();
+  if(nu!==was)setTimeout(()=>{v.zet(stand(b)[0]);$('hoe').textContent=stand(b)[1];if(c){v.spring();strooi(v.vak,.3,22);if(stand(b)[0]==='gold')regen()}},c&&!stil?(c===10?850:1250):350);
+  toon();
+};
+schrijf(b);$('hoe').textContent=stand(b)[1];
+
+// De munten vallen vanzelf, tot hij van goud is; dan begint hij opnieuw. Zodra iemand tikt, houdt dat op en gaat het bedrag gewoon verder.
+const VANZELF=[1,1,1,10,10,10,50,50];
+let beurt=0,wacht=0,inBeeld=false,getikt=stil;
+const val=()=>{
+  clearTimeout(wacht);if(getikt||!inBeeld||document.hidden)return;
+  const c=VANZELF[beurt]||0;beurt=c?beurt+1:0;geef(c);
+  wacht=setTimeout(val,!c?1800:beurt===VANZELF.length?5000:c===1?1100:c===10?1700:2600);
+};
+const start=()=>{clearTimeout(wacht);if(!getikt&&inBeeld)wacht=setTimeout(val,700)};
+if(!stil){
+  saldo.setAttribute('aria-live','off');
+  new IntersectionObserver(([e])=>{inBeeld=e.isIntersecting;start()},{threshold:.4}).observe($('vark'));
+  document.addEventListener('visibilitychange',start);
+  $('vark').addEventListener('click',()=>{getikt=true;clearTimeout(wacht)});
+}
 $('munten').addEventListener('click',e=>{
   const k=e.target.closest('button');if(!k)return;
-  const c=+k.dataset.c,was=stand(b)[0];b=c?Math.min(b+c,9999):0;const nu=stand(b)[0];
-  if(c)v.eet(c===1?1:c===10?4:9);else v.schrik();
-  if(nu!==was)setTimeout(()=>{v.zet(stand(b)[0]);if(c){v.spring();strooi(v.vak,.3,22);if(stand(b)[0]==='gold')regen()}},c&&!stil?(c===10?850:1250):350);
-  toon();
+  getikt=true;clearTimeout(wacht);saldo.setAttribute('aria-live','polite');geef(+k.dataset.c);
 });
-schrijf(b);$('hoe').textContent=stand(b)[1];
 
 // 50+ telt op zodra je hem ziet
 if(!stil)new IntersectionObserver(([e],o)=>{if(!e.isIntersecting)return;o.disconnect();const t0=performance.now(),tel=t=>{const u=Math.min(1,Math.max(0,(t-t0)/1400));$('meer').textContent=Math.round(50*(1-(1-u)**3))+'+';if(u<1)requestAnimationFrame(tel)};requestAnimationFrame(tel)},{threshold:.5}).observe($('meer'));

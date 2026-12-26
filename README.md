@@ -42,6 +42,7 @@ De site hoort te leven: veel animaties en dingen om aan te raken, weinig tekst. 
 - `<canvas data-reeks="/reeks/nothing-3" data-aantal="36">` speelt de plaatjes `00.webp` tot `35.webp` af. Ze zijn gemaakt met het 3D-model uit de repository `graadje`, door `telefoon/bron/reeks.mjs`.
 - `data-reis="knorrie"` of `data-reis="telefoon"` op een knop: eerst de animatie, dan pas naar de pagina. Wat op beide pagina's `reis-knorrie` of `reis-telefoon` heet, vliegt mee. Browsers die dat niet kennen, gaan gewoon naar de pagina.
 - Heeft iemand op zijn toestel animaties uitgezet, dan staat alles stil en blijft alles werken.
+- Op de startpagina vallen de munten vanzelf in Knorrie (`VANZELF` in `index.html`), tot iemand op een knop of op Knorrie tikt. Buiten beeld en bij verminderde beweging gebeurt er niets.
 - De Knorrie-pagina (`spaarvarken/speel.js`) beweegt mee met het scrollen, zonder knoppen. Drie stukken blijven staan (`.vast` met `.plak` erin) en krijgen van `stuk(id, teken)` een getal van 0 tot 1 mee. Haltes, bedragen en teksten staan in `HALTES`, `WENS` en `BIJ`. De winkelstraat achter de spaardoelen wordt getekend in `spaarvarken/straat.js` (drie lagen die elk met een eigen snelheid schuiven). In de schermbeelden `thuis`, `overzicht` en `doelen` zijn bedragen, balken en grafieklijn weggehaald: `speel.js` tekent ze er bewegend overheen, in de maten van het plaatje (640 bij 1385). Maak je nieuwe schermbeelden, haal die plekken dan weer leeg.
 
 ## Voor elke commit
