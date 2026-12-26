@@ -2,11 +2,11 @@
 <html lang="nl">
 <head>
 <meta charset="utf-8">
-<title>Apps van Plonqi</title>
+<title data-en="Apps by Plonqi">Apps van Plonqi</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Knorrie is je digitale spaarvarken. Graadje laat zien hoe je telefoon er vanbinnen uitziet.">
-<meta property="og:title" content="Apps van Plonqi">
-<meta property="og:description" content="Knorrie is je digitale spaarvarken. Graadje laat zien hoe je telefoon er vanbinnen uitziet.">
+<meta name="description" content="Knorrie is je digitale spaarvarken. Graadje laat zien hoe je telefoon er vanbinnen uitziet." data-en-content="Knorrie is your digital piggy bank. Graadje shows you what your phone looks like inside.">
+<meta property="og:title" content="Apps van Plonqi" data-en-content="Apps by Plonqi">
+<meta property="og:description" content="Knorrie is je digitale spaarvarken. Graadje laat zien hoe je telefoon er vanbinnen uitziet." data-en-content="Knorrie is your digital piggy bank. Graadje shows you what your phone looks like inside.">
 <meta property="og:image" content="https://plonqi.github.io/varken-rijk.webp">
 <meta name="theme-color" content="#2ba3e3">
 <link rel="icon" href="knorrie-logo.png">
@@ -26,7 +26,7 @@ a{color:inherit}:focus-visible{outline:3px solid currentColor;outline-offset:3px
 .in{max-width:1240px;margin:auto;padding-inline:max(5vw,16px)}
 header .in{display:flex;align-items:center;justify-content:space-between;gap:8px 20px;min-height:64px;flex-wrap:wrap}
 h1{font-size:20px;font-weight:800;letter-spacing:-.02em}
-nav{display:flex;gap:4px;margin-inline:-10px}nav a{padding:10px;text-decoration:none;font-weight:600;font-size:16px}nav a:hover{text-decoration:underline}
+nav{display:flex;gap:4px;margin-inline:-10px}nav a,nav button{padding:10px;border:0;background:none;color:inherit;text-decoration:none;font:600 16px/1.55 Jakarta,system-ui,sans-serif;cursor:pointer}nav button{border-radius:99px;box-shadow:inset 0 0 0 1.5px var(--line);padding-inline:14px;margin-left:6px}nav a:hover,nav button:hover{text-decoration:underline}
 .btn{display:inline-flex;align-items:center;min-height:48px;padding:10px 22px;border:0;border-radius:99px;background:var(--btn);color:var(--btnink);font:700 16px/1.2 Jakarta,system-ui,sans-serif;text-decoration:none;cursor:pointer}
 .btn:hover{opacity:.86}.btn.b{background:light-dark(#ffffffb8,#ffffff24);color:inherit}
 .rij{display:flex;flex-wrap:wrap;gap:10px}
@@ -86,6 +86,7 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px 40
 header .in{padding-block:8px 2px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.pot img.hop{animation:none}}
 </style>
+<script src="taal.js"></script>
 </head>
 <body>
 <svg class="scene-defs" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">
@@ -158,78 +159,78 @@ header .in{padding-block:8px 2px}}
       <!-- Galaxy: op een maantje voor een draaiend sterrenstelsel -->
       
   </svg>
-<header><div class="in"><h1>Apps van Plonqi</h1><nav aria-label="Menu"><a href="#knorrie">Knorrie</a><a href="#graadje">Graadje</a><a href="#installeren">Installeren</a></nav></div></header>
+<header><div class="in"><h1 data-en="Apps by Plonqi">Apps van Plonqi</h1><nav aria-label="Menu"><a href="#knorrie">Knorrie</a><a href="#graadje">Graadje</a><a href="#installeren" data-en="Install">Installeren</a><button type="button" data-taalknop hidden></button></nav></div></header>
 <main>
 <div class="duo">
   <div class="wei"><svg class="scene s-l" aria-hidden="true"><use href="#scene-light"/></svg><svg class="scene s-d" aria-hidden="true"><use href="#scene-dark"/></svg>
-    <img class="vark" src="varken-rijk.webp" alt="Knorrie, een roze spaarvarken met een kroontje en een buik vol munten">
-    <div class="t"><h2>Knorrie</h2><p>Een spaarvarken dat blij wordt van je geld.</p><a class="btn" href="#knorrie">Maak kennis</a></div></div>
-  <div class="mat"><img class="tel" src="telefoon.webp" alt="Een opengemaakte telefoon met camera's, printplaat en batterij in beeld">
-    <div class="t"><h2>Graadje</h2><p>Maak je telefoon open zonder schroevendraaier.</p><a class="btn" href="#graadje">Kijk erin</a></div></div>
+    <img class="vark" src="varken-rijk.webp" alt="Knorrie, een roze spaarvarken met een kroontje en een buik vol munten" data-en-alt="Knorrie, a pink piggy bank with a crown and a belly full of coins">
+    <div class="t"><h2>Knorrie</h2><p data-en="A piggy bank that gets happy when you save.">Een spaarvarken dat blij wordt van je geld.</p><a class="btn" href="#knorrie" data-en="Meet Knorrie">Maak kennis</a></div></div>
+  <div class="mat"><img class="tel" src="telefoon.webp" alt="Een opengemaakte telefoon met camera's, printplaat en batterij in beeld" data-en-alt="An opened phone showing its cameras, circuit board and battery">
+    <div class="t"><h2>Graadje</h2><p data-en="Open up your phone without a screwdriver.">Maak je telefoon open zonder schroevendraaier.</p><a class="btn" href="#graadje" data-en="Look inside">Kijk erin</a></div></div>
 </div>
 
 <section id="knorrie">
   <div class="in gr">
-    <div><h2>Hoe meer je spaart, hoe blijer Knorrie</h2>
-      <p class="lead">Houd bij hoeveel geld je hebt, zonder het te onthouden of op te schrijven. Knorrie begint leeg en verdrietig, en knapt op van elke munt.</p>
+    <div><h2 data-en="The more you save, the happier Knorrie gets">Hoe meer je spaart, hoe blijer Knorrie</h2>
+      <p class="lead" data-en="Keep track of how much money you have, without remembering it or writing it down. Knorrie starts out empty and sad, and perks up with every coin.">Houd bij hoeveel geld je hebt, zonder het te onthouden of op te schrijven. Knorrie begint leeg en verdrietig, en knapt op van elke munt.</p>
       <ul class="feit">
-        <li><h3>Sparen voor iets leuks</h3><p>Zet meer doelen tegelijk neer. Met een datum erbij zegt Knorrie hoeveel je per week moet sparen.</p></li>
-        <li><h3>Op je startscherm</h3><p>De Android-app heeft twee widgets en een herinnering op je zakgelddag.</p></li>
-        <li><h3>Je spaargeld blijft bij jou</h3><p>Het staat op je eigen toestel. Wil je het op twee toestellen, dan gaat het versleuteld over.</p></li>
+        <li><h3 data-en="Save for something fun">Sparen voor iets leuks</h3><p data-en="Set several goals at once. Add a date and Knorrie tells you how much to save each week.">Zet meer doelen tegelijk neer. Met een datum erbij zegt Knorrie hoeveel je per week moet sparen.</p></li>
+        <li><h3 data-en="On your home screen">Op je startscherm</h3><p data-en="The Android app has two widgets and a reminder on your pocket money day.">De Android-app heeft twee widgets en een herinnering op je zakgelddag.</p></li>
+        <li><h3 data-en="Your savings stay with you">Je spaargeld blijft bij jou</h3><p data-en="They are kept on your own device. Want them on two devices? Then they are encrypted before they are sent.">Het staat op je eigen toestel. Wil je het op twee toestellen, dan gaat het versleuteld over.</p></li>
       </ul>
-      <div class="rij" style="margin-top:28px"><a class="btn" href="https://plonqi.github.io/Knorrie/">Open Knorrie</a><a class="btn b" href="https://plonqi.github.io/Knorrie/Knorrie.apk">Download voor Android</a></div>
+      <div class="rij" style="margin-top:28px"><a class="btn" href="https://plonqi.github.io/Knorrie/">Open Knorrie</a><a class="btn b" href="https://plonqi.github.io/Knorrie/Knorrie.apk" data-en="Download for Android">Download voor Android</a></div>
     </div>
     <div><div class="pot"><svg class="scene s-l" aria-hidden="true"><use href="#scene-light"/></svg><svg class="scene s-d" aria-hidden="true"><use href="#scene-dark"/></svg>
         <img id="vark" src="varken-beetje.webp" alt=""><div class="saldo" aria-live="polite"><small id="hoe"></small><span id="bedrag"></span></div></div>
-      <div class="rij knop" id="munten"><button class="btn" id="m1" data-c="1">+ € 1</button><button class="btn" id="m10" data-c="10">+ € 10</button><button class="btn" id="m50" data-c="50">+ € 50</button><button class="btn b" id="m0" data-c="0">Maak leeg</button></div>
+      <div class="rij knop" id="munten"><button class="btn" id="m1" data-c="1">+ € 1</button><button class="btn" id="m10" data-c="10">+ € 10</button><button class="btn" id="m50" data-c="50">+ € 50</button><button class="btn b" id="m0" data-c="0" data-en="Empty it">Maak leeg</button></div>
     </div>
   </div>
 </section>
 
 <section id="graadje" class="mat">
   <div class="in gr">
-    <div class="schuif"><img src="binnen.webp" alt="Het binnenwerk van een Galaxy S26 Ultra"><img class="bui" src="buiten.webp" alt="De achterkant van een Galaxy S26 Ultra"><i></i>
-      <input id="schuif" type="range" min="0" max="100" value="50" aria-label="Schuif de achterkant van de telefoon weg"></div>
-    <div><h2>Zo ziet je telefoon er vanbinnen uit</h2>
-      <p class="lead">Graadje herkent je toestel en zet het in 3D op je scherm. Draai het rond, zoom in en haal de achterkant eraf.</p>
+    <div class="schuif"><img src="binnen.webp" alt="Het binnenwerk van een Galaxy S26 Ultra" data-en-alt="The inside of a Galaxy S26 Ultra"><img class="bui" src="buiten.webp" alt="De achterkant van een Galaxy S26 Ultra" data-en-alt="The back of a Galaxy S26 Ultra"><i></i>
+      <input id="schuif" type="range" min="0" max="100" value="50" aria-label="Schuif de achterkant van de telefoon weg" data-en-aria-label="Slide the back of the phone away"></div>
+    <div><h2 data-en="This is what your phone looks like inside">Zo ziet je telefoon er vanbinnen uit</h2>
+      <p class="lead" data-en="Graadje recognises your phone and shows it in 3D. Turn it around, zoom in and take off the back.">Graadje herkent je toestel en zet het in 3D op je scherm. Draai het rond, zoom in en haal de achterkant eraf.</p>
       <ul class="feit">
-        <li><h3>71 modellen, stuk voor stuk nagetekend</h3><p>Van Samsung, Google, Apple, OnePlus, Oppo, Xiaomi, Nothing en Fairphone.</p></li>
-        <li><h3>In jouw kleur, op jouw werkblad</h3><p>Leg je telefoon op een reparatiemat, eikenhout, marmer, een snijmat, leisteen of leer.</p></li>
-        <li><h3>Vouwtelefoons klappen echt open</h3><p>Met het binnenscherm en beide helften van het binnenwerk.</p></li>
+        <li><h3 data-en="71 models, each recreated in detail">71 modellen, stuk voor stuk nagetekend</h3><p data-en="From Samsung, Google, Apple, OnePlus, Oppo, Xiaomi, Nothing and Fairphone.">Van Samsung, Google, Apple, OnePlus, Oppo, Xiaomi, Nothing en Fairphone.</p></li>
+        <li><h3 data-en="In your colour, on your surface">In jouw kleur, op jouw werkblad</h3><p data-en="Put your phone on a repair mat, oak, marble, a cutting mat, slate or leather.">Leg je telefoon op een reparatiemat, eikenhout, marmer, een snijmat, leisteen of leer.</p></li>
+        <li><h3 data-en="Foldables really unfold">Vouwtelefoons klappen echt open</h3><p data-en="With the inner screen and both halves of the inside.">Met het binnenscherm en beide helften van het binnenwerk.</p></li>
       </ul>
-      <p class="lead">Handig erbij: je ziet ook hoe warm je batterij is.</p>
+      <p class="lead" data-en="Also handy: you can see how warm your battery is. The app itself is in Dutch.">Handig erbij: je ziet ook hoe warm je batterij is.</p>
       <div class="rij"><a class="btn" href="https://raw.githubusercontent.com/Plonqi/graadje/main/uitgave/Graadje.apk">Download Graadje</a></div>
     </div>
   </div>
-  <div class="rek"><div class="scroll" tabindex="0" role="group" aria-label="Binnenwerk van zes telefoons" id="rek"></div></div>
+  <div class="rek"><div class="scroll" tabindex="0" role="group" aria-label="Binnenwerk van zes telefoons" data-en-aria-label="The inside of six phones" id="rek"></div></div>
 </section>
 
 <section id="installeren"><div class="in">
-  <h2>Installeren op Android</h2>
+  <h2 data-en="Install on Android">Installeren op Android</h2>
   <ol class="stap">
-    <li><h3>Download de app</h3><p>Doe dat op je telefoon. Je hebt Android 8 of nieuwer nodig.</p></li>
-    <li><h3>Open het bestand</h3><p>Android vraagt of je browser apps mag installeren. Sta dat toe.</p></li>
-    <li><h3>Tik op Installeren</h3><p>Is er later een nieuwe versie, dan zie je dat in de app.</p></li>
+    <li><h3 data-en="Download the app">Download de app</h3><p data-en="Do this on your phone. You need Android 8 or newer.">Doe dat op je telefoon. Je hebt Android 8 of nieuwer nodig.</p></li>
+    <li><h3 data-en="Open the file">Open het bestand</h3><p data-en="Android asks whether your browser may install apps. Allow it.">Android vraagt of je browser apps mag installeren. Sta dat toe.</p></li>
+    <li><h3 data-en="Tap Install">Tik op Installeren</h3><p data-en="When there is a new version, the app will tell you.">Is er later een nieuwe versie, dan zie je dat in de app.</p></li>
   </ol>
-  <p class="sam">Heb je een Samsung en lukt het niet? Zet Automatische blokkering even uit bij Instellingen, Beveiliging en privacy. Zet hem daarna weer aan. Knorrie werkt ook zonder installeren, gewoon in je browser.</p>
+  <p class="sam" data-en="Using a Samsung and it won't install? Turn off Auto Blocker for a moment under Settings, Security and privacy. Turn it back on afterwards. Knorrie also works without installing, right in your browser.">Heb je een Samsung en lukt het niet? Zet Automatische blokkering even uit bij Instellingen, Beveiliging en privacy. Zet hem daarna weer aan. Knorrie werkt ook zonder installeren, gewoon in je browser.</p>
   <div class="rij"><a class="btn" href="https://plonqi.github.io/Knorrie/Knorrie.apk">Knorrie</a><a class="btn" href="https://raw.githubusercontent.com/Plonqi/graadje/main/uitgave/Graadje.apk">Graadje</a></div>
 </div></section>
 </main>
-<footer><div class="in"><p>Merknamen zijn van hun eigenaren. Graadje is niet verbonden aan deze fabrikanten.</p><div><a href="https://github.com/Plonqi/Knorrie">Knorrie op GitHub</a><a href="https://github.com/Plonqi/graadje">Graadje op GitHub</a></div></div></footer>
+<footer><div class="in"><p data-en="Brand names belong to their owners. Graadje is not affiliated with these manufacturers.">Merknamen zijn van hun eigenaren. Graadje is niet verbonden aan deze fabrikanten.</p><div><a href="https://github.com/Plonqi/Knorrie" data-en="Knorrie on GitHub">Knorrie op GitHub</a><a href="https://github.com/Plonqi/graadje" data-en="Graadje on GitHub">Graadje op GitHub</a></div></div></footer>
 <script>
 {
 const $=i=>document.getElementById(i);
 $('rek').innerHTML=[['iphone-16','iPhone 16'],['pixel-10-pro','Pixel 10 Pro'],['z-fold8','Galaxy Z Fold8',1],['fairphone-6','Fairphone (Gen. 6)'],['nothing-3a','Nothing (3a)'],['find-x10','Oppo Find X10']]
-  .map(([f,n,w])=>`<figure${w?' class="w"':''}><img src="${f}.webp" alt="Binnenwerk van de ${n}"><figcaption>${n}</figcaption></figure>`).join('');
+  .map(([f,n,w])=>`<figure${w?' class="w"':''}><img src="${f}.webp" alt="Binnenwerk van de ${n}" data-en-alt="Inside the ${n}"><figcaption>${n}</figcaption></figure>`).join('');
 const s=$('schuif'),zet=()=>s.parentNode.style.setProperty('--x',s.value+'%');
 s.addEventListener('input',zet);zet();
 // Dezelfde grenzen als in de app.
-const stand=b=>b<=0?['leeg','Nog helemaal leeg']:b<5?['beetje','Het begin is er']:b<50?['goed','Dat gaat goed']:b<100?['rijk','Knorrie draagt een kroon']:['goud','Knorrie is van goud'];
+const stand=b=>b<=0?['leeg',tekst('Nog helemaal leeg','Completely empty')]:b<5?['beetje',tekst('Het begin is er','Off to a start')]:b<50?['goed',tekst('Dat gaat goed','Going well')]:b<100?['rijk',tekst('Knorrie draagt een kroon','Knorrie is wearing a crown')]:['goud',tekst('Knorrie is van goud','Knorrie is made of gold')];
 for(const n of ['leeg','beetje','goed','rijk','goud'])new Image().src=`varken-${n}.webp`;
 let b=3;
-const toon=()=>{const [f,t]=stand(b);$('vark').src=`varken-${f}.webp`;$('hoe').textContent=t;$('bedrag').textContent='€ '+b.toLocaleString('nl-NL')};
+const toon=()=>{const [f,t]=stand(b);$('vark').src=`varken-${f}.webp`;$('hoe').textContent=t;$('bedrag').textContent=tekst('€ ','€')+b.toLocaleString(tekst('nl-NL','en-GB'))};
 $('munten').addEventListener('click',e=>{const k=e.target.closest('button');if(!k)return;b=+k.dataset.c?Math.min(b+ +k.dataset.c,9999):0;toon();const v=$('vark');v.classList.remove('hop');void v.offsetWidth;v.classList.add('hop')});
-toon();
+document.addEventListener('taal',toon);toon();
 }
 </script>
 </body>
