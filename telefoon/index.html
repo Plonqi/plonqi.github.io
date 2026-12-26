@@ -74,7 +74,7 @@ section{padding-block:clamp(56px,8vw,110px)}
 .lead{margin:18px 0 28px;max-width:34em}
 .feit{display:grid;gap:20px;padding:0;list-style:none;max-width:34em}.feit p{margin-top:3px;color:var(--soft)}
 .open{width:min(100%,520px);margin:auto}
-.trio{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.75fr) minmax(0,1fr);gap:clamp(18px,4vw,60px);align-items:end;margin-top:36px}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,6vw,90px);align-items:end;max-width:980px;margin:36px auto 0}
 .trio button{display:block;padding:0;border:0;background:none;color:inherit;font:700 18px/1.3 Jakarta,system-ui,sans-serif;cursor:pointer;transition:transform .45s cubic-bezier(.3,1.7,.5,1)}
 .trio button:hover{transform:translateY(-12px) scale(1.04)}.trio b{display:table;position:relative;margin:-26px auto 0;padding:10px 20px;border-radius:24px;white-space:nowrap}
 .rl{display:block;position:relative}.rl img{width:100%}.rl canvas{position:absolute;inset:0}.speelt img{visibility:hidden}
@@ -95,13 +95,13 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px 40
 #werk .in{display:block;height:auto;padding-block:20px 20px}
 .kop h1{font-size:clamp(32px,9.4vw,40px)}.kop{color:inherit;height:128px;display:grid;grid-template-columns:minmax(0,1fr) auto;align-content:start;align-items:center;gap:10px}.kop p{grid-row:2;grid-column:1/-1;margin:0;font-size:17px;max-width:235px}.haal small,.ruim{display:none}
 #podium{height:clamp(420px,62svh,560px);margin-inline:-16px}#vlak{display:none}#paneel{margin-top:22px;padding:16px;border:0}#onder{display:block;position:absolute!important;inset:0;border-radius:30px}.k{padding-inline:8px;font-size:15px}
-.trio b{padding:9px 13px;font-size:15px}.trio{grid-template-columns:1fr 1fr}.trio .w{grid-column:1/-1;grid-row:1}}
+.trio b{padding:9px 13px;font-size:15px}.trio{grid-template-columns:1fr 1fr}.trio .w{grid-column:1/-1;grid-row:1;width:62%;margin-inline:auto}}
 @media(max-width:340px){.kop h1{font-size:25px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 <script src="../taal.js?v=e282fa52"></script>
 <script src="../varken.js?v=44136826"></script>
-<script src="../leven.js?v=0643e3f2"></script>
+<script src="../leven.js?v=bf0ef8c6"></script>
 </head>
 <body>
 <header class="menu" data-kleur="graadje"><div><a class="thuis" href="/" aria-label="Plonqi"><span>P</span><span>l</span><span class="o">o</span><span>n</span><span>q</span><span>i</span></a><nav aria-label="Menu"><a href="/spaarvarken/">Knorrie</a><a href="/telefoon/" aria-current="page">Graadje</a><a href="/installeren.html" data-en="Install">Installeren</a><a href="/privacy.html">Privacy</a></nav></div></header>
@@ -127,9 +127,9 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px 40
 <section id="toestellen" class="mat"><div class="in">
   <h2 data-en="Pick one and take it apart">Kies er een en haal hem uit elkaar</h2>
   <div class="trio" id="rek">
-    <button data-i="s26-ultra" aria-label="Galaxy S26 Ultra"><span class="rl"><img src="../reeks/s26-ultra/25.webp" alt="" loading="lazy"><canvas data-reeks="../reeks/s26-ultra" data-aantal="26" width="440" height="847"></canvas></span><b class="glas pil">Galaxy S26 Ultra</b></button>
-    <button data-i="z-fold8" class="w" aria-label="Galaxy Z Fold8"><span class="rl"><img src="../reeks/z-fold8/21.webp" alt="" loading="lazy"><canvas data-reeks="../reeks/z-fold8" data-aantal="22" width="640" height="581"></canvas></span><b class="glas pil">Galaxy Z Fold8</b></button>
-    <button data-i="pixel-10-pro" aria-label="Pixel 10 Pro"><span class="rl"><img src="../reeks/pixel-10-pro/21.webp" alt="" loading="lazy"><canvas data-reeks="../reeks/pixel-10-pro" data-aantal="22" width="340" height="675"></canvas></span><b class="glas pil">Pixel 10 Pro</b></button>
+    <button data-i="iphone-17-pro" aria-label="iPhone 17 Pro" class="w"><span class="rl"><img src="../reeks/iphone-17-pro/00.webp" alt="" loading="lazy"><canvas data-reeks="../reeks/iphone-17-pro" data-aantal="36" width="360" height="720"></canvas></span><b class="glas pil">iPhone 17 Pro</b></button>
+    <button data-i="s26-ultra" aria-label="Galaxy S26 Ultra"><span class="rl"><img src="../reeks/s26-ultra/35.webp" alt="" loading="lazy"><canvas data-reeks="../reeks/s26-ultra" data-aantal="36" width="440" height="880"></canvas></span><b class="glas pil">Galaxy S26 Ultra</b></button>
+    <button data-i="nothing-3" aria-label="Nothing Phone (3)"><span class="rl"><img src="../reeks/nothing-3/00.webp" alt="" loading="lazy"><canvas data-reeks="../reeks/nothing-3" data-aantal="36" width="360" height="720"></canvas></span><b class="glas pil">Nothing Phone (3)</b></button>
   </div>
 </div></section>
 
@@ -146,7 +146,7 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px 40
 <script>
 {
 // Een voorproefje: deze drie zitten in kijker.min.js. Hou de lijst gelijk aan TOESTELLEN in bron/bouw.mjs.
-const TOESTELLEN={'s26-ultra':'Galaxy S26 Ultra','z-fold8':'Galaxy Z Fold8','pixel-10-pro':'Pixel 10 Pro'};
+const TOESTELLEN={'iphone-17-pro':'iPhone 17 Pro','s26-ultra':'Galaxy S26 Ultra','nothing-3':'Nothing Phone (3)'};
 const BLADEN={blauw:['Blauwe mat','Blue mat'],eiken:['Eikenhout','Oak'],marmer:['Marmer','Marble'],snijmat:['Snijmat','Cutting mat'],leisteen:['Leisteen','Slate'],leer:['Leer','Leather']};
 const DELEN={soc:['Processor','Processor','Rekent alles uit wat je telefoon doet.','Does all the calculating your phone needs.'],memory:['Geheugen','Memory','Onthoudt waar je open apps mee bezig zijn.','Remembers what your open apps are doing.'],modem:['Modem','Modem','Regelt 4G, 5G en wifi.','Handles 4G, 5G and wifi.'],camera:['Camera’s','Cameras','Elke lens heeft een eigen sensor eronder.','Each lens has its own sensor underneath.'],battery:['Batterij','Battery','Het grootste onderdeel van bijna elke telefoon.','The largest part of almost every phone.'],speaker:['Luidspreker','Speaker','Zit meestal onderin, naast de laadpoort.','Usually sits at the bottom, next to the charging port.'],port:['Laadpoort','Charging port','Voor opladen en gegevens.','For charging and data.']};
 const $=i=>document.getElementById(i),donker=matchMedia('(prefers-color-scheme: dark)'),calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -234,7 +234,7 @@ const vloei=()=>{
 };
 
 // De 3D-telefoon komt pas na de rest van de pagina
-const start=()=>{const s=document.createElement('script');s.src='kijker.min.js?v=e5bbfee0';s.onload=()=>{
+const start=()=>{const s=document.createElement('script');s.src='kijker.min.js?v=9ea52a30';s.onload=()=>{
   K=window.Kijker;
   try{
     $('telefoon').hidden=false;

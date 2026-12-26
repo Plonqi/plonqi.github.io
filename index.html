@@ -60,7 +60,7 @@ section{padding-block:clamp(56px,8vw,110px)}
 .schuif i::after{content:"";position:absolute;top:50%;left:50%;width:44px;height:44px;margin:-22px;border-radius:50%;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2303192a' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 7-5 5 5 5M15 7l5 5-5 5'/%3E%3C/svg%3E") center/26px no-repeat;box-shadow:0 3px 10px #02304f66}
 .schuif input{position:absolute;inset:0 -14px;width:calc(100% + 28px);height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
 .schuif:has(:focus-visible) i::after{outline:3px solid #03192a;outline-offset:2px}
-.drietal{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr) minmax(0,1.3fr);gap:clamp(24px,5vw,70px);align-items:center;margin-top:clamp(56px,7vw,90px)}
+.drietal{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.3fr);gap:clamp(24px,5vw,70px);align-items:center;margin-top:clamp(56px,7vw,90px)}
 figure{margin:0}.drietal .rl{position:relative}
 .meerin b{display:block;font-size:clamp(72px,10vw,132px);line-height:1;font-weight:800;letter-spacing:-.05em;font-variant-numeric:tabular-nums}.meerin p{font-size:19px;font-weight:600;line-height:1.4}
 figcaption{margin-top:14px;font-weight:600;font-size:15px}
@@ -76,7 +76,7 @@ figcaption{margin-top:14px;font-weight:600;font-size:15px}
 
 footer{border-top:1px solid var(--line);color:var(--soft);font-size:15px}
 footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px 40px;padding-block:28px}footer p{max-width:46em}footer a{display:inline-block;padding:8px 0;margin-right:18px}
-@media(max-width:760px){.drietal{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}.drietal .w{grid-column:1/-1}.gr{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.drietal{grid-template-columns:repeat(2,minmax(0,1fr))}.meerin{grid-column:1/-1}.gr{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){
 .duo{grid-template-columns:minmax(0,1fr);grid-template-rows:1fr 1fr;height:auto}.duo>div{min-height:max(320px,calc(50svh - 40px));padding-block:26px;display:flex;align-items:center}
 .duo .wei::before{background:linear-gradient(90deg,light-dark(#0000,#1b2560) 40%,#1b256000 75%)}.duo .t{width:52%}.duo h2{font-size:36px}.duo p{font-size:16px;line-height:1.45;margin:8px 0 16px}
@@ -85,7 +85,7 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px 40
 </style>
 <script src="taal.js?v=e282fa52"></script>
 <script src="varken.js?v=44136826"></script>
-<script src="leven.js?v=0643e3f2"></script>
+<script src="leven.js?v=bf0ef8c6"></script>
 </head>
 <body>
 <svg class="scene-defs" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">
@@ -164,7 +164,7 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px 40
   <div class="wei"><svg class="scene s-l" aria-hidden="true"><use href="#scene-light"/></svg><svg class="scene s-d" aria-hidden="true" data-lucht><use href="#scene-dark"/></svg>
     <div class="vark reis-knorrie" id="held"><img src="varken-rijk.webp" alt="Knorrie, een roze spaarvarken met een kroontje en een buik vol munten" data-en-alt="Knorrie, a pink piggy bank with a crown and a belly full of coins"></div>
     <div class="t"><h2>Knorrie</h2><p data-en="A piggy bank that gets happy when you save.">Een spaarvarken dat blij wordt van je geld.</p><a class="btn groot" href="/spaarvarken/" data-reis="knorrie" data-en="Explore">Verkennen</a></div></div>
-  <div class="mat"><div class="tel rl reis-telefoon"><img src="reeks/s26-ultra/25.webp" alt="Een opengemaakte telefoon met camera's, printplaat en batterij in beeld" data-en-alt="An opened phone showing its cameras, circuit board and battery"><canvas data-reeks="reeks/s26-ultra" data-aantal="26" width="440" height="847" aria-hidden="true"></canvas></div>
+  <div class="mat"><div class="tel rl reis-telefoon"><img src="reeks/s26-ultra/35.webp" alt="Een opengemaakte telefoon met camera's, printplaat en batterij in beeld" data-en-alt="An opened phone showing its cameras, circuit board and battery"><canvas data-reeks="reeks/s26-ultra" data-aantal="36" width="440" height="880" aria-hidden="true"></canvas></div>
     <div class="t"><h2>Graadje</h2><p data-en="Open up your phone without a screwdriver.">Maak je telefoon open zonder schroevendraaier.</p><a class="btn groot" href="/telefoon/" data-reis="telefoon" data-en="Explore">Verkennen</a></div></div>
 </div>
 
@@ -189,8 +189,8 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px 40
       <div class="rij"><a class="btn" href="/telefoon/" data-reis="telefoon" data-en="Play on with Graadje">Speel verder met Graadje</a></div></div>
   </div>
   <div class="in drietal">
-    <figure class="w"><div class="rl vouw"><img src="reeks/z-fold8/21.webp" alt="Een Galaxy Z Fold8 klapt open en je ziet beide helften van het binnenwerk" data-en-alt="A Galaxy Z Fold8 unfolds and shows both halves of its inside" loading="lazy"><canvas data-reeks="reeks/z-fold8" data-aantal="22" width="640" height="581" aria-hidden="true"></canvas></div><figcaption>Galaxy Z Fold8</figcaption></figure>
-    <figure><div class="rl"><img src="reeks/pixel-10-pro/21.webp" alt="Een Pixel 10 Pro gaat open" data-en-alt="A Pixel 10 Pro opens up" loading="lazy"><canvas data-reeks="reeks/pixel-10-pro" data-aantal="22" width="340" height="675" aria-hidden="true"></canvas></div><figcaption>Pixel 10 Pro</figcaption></figure>
+    <figure><div class="rl"><img src="reeks/iphone-17-pro/00.webp" alt="Een oranje iPhone 17 Pro draait om en gaat open" data-en-alt="An orange iPhone 17 Pro turns around and opens up" loading="lazy"><canvas data-reeks="reeks/iphone-17-pro" data-aantal="36" width="360" height="720" aria-hidden="true"></canvas></div><figcaption>iPhone 17 Pro</figcaption></figure>
+    <figure><div class="rl"><img src="reeks/nothing-3/00.webp" alt="Een Nothing Phone (3) gaat open" data-en-alt="A Nothing Phone (3) opens up" loading="lazy"><canvas data-reeks="reeks/nothing-3" data-aantal="36" width="360" height="720" aria-hidden="true"></canvas></div><figcaption>Nothing Phone (3)</figcaption></figure>
     <div class="meerin"><b id="meer">50+</b><p data-en="phones are waiting in the app. Is yours one of them?">telefoons liggen klaar in de app. Zit die van jou erbij?</p></div>
   </div>
 </section>

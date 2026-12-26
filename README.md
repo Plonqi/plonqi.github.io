@@ -39,7 +39,7 @@ De site hoort te leven: veel animaties en dingen om aan te raken, weinig tekst. 
 
 - `varken.js`: de levende Knorrie uit de app. `Varken(element, { stand: 'ok' })` geeft een varken dat kan `spring`en, `zwaai`en, `eet`en en `schrik`ken; `zet('gold')` verandert hem. Standen: broke, low, ok, rich, gold en galaxy. In december draagt hij vanzelf een kerstmuts.
 - `leven.js`: laat onderdelen binnenkomen bij het scrollen (`data-rustig` zet dat uit voor een stuk), `strooi(element, hoogte, aantal)` gooit munten uit een element, `regen(aantal)` laat munten over het hele scherm vallen en `lucht(naam)` maakt wolken, sterren of bellen.
-- `<canvas data-reeks="/reeks/z-fold8" data-aantal="22">` speelt de plaatjes `00.webp` tot `21.webp` af. Ze zijn gemaakt met het 3D-model uit de repository `graadje`.
+- `<canvas data-reeks="/reeks/nothing-3" data-aantal="36">` speelt de plaatjes `00.webp` tot `35.webp` af. Ze zijn gemaakt met het 3D-model uit de repository `graadje`, door `telefoon/bron/reeks.mjs`.
 - `data-reis="knorrie"` of `data-reis="telefoon"` op een knop: eerst de animatie, dan pas naar de pagina. Wat op beide pagina's `reis-knorrie` of `reis-telefoon` heet, vliegt mee. Browsers die dat niet kennen, gaan gewoon naar de pagina.
 - Heeft iemand op zijn toestel animaties uitgezet, dan staat alles stil en blijft alles werken.
 - De Knorrie-pagina (`spaarvarken/speel.js`) beweegt mee met het scrollen, zonder knoppen. Drie stukken blijven staan (`.vast` met `.plak` erin) en krijgen van `stuk(id, teken)` een getal van 0 tot 1 mee. Haltes, bedragen en teksten staan in `HALTES`, `WENS` en `BIJ`.

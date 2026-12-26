@@ -5,8 +5,8 @@ import { fileURLToPath } from 'node:url';
 import { resolve } from 'node:path';
 
 // De pagina is een voorproefje: alleen deze toestellen zitten erin. Hou de lijst gelijk aan TOESTELLEN in index.html.
-const TOESTELLEN = ['s26-ultra', 'pixel-10-pro', 'z-fold8'];
-const BINNENWERK = ['s26-ultra', 'pixel10-pro', 'z-fold8'];
+const TOESTELLEN = ['iphone-17-pro', 's26-ultra', 'nothing-3'];
+const BINNENWERK = ['iphone17pro', 's26-ultra', 'nothing3'];
 
 const app = resolve(process.argv[2] ?? '../../graadje'), page = fileURLToPath(new URL('..', import.meta.url));
 const { build } = createRequire(`${app}/`)('esbuild');

@@ -24,12 +24,12 @@ window.strooi = (el, hoog = .5, aantal = 14) => {
   }
 };
 
-// Speelt een reeks plaatjes af op <canvas data-reeks="map" data-aantal="22">: heen, even wachten, terug.
+// Speelt een reeks plaatjes af op <canvas data-reeks="map" data-aantal="36">: heen, even wachten, terug.
 const reeks = (c) => {
   const n = +c.dataset.aantal, b = [], g = c.getContext('2d');
   let bezig = false, zien = false, t0 = 0;
   const teken = (i) => { const p = b[i]; if (!p?.complete || !p.naturalWidth) return; if (c.width !== p.naturalWidth) { c.width = p.naturalWidth; c.height = p.naturalHeight; } g.clearRect(0, 0, c.width, c.height); g.drawImage(p, 0, 0); };
-  const RUST = 1500, DUUR = n * 62, ROND = 2 * (RUST + DUUR);
+  const RUST = 1500, DUUR = 1600, ROND = 2 * (RUST + DUUR);
   let vorig = -1;
   const tik = (t) => {
     if (!zien) { bezig = false; return; }
