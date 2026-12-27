@@ -99,11 +99,12 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px 40
 @media(max-width:900px){#vlak{margin-inline:-18px}}
 @media(max-width:639px){
 #werk .in{display:block;height:auto;padding-block:20px 20px}
-.kop h1{font-size:clamp(32px,9.4vw,40px)}.kop{color:inherit;height:128px;display:grid;grid-template-columns:minmax(0,1fr) auto;align-content:start;align-items:center;gap:10px}.kop p{grid-row:2;grid-column:1/-1;margin:0;font-size:17px;max-width:235px}.haal small,.ruim{display:none}
+.kop h1{font-size:clamp(32px,9.4vw,40px)}.kop{color:inherit;height:128px;display:grid;grid-template-columns:minmax(0,1fr) auto;align-content:start;align-items:center;gap:10px}.kop p{grid-row:2;grid-column:1/-1;margin:0;font-size:16px;max-width:240px}.haal small,.ruim{display:none}
 #podium{height:clamp(420px,62svh,560px);margin-inline:-16px}#vlak{display:none}#paneel{margin-top:22px;padding:16px;border:0}#onder{display:block;position:absolute!important;inset:0;border-radius:30px}.k{padding-inline:8px;font-size:15px}
 .trio b{padding:9px 13px;font-size:15px}.trio{grid-template-columns:1fr 1fr}.trio .w{grid-column:1/-1;grid-row:1;width:62%;margin-inline:auto}}
 @media(max-width:340px){.kop h1{font-size:25px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#zweef{height:100vh}}
+.echt{display:block;font-weight:700;margin-bottom:4px}
 </style>
 <script src="../taal.js?v=e282fa52"></script>
 <script src="../varken.js?v=44136826"></script>
@@ -116,7 +117,7 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px 40
   <div id="doek"><canvas id="blad" aria-hidden="true"></canvas><canvas id="telefoon" tabindex="0" hidden aria-label="Telefoon in 3D. Draai hem door te slepen of met de pijltjestoetsen." data-en-aria-label="Phone in 3D. Drag or use the arrow keys to turn it."></canvas></div>
   <div class="in">
     <div id="vlak" class="glas"></div>
-    <div class="kop"><h1>Graadje</h1><p><span data-en="Take your phone apart without a screwdriver.">Haal je telefoon uit elkaar zonder schroevendraaier.</span> <span class="ruim" data-en="Try it right here.">Probeer het hier.</span></p>
+    <div class="kop"><h1>Graadje</h1><p><b class="echt" data-en="Inside, an exact replica of the real phone.">Vanbinnen een exacte replica van de echte telefoon.</b><span class="ruim" data-en="Take your phone apart without a screwdriver.">Haal je telefoon uit elkaar zonder schroevendraaier.</span> <span class="ruim" data-en="Try it right here.">Probeer het hier.</span></p>
       <div class="haal"><a class="btn glas geen-ios" href="https://raw.githubusercontent.com/Plonqi/graadje/main/uitgave/Graadje.apk" data-en="Download the app">Download de app</a><small><span data-en="For Android 8 and newer">Voor Android 8 en nieuwer</span><span id="versie"></span></small></div></div>
     <div id="podium" class="reis-telefoon"><img id="foto" src="telefoon.webp" width="598" height="1266" alt="Een opengemaakte Galaxy S26 Ultra" data-en-alt="An opened Galaxy S26 Ultra"></div>
     <div id="paneel"><div id="onder" class="glas"></div>
